@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gemlik Mert Balık | İçkisiz Aile Lokantası</title>
+<meta name="description" content="Gemlik Mert Balık – Hamidiye Kumsal Sokak'ta günlük taze balık ızgara, balık tava, kalamar, karides güveç ve balık çorbası. İçkisiz aile lokantası, misafirlere ücretsiz otopark.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --sea:#1552A6; --sea-dark:#0E3B7B; --sky:#EBF4FF; --turq:#0EA5E9;
+    --ink:#122033; --muted:#56657A; --line:#D9E5F4;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:Inter,system-ui,sans-serif;color:var(--ink);background:#fff;line-height:1.6}
+  a{color:inherit}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+
+  /* Mavi-beyaz çizgili tente vurgusu */
+  .awning{height:10px;background:repeating-linear-gradient(90deg,var(--sea) 0 28px,#fff 28px 56px);border-bottom:1px solid var(--line)}
+
+  header{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid var(--line)}
+  header .wrap{display:flex;align-items:center;justify-content:space-between;height:66px}
+  .brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+  .emblem{width:42px;height:42px;border-radius:50%;background:var(--sea);color:#fff;display:grid;place-items:center;font-size:20px}
+  .brand b{font-family:"Plus Jakarta Sans",sans-serif;font-weight:800;font-size:18px;color:var(--sea-dark)}
+  .brand small{display:block;font-size:11px;color:var(--muted);font-weight:600;letter-spacing:.4px}
+  nav a{margin-left:22px;text-decoration:none;font-weight:500;color:var(--muted);font-size:15px}
+  nav a:hover{color:var(--sea)}
+  .call-top{background:var(--sea);color:#fff !important;padding:9px 16px;border-radius:999px;font-weight:600}
+  @media(max-width:720px){nav a:not(.call-top){display:none}}
+
+  .hero{background:linear-gradient(135deg,var(--sea-dark),var(--sea));color:#fff;position:relative}
+  .hero .wrap{padding:72px 20px 68px;display:grid;grid-template-columns:1.3fr 1fr;gap:36px;align-items:center}
+  @media(max-width:820px){.hero .wrap{grid-template-columns:1fr}}
+  .pills{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+  .pill{display:inline-block;background:rgba(255,255,255,.16);padding:5px 12px;border-radius:999px;font-weight:600;font-size:12px;letter-spacing:.5px}
+  .hero h1{font-family:"Plus Jakarta Sans",sans-serif;font-weight:800;font-size:clamp(38px,7vw,68px);line-height:1.02;margin-bottom:12px}
+  .hero p{font-size:clamp(16px,2vw,18.5px);color:#E0ECFF;max-width:540px}
+  .rating{display:flex;align-items:center;gap:10px;margin:22px 0 28px;font-weight:600}
+  .stars{color:#FACC15;letter-spacing:2px;font-size:20px}
+  .btns{display:flex;flex-wrap:wrap;gap:12px}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:14px 22px;border-radius:12px;font-weight:700;text-decoration:none;font-size:15.5px}
+  .btn-white{background:#fff;color:var(--sea-dark)}
+  .btn-ghost{border:2px solid rgba(255,255,255,.55);color:#fff}
+
+  .card-info{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);border-radius:18px;padding:26px;backdrop-filter:blur(4px)}
+  .card-info h3{font-family:"Plus Jakarta Sans",sans-serif;font-size:18px;margin-bottom:14px}
+  .card-info ul{list-style:none;display:grid;gap:10px;font-size:15px}
+  .card-info li{display:flex;gap:10px;align-items:flex-start}
+
+  section{padding:72px 0}
+  h2{font-family:"Plus Jakarta Sans",sans-serif;font-weight:800;font-size:clamp(26px,4vw,36px);line-height:1.15;margin-bottom:10px;color:var(--sea-dark)}
+  .lead{color:var(--muted);max-width:640px;margin-bottom:36px}
+
+  .menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+  .mgroup{border:1px solid var(--line);border-radius:16px;padding:24px;background:#fff}
+  .mgroup h3{font-family:"Plus Jakarta Sans",sans-serif;font-size:18px;color:var(--sea);margin-bottom:12px;padding-bottom:8px;border-bottom:2px solid var(--sky)}
+  .item{padding:10px 0;border-bottom:1px dashed var(--line)}
+  .item:last-child{border-bottom:0}
+  .item b{display:block;font-size:15.5px}
+  .item span{color:var(--muted);font-size:13.5px}
+  .note{margin-top:22px;font-size:14px;color:var(--muted)}
+  .note a{color:var(--sea);font-weight:700}
+
+  .soft{background:var(--sky)}
+  .feats{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+  .feat{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px}
+  .feat .ico{width:40px;height:40px;border-radius:10px;background:var(--sky);color:var(--sea);display:grid;place-items:center;font-size:20px;margin-bottom:12px}
+  .feat b{display:block;margin-bottom:4px;color:var(--sea-dark)}
+  .feat span{color:var(--muted);font-size:14px}
+
+  .gsum{display:flex;align-items:center;gap:16px;margin-bottom:28px}
+  .gsum .big{font-family:"Plus Jakarta Sans",sans-serif;font-weight:800;font-size:48px;line-height:1;color:var(--sea-dark)}
+  .reviews{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+  .rev{background:#fff;border:1px solid var(--line);border-left:4px solid var(--sea);border-radius:0 14px 14px 0;padding:20px 22px}
+  .rev .stars{font-size:15px}
+  .rev p{margin:8px 0 10px;font-size:15px}
+  .rev cite{font-style:normal;font-weight:600;color:var(--muted);font-size:14px}
+
+  .gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+  .ph{aspect-ratio:4/3;border-radius:14px;background:repeating-linear-gradient(45deg,#EBF4FF,#EBF4FF 12px,#DFEEFF 12px,#DFEEFF 24px);
+      border:1px dashed #A8C8F0;display:grid;place-items:center;text-align:center;color:#3B669B;font-size:13px;font-weight:600;padding:10px}
+
+  .contact{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+  @media(max-width:820px){.contact{grid-template-columns:1fr}}
+  .info{display:grid;gap:14px}
+  .row{display:flex;gap:14px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+  .row .k{flex:none;width:38px;height:38px;border-radius:10px;background:var(--sky);display:grid;place-items:center;font-size:18px}
+  .row a{font-weight:600;text-decoration:none}
+  .row a:hover{color:var(--sea)}
+  table{width:100%;border-collapse:collapse;font-size:15px}
+  td{padding:5px 0;border-bottom:1px dashed var(--line)}
+  td:last-child{text-align:right;font-weight:600}
+  tr.today td{color:var(--sea)}
+  .map{border-radius:14px;overflow:hidden;border:1px solid var(--line);min-height:380px}
+  .map iframe{width:100%;height:100%;min-height:380px;border:0}
+
+  footer{background:var(--sea-dark);color:#D5E3F7;padding:28px 0;font-size:14px}
+  footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+
+  .fab{display:none}
+  @media(max-width:720px){
+    .fab{display:flex;position:fixed;left:16px;right:16px;bottom:16px;z-index:20;justify-content:center;gap:8px;
+         background:var(--sea);color:#fff;padding:15px;border-radius:14px;font-weight:700;text-decoration:none;box-shadow:0 8px 24px rgba(21,82,166,.4)}
+    footer{padding-bottom:96px}
+  }
+</style>
+</head>
+<body>
+
+<div class="awning" aria-hidden="true"></div>
+<header>
+  <div class="wrap">
+    <a class="brand" href="#">
+      <span class="emblem" aria-hidden="true">🐟</span>
+      <div><b>GEMLİK MERT BALIK</b><small>İÇKİSİZ AİLE LOKANTASI</small></div>
+    </a>
+    <nav>
+      <a href="#menu">Menü</a>
+      <a href="#imkanlar">İmkânlar</a>
+      <a href="#yorumlar">Yorumlar</a>
+      <a href="#iletisim">İletişim</a>
+      <a class="call-top" href="tel:+905435147172">Hemen Ara</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" style="padding:0">
+  <div class="wrap">
+    <div>
+      <div class="pills">
+        <span class="pill">GEMLİK · KUMSAL SOKAK</span>
+        <span class="pill">İÇKİSİZ AİLE LOKANTASI</span>
+      </div>
+      <h1>GEMLİK MERT BALIK</h1>
+      <p>Günlük taze mevsim balıkları, ızgara ve tava çeşitleri, kalamar, karides güveç ve balık çorbası. Ailenizle ferah bir balık sofrası.</p>
+      <div class="rating">
+        <span class="stars">★★★★☆</span>
+        <span>4,1 · Google'da 316 yorum</span>
+      </div>
+      <div class="btns">
+        <a class="btn btn-white" href="tel:+905435147172">📞 0543 514 71 72</a>
+        <a class="btn btn-ghost" href="https://maps.app.goo.gl/X8yqkdGaoPfPetGP6" target="_blank" rel="noopener">📍 Yol Tarifi Al</a>
+      </div>
+    </div>
+    <div class="card-info">
+      <h3>Misafirlerimiz İçin</h3>
+      <ul>
+        <li><span>🅿️</span><span><b>Ücretsiz Otopark:</b> Karşımızdaki anlaşmalı açık otopark misafirlerimize ücretsizdir.</span></li>
+        <li><span>👨‍👩‍👧‍👦</span><span><b>İçkisiz Aile Ortamı:</b> Ferah iç salon ve dışarıda masa düzeni.</span></li>
+        <li><span>♿</span><span><b>Erişilebilir:</b> Tekerlekli sandalyeye uygun giriş, otopark ve oturma alanı.</span></li>
+        <li><span>🕘</span><span><b>Her Gün Açık:</b> 09:00 – 23:00</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="menu">
+  <div class="wrap">
+    <h2>Tezgâhtan Sofraya</h2>
+    <p class="lead">Mevsimine göre günlük taze balık çeşitlerimiz, ızgara, tava ve deniz ürünleri.</p>
+    <div class="menu">
+      <div class="mgroup">
+        <h3>🔥 Balık Izgara &amp; Tava</h3>
+        <div class="item"><b>Levrek &amp; Çipura</b><span>Izgara olarak, roka, soğan ve limon eşliğinde</span></div>
+        <div class="item"><b>Lüfer, Karagöz &amp; Palamut</b><span>Mevsimine göre günlük taze tezgâhtan</span></div>
+        <div class="item"><b>Hamsi Tava, Sardalya &amp; İstavrit</b><span>Çıtır tava veya ızgara seçenekleriyle</span></div>
+        <div class="item"><b>Somon &amp; Balık Ekmek</b><span>Izgara somon ve doyurucu balık ekmek</span></div>
+      </div>
+
+      <div class="mgroup">
+        <h3>🍲 Sıcaklar &amp; Deniz Ürünleri</h3>
+        <div class="item"><b>Kalamar Tava</b><span>Tarator sos eşliğinde</span></div>
+        <div class="item"><b>Karides Güveç</b><span>Toprak güveçte, zeytinyağı ve sarımsakla sıcak servis</span></div>
+        <div class="item"><b>Balık Çorbası</b><span>Günlük sıcak balık çorbası</span></div>
+        <div class="item"><b>Midye Dolma</b><span>Limon ve yeşillikle</span></div>
+      </div>
+
+      <div class="mgroup">
+        <h3>🥗 Salatalar</h3>
+        <div class="item"><b>Roka Salatası</b><span>Taze roka, zeytinyağı ve nar ekşisi</span></div>
+        <div class="item"><b>Karides Salata</b><span>Taze yeşillikler ve karides ile</span></div>
+        <div class="item"><b>Mevsim Salata</b><span>Balığın yanına günlük hazırlanan salata</span></div>
+      </div>
+    </div>
+    <p class="note">Balık fiyatları mevsime ve günlük tezgâha göre değişir. Güncel bilgi ve sipariş için arayın: <a href="tel:+905435147172">0543 514 71 72</a> · Yemeksepeti, Trendyol Go ve Migros Yemek'te de varız.</p>
+  </div>
+</section>
+
+<section id="imkanlar" class="soft">
+  <div class="wrap">
+    <h2>Neden Mert Balık?</h2>
+    <p class="lead">Ailece rahatça balık yiyebileceğiniz, ulaşımı ve parkı kolay bir balık lokantası.</p>
+    <div class="feats">
+      <div class="feat"><div class="ico">🐟</div><b>Günlük balık tezgâhı</b><span>Balığınızı tezgâhtan taze taze görerek seçersiniz.</span></div>
+      <div class="feat"><div class="ico">👨‍👩‍👧</div><b>İçkisiz aile lokantası</b><span>Sakin, temiz ve ailece oturmaya uygun salon.</span></div>
+      <div class="feat"><div class="ico">🅿️</div><b>Ücretsiz anlaşmalı otopark</b><span>Karşımızdaki açık otoparktan ücretsiz faydalanabilirsiniz.</span></div>
+      <div class="feat"><div class="ico">♿</div><b>Tam erişilebilirlik</b><span>Giriş, oturma alanı ve otopark tekerlekli sandalyeye uygundur.</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="yorumlar">
+  <div class="wrap">
+    <h2>Misafirlerimiz Ne Diyor?</h2>
+    <div class="gsum">
+      <div class="big">4,1</div>
+      <div><span class="stars">★★★★☆</span><br><span style="color:var(--muted)">Google Haritalar'da 316 yorum</span></div>
+    </div>
+    <div class="reviews">
+      <div class="rev"><span class="stars">★★★★★</span>
+        <p>“Lezzetleri çokça iyiydi, porsiyonlar doyurucu, fiyat da günümüz koşullarına göre gayet makul.”</p>
+        <cite>— Alper</cite></div>
+      <div class="rev"><span class="stars">★★★★★</span>
+        <p>“Likely to be my top 3 best fresh fish restaurant ever.”</p>
+        <cite>— Mike</cite></div>
+      <div class="rev"><span class="stars">★★★★★</span>
+        <p>“I enjoyed the sea bass and the blue fish, both were grilled.”</p>
+        <cite>— Abdulhameed</cite></div>
+      <div class="rev"><span class="stars">★★★★★</span>
+        <p>“Very nice fish! All recommendation!”</p>
+        <cite>— Dusan</cite></div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <h2>Tezgâhımızdan &amp; Soframızdan</h2>
+    <p class="lead">Kendi balık tezgâhı ve sunum fotoğraflarınızla doldurulacak alan.</p>
+    <div class="gallery">
+      <div class="ph">Günlük balık tezgâhı</div>
+      <div class="ph">Izgara levrek / çipura</div>
+      <div class="ph">Karides güveç &amp; kalamar</div>
+      <div class="ph">Mavi-beyaz aile salonu</div>
+    </div>
+  </div>
+</section>
+
+<section id="iletisim" class="soft">
+  <div class="wrap">
+    <h2>Bize Ulaşın</h2>
+    <p class="lead">Hamidiye Kumsal Sokak'tayız. Rezervasyon veya paket sipariş için arayabilirsiniz.</p>
+    <div class="contact">
+      <div class="info">
+        <div class="row"><div class="k">📞</div><div>
+          <div style="color:var(--muted);font-size:14px">Telefon &amp; Rezervasyon</div>
+          <a href="tel:+905435147172">0543 514 71 72</a><br>
+          <a href="tel:+902245147172">0224 514 71 72</a></div></div>
+        <div class="row"><div class="k">📍</div><div>
+          <div style="color:var(--muted);font-size:14px">Adres</div>
+          Hamidiye Mah. Kumsal Sk. No:3A<br>16600 Gemlik / Bursa
+          <br><a href="https://maps.app.goo.gl/X8yqkdGaoPfPetGP6" target="_blank" rel="noopener" style="color:var(--sea)">Yol tarifi al →</a></div></div>
+        <div class="row" style="display:block">
+          <div style="display:flex;gap:14px;align-items:center;margin-bottom:8px"><div class="k">🕘</div><b>Çalışma Saatleri</b></div>
+          <table id="hours">
+            <tr data-d="1"><td>Pazartesi</td><td>09:00 – 23:00</td></tr>
+            <tr data-d="2"><td>Salı</td><td>09:00 – 23:00</td></tr>
+            <tr data-d="3"><td>Çarşamba</td><td>09:00 – 23:00</td></tr>
+            <tr data-d="4"><td>Perşembe</td><td>09:00 – 23:00</td></tr>
+            <tr data-d="5"><td>Cuma</td><td>09:00 – 23:00</td></tr>
+            <tr data-d="6"><td>Cumartesi</td><td>09:00 – 23:00</td></tr>
+            <tr data-d="0"><td>Pazar</td><td>09:00 – 23:00</td></tr>
+          </table>
+        </div>
+      </div>
+      <div class="map">
+        <iframe loading="lazy" title="Gemlik Mert Balık konum"
+          src="https://maps.google.com/maps?q=40.4305195,29.1544042&z=17&hl=tr&output=embed"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© Gemlik Mert Balık · İçkisiz Aile Lokantası</span>
+    <span>Hamidiye, Kumsal Sk. No:3A · Gemlik</span>
+  </div>
+</footer>
+
+<a class="fab" href="tel:+905435147172">📞 Ara: 0543 514 71 72</a>
+
+<script>
+  var d=new Date().getDay(),r=document.querySelector('#hours tr[data-d="'+d+'"]');
+  if(r){r.classList.add('today');r.lastElementChild.textContent+=' · Bugün';}
+</script>
+</body>
+</html>

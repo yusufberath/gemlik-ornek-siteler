@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Köfteci Kadir | Gemlik</title>
+<meta name="description" content="Köfteci Kadir Gemlik – Hamidiye Fırınlı Sokak'ta kasap köfte, pideli köfte, köfte ekmek, burger, ızgara çeşitleri ve fırında süt helvası.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --anth:#222528; --anth2:#2E3236; --gold:#F2B705; --gold-dark:#D49D00; --green:#1F4E3D;
+    --bg:#FAF9F6; --ink:#1E2022; --muted:#63686E; --line:#E5E2DC;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:Inter,system-ui,sans-serif;color:var(--ink);background:#fff;line-height:1.6}
+  a{color:inherit}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+
+  header{position:sticky;top:0;z-index:10;background:var(--anth);color:#fff;border-bottom:3px solid var(--gold)}
+  header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .brand{font-family:Montserrat,sans-serif;font-weight:900;font-size:19px;letter-spacing:1px;color:var(--gold);text-decoration:none}
+  nav a{margin-left:22px;text-decoration:none;font-weight:500;color:#d2d6da;font-size:15px}
+  nav a:hover{color:var(--gold)}
+  .call-top{background:var(--gold);color:var(--anth) !important;padding:9px 16px;border-radius:8px;font-weight:700}
+  @media(max-width:720px){nav a:not(.call-top){display:none}}
+
+  .hero{background:var(--anth);color:#fff;position:relative;overflow:hidden}
+  .hero .wrap{padding:72px 20px 68px}
+  .hero small{display:inline-block;background:rgba(242,183,5,.15);color:var(--gold);border:1px solid rgba(242,183,5,.35);padding:5px 12px;border-radius:999px;font-weight:700;font-size:12px;letter-spacing:1.2px}
+  .hero h1{font-family:Montserrat,sans-serif;font-weight:900;font-size:clamp(40px,8vw,82px);line-height:1;margin:18px 0 12px;color:var(--gold);letter-spacing:1px}
+  .hero .sub{font-size:clamp(16px,2.2vw,19px);color:#dfe3e6;max-width:560px}
+  .rating{display:flex;align-items:center;gap:10px;margin:22px 0 28px;font-weight:600}
+  .stars{color:var(--gold);letter-spacing:2px;font-size:20px}
+  .btns{display:flex;flex-wrap:wrap;gap:12px}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:14px 22px;border-radius:10px;font-weight:700;text-decoration:none;font-size:16px}
+  .btn-gold{background:var(--gold);color:var(--anth)}
+  .btn-ghost{border:2px solid rgba(255,255,255,.45);color:#fff}
+  .band{background:var(--gold);color:var(--anth);font-family:Montserrat,sans-serif;font-weight:800;font-size:13px;letter-spacing:2.5px;padding:10px 0;text-align:center}
+
+  section{padding:72px 0}
+  h2{font-family:Montserrat,sans-serif;font-weight:800;font-size:clamp(26px,4vw,36px);line-height:1.15;margin-bottom:10px}
+  .lead{color:var(--muted);max-width:620px;margin-bottom:36px}
+
+  .menu{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+  @media(max-width:820px){.menu{grid-template-columns:1fr}}
+  .mgroup{border:1px solid var(--line);border-radius:14px;padding:26px;background:#fff}
+  .mgroup h3{font-family:Montserrat,sans-serif;font-weight:800;color:var(--green);font-size:18px;letter-spacing:.5px;text-transform:uppercase;margin-bottom:12px;padding-bottom:8px;border-bottom:2px solid var(--gold)}
+  .item{padding:12px 0;border-bottom:1px dashed var(--line)}
+  .item:last-child{border-bottom:0}
+  .item b{display:block;font-size:16px}
+  .item span{color:var(--muted);font-size:14px}
+  .tag{display:inline-block;background:var(--green);color:#fff;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;margin-left:6px;vertical-align:middle}
+  .note{margin-top:22px;font-size:14px;color:var(--muted)}
+  .note a{color:var(--green);font-weight:700}
+
+  .soft{background:var(--bg)}
+  .feats{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+  .feat{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px}
+  .feat .ico{width:40px;height:40px;border-radius:10px;background:var(--green);color:#fff;display:grid;place-items:center;font-size:19px;margin-bottom:12px}
+  .feat b{display:block;margin-bottom:4px}
+  .feat span{color:var(--muted);font-size:14px}
+
+  .gsum{display:flex;align-items:center;gap:16px;margin-bottom:28px}
+  .gsum .big{font-family:Montserrat,sans-serif;font-weight:900;font-size:48px;line-height:1;color:var(--anth)}
+  .reviews{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+  .rev{background:#fff;border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:0 12px 12px 0;padding:20px 22px}
+  .rev .stars{font-size:15px}
+  .rev p{margin:8px 0 10px;font-size:15px}
+  .rev cite{font-style:normal;font-weight:600;color:var(--muted);font-size:14px}
+
+  .gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+  .ph{aspect-ratio:4/3;border-radius:12px;background:repeating-linear-gradient(45deg,#FAF9F6,#FAF9F6 12px,#F1EFE9 12px,#F1EFE9 24px);
+      border:1px dashed #D5D0C5;display:grid;place-items:center;text-align:center;color:#7C786E;font-size:13px;font-weight:600;padding:10px}
+
+  .contact{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+  @media(max-width:820px){.contact{grid-template-columns:1fr}}
+  .info{display:grid;gap:14px}
+  .row{display:flex;gap:14px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+  .row .k{flex:none;width:38px;height:38px;border-radius:10px;background:var(--bg);display:grid;place-items:center;font-size:18px}
+  .row a{font-weight:600;text-decoration:none}
+  .row a:hover{color:var(--green)}
+  table{width:100%;border-collapse:collapse;font-size:15px}
+  td{padding:5px 0;border-bottom:1px dashed var(--line)}
+  td:last-child{text-align:right;font-weight:600}
+  tr.today td{color:var(--green)}
+  .map{border-radius:14px;overflow:hidden;border:1px solid var(--line);min-height:380px}
+  .map iframe{width:100%;height:100%;min-height:380px;border:0}
+
+  footer{background:var(--anth);color:#c5cacf;padding:28px 0;font-size:14px}
+  footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+
+  .fab{display:none}
+  @media(max-width:720px){
+    .fab{display:flex;position:fixed;left:16px;right:16px;bottom:16px;z-index:20;justify-content:center;gap:8px;
+         background:var(--gold);color:var(--anth);padding:15px;border-radius:12px;font-weight:800;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.28)}
+    footer{padding-bottom:96px}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="#">KÖFTECİ KADİR</a>
+    <nav>
+      <a href="#menu">Menü</a>
+      <a href="#hakkimizda">Biz Kimiz</a>
+      <a href="#yorumlar">Yorumlar</a>
+      <a href="#iletisim">İletişim</a>
+      <a class="call-top" href="tel:+905385760201">Hemen Ara</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" style="padding:0">
+  <div class="wrap">
+    <small>GEMLİK · HAMİDİYE · FIRINLI SOKAK</small>
+    <h1>KÖFTECİ KADİR</h1>
+    <p class="sub">Doğal et, temiz ızgara ve butik aile işletmesi sıcaklığı. Pideli köfte, köfte ekmek, burger ve fırında süt helvası.</p>
+    <div class="rating">
+      <span class="stars">★★★★★</span>
+      <span>4,8 · Google'da 79 yorum</span>
+    </div>
+    <div class="btns">
+      <a class="btn btn-gold" href="tel:+905385760201">📞 0538 576 02 01</a>
+      <a class="btn btn-ghost" href="https://maps.app.goo.gl/uLTiZiKwU8X5TwqS8" target="_blank" rel="noopener">📍 Yol Tarifi Al</a>
+    </div>
+  </div>
+  <div class="band">KÖFTE · PİDELİ KÖFTE · KÖFTE EKMEK · BURGER · IZGARALAR · SÜT HELVASI</div>
+</section>
+
+<section id="menu">
+  <div class="wrap">
+    <h2>Menü</h2>
+    <p class="lead">Taze etten günlük hazırlanan köfteler, ızgara çeşitleri ve tatlımız.</p>
+    <div class="menu">
+      <div class="mgroup">
+        <h3>Köfte &amp; Izgara</h3>
+        <div class="item"><b>Köfte Porsiyon <span class="tag">ÖNE ÇIKAN</span></b><span>Kızarmış pide üzerinde, közlenmiş biber, domates ve sumaklı soğanla</span></div>
+        <div class="item"><b>Pideli Köfte</b><span>Misafirlerimizin özellikle tavsiye ettiği pideli köfte</span></div>
+        <div class="item"><b>Köfte Ekmek</b><span>Sıcak ekmek arası ızgara köfte</span></div>
+        <div class="item"><b>Hamburger / Special Burger</b><span>Patates kızartması ve soğan halkasıyla</span></div>
+        <div class="item"><b>Antrikot</b><span>Izgara antrikot</span></div>
+        <div class="item"><b>Tavuk Kanat &amp; Tavuk Şiş</b><span>Baharatlı ızgara kanat ve tavuk şiş</span></div>
+      </div>
+      <div class="mgroup">
+        <h3>Salata &amp; Tatlı</h3>
+        <div class="item"><b>Çoban Salata</b><span>Taze domates, salatalık, yeşil biber ve limonla</span></div>
+        <div class="item"><b>Fırında Süt Helvası</b><span>Toprak güveçte, yanında tarçınla servis edilir</span></div>
+        <div class="item"><b>İçecekler &amp; Çay</b><span>Soğuk içecekler ve yemek sonrası çay</span></div>
+      </div>
+    </div>
+    <p class="note">Güncel fiyatlar ve sipariş için arayın: <a href="tel:+905385760201">0538 576 02 01</a> · Ayrıca Yemeksepeti, Trendyol Yemek ve Migros Yemek üzerinden de sipariş verebilirsiniz.</p>
+  </div>
+</section>
+
+<section id="hakkimizda" class="soft">
+  <div class="wrap">
+    <h2>Neden Köfteci Kadir?</h2>
+    <p class="lead">Sahile yakın, sakin ve temiz bir mahalle dükkânı.</p>
+    <div class="feats">
+      <div class="feat"><div class="ico">🥩</div><b>Kasap ustalığı, doğal lezzet</b><span>Etin kalitesi ve doğallığı ilk lokmada hissedilir.</span></div>
+      <div class="feat"><div class="ico">👨‍👩‍👧</div><b>Samimi aile işletmesi</b><span>Güler yüzlü, çocuk dostu, sıcak bir ortam.</span></div>
+      <div class="feat"><div class="ico">✨</div><b>Temiz ve sakin</b><span>Beklemeden, rahatça oturup yiyebileceğiniz butik dükkân.</span></div>
+      <div class="feat"><div class="ico">👍</div><b>Makul fiyatlar</b><span>Yorumlarda sıkça övülen fiyat-performans dengesi.</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="yorumlar">
+  <div class="wrap">
+    <h2>Misafirlerimiz Ne Diyor?</h2>
+    <div class="gsum">
+      <div class="big">4,8</div>
+      <div><span class="stars">★★★★★</span><br><span style="color:var(--muted)">Google Haritalar'da 79 yorum</span></div>
+    </div>
+    <div class="reviews">
+      <div class="rev"><span class="stars">★★★★★</span>
+        <p>“Abartmıyorum, hayatımda yediğim en iyi köfte ekmeklerden biriydi!”</p>
+        <cite>— Elisa</cite></div>
+      <div class="rev"><span class="stars">★★★★★</span>
+        <p>“Bu zamana kadar yediğim en iyi pideli köfte diyebilirim.”</p>
+        <cite>— Samet</cite></div>
+      <div class="rev"><span class="stars">★★★★★</span>
+        <p>“Etin tadı çok lezzetli ve doğal.”</p>
+        <cite>— Esra</cite></div>
+      <div class="rev"><span class="stars">★★★★★</span>
+        <p>“Fiyatlar gayet makul, tam bir fiyat performans mekânı denilebilir.”</p>
+        <cite>— Serkan</cite></div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <h2>Dükkânımızdan</h2>
+    <p class="lead">Kendi tabak ve dükkân fotoğraflarınızla doldurulacak alan.</p>
+    <div class="gallery">
+      <div class="ph">Izgara köfte tabağı</div>
+      <div class="ph">Pideli köfte</div>
+      <div class="ph">Hamburger &amp; patates</div>
+      <div class="ph">Güveçte süt helvası</div>
+    </div>
+  </div>
+</section>
+
+<section id="iletisim" class="soft">
+  <div class="wrap">
+    <h2>Bize Ulaşın</h2>
+    <p class="lead">Hamidiye Fırınlı Sokak'tayız. Rezervasyon gerekmez, buyurun gelin.</p>
+    <div class="contact">
+      <div class="info">
+        <div class="row"><div class="k">📞</div><div>
+          <div style="color:var(--muted);font-size:14px">Telefon &amp; Sipariş</div>
+          <a href="tel:+905385760201">0538 576 02 01</a></div></div>
+        <div class="row"><div class="k">📍</div><div>
+          <div style="color:var(--muted);font-size:14px">Adres</div>
+          Hamidiye Mah. Fırınlı Sk. No:4A<br>16600 Gemlik / Bursa
+          <br><a href="https://maps.app.goo.gl/uLTiZiKwU8X5TwqS8" target="_blank" rel="noopener" style="color:var(--green)">Yol tarifi al →</a></div></div>
+        <div class="row" style="display:block">
+          <div style="display:flex;gap:14px;align-items:center;margin-bottom:8px"><div class="k">🕘</div><b>Çalışma Saatleri</b></div>
+          <table id="hours">
+            <tr data-d="1"><td>Pazartesi</td><td>09:00 – 21:00</td></tr>
+            <tr data-d="2"><td>Salı</td><td>09:00 – 21:00</td></tr>
+            <tr data-d="3"><td>Çarşamba</td><td>09:00 – 21:00</td></tr>
+            <tr data-d="4"><td>Perşembe</td><td>09:00 – 21:00</td></tr>
+            <tr data-d="5"><td>Cuma</td><td>09:00 – 21:00</td></tr>
+            <tr data-d="6"><td>Cumartesi</td><td>09:00 – 21:00</td></tr>
+            <tr data-d="0"><td>Pazar</td><td>12:00 – 21:00</td></tr>
+          </table>
+        </div>
+      </div>
+      <div class="map">
+        <iframe loading="lazy" title="Köfteci Kadir Gemlik konum"
+          src="https://maps.google.com/maps?q=40.4303296,29.1555065&z=17&hl=tr&output=embed"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© Köfteci Kadir · Gemlik</span>
+    <span>Hamidiye, Fırınlı Sk. No:4A</span>
+  </div>
+</footer>
+
+<a class="fab" href="tel:+905385760201">📞 Ara: 0538 576 02 01</a>
+
+<script>
+  var d=new Date().getDay(),r=document.querySelector('#hours tr[data-d="'+d+'"]');
+  if(r){r.classList.add('today');r.lastElementChild.textContent+=' · Bugün';}
+</script>
+</body>
+</html>
