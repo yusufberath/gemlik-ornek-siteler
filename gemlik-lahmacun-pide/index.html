@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gemlik Lahmacun Pide Salonu | Gemlik</title>
+<meta name="description" content="Gemlik Lahmacun Pide Salonu – Hamidiye Orhangazi Caddesi'nde ince hamurlu bol malzemeli lahmacun, kuşbaşı kaşarlı pide, kıymalı pide, pizza ve katmer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#1D2430; --terra:#D94B1E; --terra-dark:#B83B14; --warm:#FBF5EE;
+    --ink:#1D2430; --muted:#636A75; --line:#E8DDD0;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:Inter,system-ui,sans-serif;color:var(--ink);background:#fff;line-height:1.6}
+  a{color:inherit}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+
+  header{position:sticky;top:0;z-index:10;background:var(--navy);color:#fff;border-bottom:3px solid var(--terra)}
+  header .wrap{display:flex;align-items:center;justify-content:space-between;height:66px}
+  .brand{text-decoration:none;display:flex;flex-direction:column;line-height:1.05}
+  .brand span{font-family:Montserrat,sans-serif;font-weight:900;font-size:13px;color:var(--terra);letter-spacing:2px}
+  .brand b{font-family:Montserrat,sans-serif;font-weight:800;font-size:15px;letter-spacing:.6px}
+  nav a{margin-left:22px;text-decoration:none;font-weight:500;color:#d0d6df;font-size:15px}
+  nav a:hover{color:#fff}
+  .call-top{background:var(--terra);color:#fff !important;padding:9px 16px;border-radius:10px;font-weight:700}
+  @media(max-width:720px){nav a:not(.call-top){display:none}}
+
+  .hero{background:var(--navy);color:#fff}
+  .hero .wrap{padding:72px 20px 68px}
+  .pill{display:inline-block;background:rgba(217,75,30,.22);color:#FFB399;border:1px solid rgba(255,179,153,.35);padding:5px 12px;border-radius:999px;font-weight:600;font-size:12px;letter-spacing:1px}
+  .hero .topword{font-family:Montserrat,sans-serif;font-weight:900;font-size:clamp(34px,6vw,54px);color:var(--terra);line-height:1;margin-top:16px;letter-spacing:2px}
+  .hero h1{font-family:Montserrat,sans-serif;font-weight:800;font-size:clamp(32px,6vw,60px);line-height:1.05;margin:4px 0 16px}
+  .hero p{font-size:clamp(16px,2vw,18.5px);color:#DCE2EB;max-width:560px}
+  .rating{display:flex;align-items:center;gap:10px;margin:22px 0 28px;font-weight:600}
+  .stars{color:#FACC15;letter-spacing:2px;font-size:20px}
+  .btns{display:flex;flex-wrap:wrap;gap:12px}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:14px 22px;border-radius:12px;font-weight:700;text-decoration:none;font-size:15.5px}
+  .btn-terra{background:var(--terra);color:#fff}
+  .btn-ghost{border:2px solid rgba(255,255,255,.45);color:#fff}
+
+  section{padding:72px 0}
+  h2{font-family:Montserrat,sans-serif;font-weight:800;font-size:clamp(26px,4vw,36px);line-height:1.15;margin-bottom:10px}
+  .lead{color:var(--muted);max-width:640px;margin-bottom:36px}
+
+  .menu{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+  @media(max-width:820px){.menu{grid-template-columns:1fr}}
+  .mgroup{border:1px solid var(--line);border-radius:16px;padding:24px;background:#fff}
+  .mgroup h3{font-family:Montserrat,sans-serif;font-size:18px;color:var(--terra);margin-bottom:12px;padding-bottom:8px;border-bottom:2px solid var(--line);text-transform:uppercase;letter-spacing:.5px}
+  .item{padding:11px 0;border-bottom:1px dashed var(--line)}
+  .item:last-child{border-bottom:0}
+  .item b{display:block;font-size:15.5px}
+  .item span{color:var(--muted);font-size:14px}
+  .tag{display:inline-block;background:var(--terra);color:#fff;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;margin-left:6px;vertical-align:middle}
+  .note{margin-top:22px;font-size:14px;color:var(--muted)}
+  .note a{color:var(--terra-dark);font-weight:700}
+
+  .soft{background:var(--warm)}
+  .feats{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+  .feat{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px}
+  .feat .ico{width:40px;height:40px;border-radius:10px;background:var(--warm);color:var(--terra);display:grid;place-items:center;font-size:20px;margin-bottom:12px}
+  .feat b{display:block;margin-bottom:4px}
+  .feat span{color:var(--muted);font-size:14px}
+
+  .gsum{display:flex;align-items:center;gap:16px;margin-bottom:28px}
+  .gsum .big{font-family:Montserrat,sans-serif;font-weight:900;font-size:48px;line-height:1}
+  .reviews{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+  .rev{background:#fff;border:1px solid var(--line);border-left:4px solid var(--terra);border-radius:0 14px 14px 0;padding:20px 22px}
+  .rev .stars{font-size:15px}
+  .rev p{margin:8px 0 10px;font-size:15px}
+  .rev cite{font-style:normal;font-weight:600;color:var(--muted);font-size:14px}
+
+  .gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+  .ph{aspect-ratio:4/3;border-radius:14px;background:repeating-linear-gradient(45deg,#FBF5EE,#FBF5EE 12px,#F4E9DC 12px,#F4E9DC 24px);
+      border:1px dashed #DFC8B0;display:grid;place-items:center;text-align:center;color:#936C4B;font-size:13px;font-weight:600;padding:10px}
+
+  .contact{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+  @media(max-width:820px){.contact{grid-template-columns:1fr}}
+  .info{display:grid;gap:14px}
+  .row{display:flex;gap:14px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+  .row .k{flex:none;width:38px;height:38px;border-radius:10px;background:var(--warm);display:grid;place-items:center;font-size:18px}
+  .row a{font-weight:600;text-decoration:none}
+  .row a:hover{color:var(--terra-dark)}
+  table{width:100%;border-collapse:collapse;font-size:15px}
+  td{padding:5px 0;border-bottom:1px dashed var(--line)}
+  td:last-child{text-align:right;font-weight:600}
+  tr.today td{color:var(--terra-dark)}
+  .map{border-radius:14px;overflow:hidden;border:1px solid var(--line);min-height:380px}
+  .map iframe{width:100%;height:100%;min-height:380px;border:0}
+
+  footer{background:var(--navy);color:#c7ced8;padding:28px 0;font-size:14px}
+  footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+
+  .fab{display:none}
+  @media(max-width:720px){
+    .fab{display:flex;position:fixed;left:16px;right:16px;bottom:16px;z-index:20;justify-content:center;gap:8px;
+         background:var(--terra);color:#fff;padding:15px;border-radius:14px;font-weight:700;text-decoration:none;box-shadow:0 8px 24px rgba(217,75,30,.4)}
+    footer{padding-bottom:96px}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="#">
+      <span>GEMLİK</span>
+      <b>LAHMACUN PİDE SALONU</b>
+    </a>
+    <nav>
+      <a href="#menu">Menü</a>
+      <a href="#neden">Neden Biz</a>
+      <a href="#yorumlar">Yorumlar</a>
+      <a href="#iletisim">İletişim</a>
+      <a class="call-top" href="tel:+902245027292">Hemen Ara</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" style="padding:0">
+  <div class="wrap">
+    <span class="pill">GEMLİK · HAMİDİYE · ORHANGAZİ CADDESİ</span>
+    <div class="topword">GEMLİK</div>
+    <h1>LAHMACUN PİDE SALONU</h1>
+    <p>İnce hamurlu, bol malzemeli sıcak lahmacun ve pide çeşitleri. Taze salatalar, ezme ve yemek sonrası çay ikramıyla temiz bir aile salonu.</p>
+    <div class="rating">
+      <span class="stars">★★★★★</span>
+      <span>4,7 · Google'da 47 yorum</span>
+    </div>
+    <div class="btns">
+      <a class="btn btn-terra" href="tel:+902245027292">📞 0224 502 72 92</a>
+      <a class="btn btn-ghost" href="https://maps.app.goo.gl/hTSsfnBnWSyrqsc46" target="_blank" rel="noopener">📍 Yol Tarifi Al</a>
+    </div>
+  </div>
+</section>
+
+<section id="menu">
+  <div class="wrap">
+    <h2>Fırından Sofraya</h2>
+    <p class="lead">Sıcak servis edilen lahmacun, pide, pizza ve katmer çeşitlerimiz.</p>
+    <div class="menu">
+      <div class="mgroup">
+        <h3>🔥 Lahmacun &amp; Pide</h3>
+        <div class="item"><b>Lahmacun <span class="tag">ÖNE ÇIKAN</span></b><span>İnce hamurlu, bol malzemeli, sıcak servis</span></div>
+        <div class="item"><b>Kuşbaşı Kaşarlı Pide</b><span>Ahşap tahtada dilimlenerek servis edilir</span></div>
+        <div class="item"><b>Kıymalı Pide</b><span>Fırından sıcak, ince hamurlu kıymalı pide</span></div>
+        <div class="item"><b>Sucuklu Kaşarlı Pizza</b><span>Fırından sıcak, dilimlenmiş pizza</span></div>
+      </div>
+
+      <div class="mgroup">
+        <h3>🥗 Yanında Gelenler &amp; Tatlı</h3>
+        <div class="item"><b>Taze Salatalar &amp; Meze</b><span>Mevsim salata, soğan-maydanoz, acılı ezme ve biber turşusu</span></div>
+        <div class="item"><b>Katmer</b><span>Yemeğin ardından sıcak katmer</span></div>
+        <div class="item"><b>Soğuk İçecekler &amp; Çay</b><span>Meşrubat çeşitleri ve yemek sonrası ikram çay</span></div>
+      </div>
+    </div>
+    <p class="note">Güncel fiyatlar ve paket sipariş için arayın: <a href="tel:+902245027292">0224 502 72 92</a> · Yemeksepeti ve Trendyol Go üzerinden de sipariş verebilirsiniz.</p>
+  </div>
+</section>
+
+<section id="neden" class="soft">
+  <div class="wrap">
+    <h2>Neden Bizi Tercih Ediyorlar?</h2>
+    <p class="lead">Misafirlerimizin yorumlarında en sık öne çıkan özelliklerimiz.</p>
+    <div class="feats">
+      <div class="feat"><div class="ico">🔥</div><b>İnce hamur, bol malzeme</b><span>Fırından sıcak çıkan lahmacun ve pideler.</span></div>
+      <div class="feat"><div class="ico">✨</div><b>Tertemiz salon</b><span>Hijyen ve temizliğe özen gösteren ferah ortam.</span></div>
+      <div class="feat"><div class="ico">⚡</div><b>Hızlı ve ilgili servis</b><span>Beklemeden servis, güler yüzlü ekip ve çay ikramı.</span></div>
+      <div class="feat"><div class="ico">🥗</div><b>Taze salata ve meze</b><span>Siparişlerin yanında taze salatalar ve acılı ezme.</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="yorumlar">
+  <div class="wrap">
+    <h2>Misafirlerimiz Ne Diyor?</h2>
+    <div class="gsum">
+      <div class="big">4,7</div>
+      <div><span class="stars">★★★★★</span><br><span style="color:var(--muted)">Google Haritalar'da 47 yorum</span></div>
+    </div>
+    <div class="reviews">
+      <div class="rev"><span class="stars">★★★★★</span>
+        <p>“Gemlik'te yiyebileceğiniz en lezzetli lahmacun ve pidelerden biri burada. Hamuru ince, malzemesi bol, mekân temiz, servis hızlı.”</p>
+        <cite>— Şerife</cite></div>
+      <div class="rev"><span class="stars">★★★★★</span>
+        <p>“Ben kuşbaşı kaşarlı pide yedim, servis çok hızlıydı; pide gerçekten malzemesiyle ve lezzetiyle harikaydı. Salatalar tazecik ve tertemizdi.”</p>
+        <cite>— Zeynep</cite></div>
+      <div class="rev"><span class="stars">★★★★★</span>
+        <p>“Harika hizmet, hızlı servis ve kalitesi ile öne çıkan bir mekân. Bu lezzetleri tavsiye ederim.”</p>
+        <cite>— Erol</cite></div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <h2>Salonumuzdan &amp; Fırınımızdan</h2>
+    <p class="lead">Kendi lahmacun, pide ve salon fotoğraflarınızla doldurulacak alan.</p>
+    <div class="gallery">
+      <div class="ph">Sıcak lahmacun &amp; salata</div>
+      <div class="ph">Kuşbaşı kaşarlı pide</div>
+      <div class="ph">Katmer &amp; çay</div>
+      <div class="ph">Salon iç görünüm</div>
+    </div>
+  </div>
+</section>
+
+<section id="iletisim" class="soft">
+  <div class="wrap">
+    <h2>Bize Ulaşın</h2>
+    <p class="lead">Orhangazi Caddesi, Kalyon Apartmanı altındayız. Paket sipariş için arayabilirsiniz.</p>
+    <div class="contact">
+      <div class="info">
+        <div class="row"><div class="k">📞</div><div>
+          <div style="color:var(--muted);font-size:14px">Telefon &amp; Paket Sipariş</div>
+          <a href="tel:+902245027292">0224 502 72 92</a></div></div>
+        <div class="row"><div class="k">📍</div><div>
+          <div style="color:var(--muted);font-size:14px">Adres</div>
+          Hamidiye Mah. Orhangazi Cd. Kalyon Apt.<br>16600 Gemlik / Bursa
+          <br><a href="https://maps.app.goo.gl/hTSsfnBnWSyrqsc46" target="_blank" rel="noopener" style="color:var(--terra-dark)">Yol tarifi al →</a></div></div>
+        <div class="row" style="display:block">
+          <div style="display:flex;gap:14px;align-items:center;margin-bottom:8px"><div class="k">🕚</div><b>Çalışma Saatleri</b></div>
+          <table id="hours">
+            <tr data-d="1"><td>Pazartesi</td><td>11:00 – 21:00</td></tr>
+            <tr data-d="2"><td>Salı</td><td>11:00 – 21:00</td></tr>
+            <tr data-d="3"><td>Çarşamba</td><td>11:00 – 21:00</td></tr>
+            <tr data-d="4"><td>Perşembe</td><td>11:00 – 21:00</td></tr>
+            <tr data-d="5"><td>Cuma</td><td>11:00 – 21:00</td></tr>
+            <tr data-d="6"><td>Cumartesi</td><td>11:00 – 21:00</td></tr>
+            <tr data-d="0"><td>Pazar</td><td>13:00 – 21:00</td></tr>
+          </table>
+        </div>
+      </div>
+      <div class="map">
+        <iframe loading="lazy" title="Gemlik Lahmacun Pide Salonu konum"
+          src="https://maps.google.com/maps?q=40.4279674,29.164044&z=17&hl=tr&output=embed"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© Gemlik Lahmacun Pide Salonu</span>
+    <span>Hamidiye, Orhangazi Cd. · Gemlik</span>
+  </div>
+</footer>
+
+<a class="fab" href="tel:+902245027292">📞 Paket Sipariş: 0224 502 72 92</a>
+
+<script>
+  var d=new Date().getDay(),r=document.querySelector('#hours tr[data-d="'+d+'"]');
+  if(r){r.classList.add('today');r.lastElementChild.textContent+=' · Bugün';}
+</script>
+</body>
+</html>
