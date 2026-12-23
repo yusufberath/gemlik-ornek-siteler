@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Öz Adana Kebapçısı | Metin Usta · Gemlik</title>
+<meta name="description" content="Öz Adana Kebapçısı – Gemlik Kuvayi Milliye Bulvarı'nda Metin Usta'nın ocakbaşında közde Adana kebap ve Adana dürüm. Pazartesi–Cumartesi 11:00–21:00.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --char:#1E1C1B; --char2:#2A2725; --cream:#F6EFE3; --red:#C62828; --red-dark:#A61F1F; --copper:#B87333;
+    --ink:#1E1C1B; --muted:#6E655E; --line:#E7DCCB;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:Inter,system-ui,sans-serif;color:var(--ink);background:#fff;line-height:1.6}
+  a{color:inherit}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  .oswald{font-family:Oswald,sans-serif;text-transform:uppercase;letter-spacing:1px}
+
+  header{position:sticky;top:0;z-index:10;background:var(--char);color:#fff}
+  header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .brand{font-family:Oswald,sans-serif;font-weight:700;font-size:20px;letter-spacing:1.5px;text-decoration:none}
+  nav a{margin-left:22px;text-decoration:none;font-weight:500;color:#cfc7bf;font-size:15px}
+  nav a:hover{color:#fff}
+  .call-top{background:var(--red);color:#fff !important;padding:9px 16px;border-radius:8px;font-weight:600}
+  @media(max-width:720px){nav a:not(.call-top){display:none}}
+
+  /* Tabela: koyu zemin, beyaz harf */
+  .hero{background:var(--char);color:#fff;border-bottom:10px solid var(--cream);position:relative}
+  .hero::after{content:"";position:absolute;left:0;right:0;bottom:-10px;height:10px;
+    background:repeating-linear-gradient(90deg,var(--cream) 0 40px,#efe4d2 40px 80px)}
+  .hero .wrap{padding:72px 20px 70px;display:grid;grid-template-columns:1.3fr 1fr;gap:40px;align-items:center}
+  @media(max-width:820px){.hero .wrap{grid-template-columns:1fr}}
+  .hero small{color:#cfc7bf;font-weight:600;font-size:13px;letter-spacing:2px}
+  .hero h1{font-family:Oswald,sans-serif;font-weight:700;font-size:clamp(48px,9vw,96px);line-height:.95;margin:14px 0 18px;letter-spacing:2px;
+    text-shadow:0 2px 0 #000, 0 4px 10px rgba(0,0,0,.4)}
+  .hero p{font-size:clamp(16px,2.2vw,19px);color:#e8e1d9;max-width:520px}
+  .rating{display:flex;align-items:center;gap:10px;margin:22px 0 28px;font-weight:600}
+  .stars{color:#F5B400;letter-spacing:2px;font-size:20px}
+  .btns{display:flex;flex-wrap:wrap;gap:12px}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:14px 22px;border-radius:10px;font-weight:700;text-decoration:none;font-size:16px}
+  .btn-red{background:var(--red);color:#fff}
+  .btn-ghost{border:2px solid rgba(255,255,255,.5);color:#fff}
+
+  /* Bakır ocak plakası */
+  .plate{background:linear-gradient(135deg,#C98A4B,#9C5E28 55%,#C68549);border-radius:14px;padding:34px 24px;text-align:center;
+    box-shadow:inset 0 2px 0 rgba(255,255,255,.35), inset 0 -3px 0 rgba(0,0,0,.25), 0 18px 40px rgba(0,0,0,.45)}
+  .plate .t{font-family:Oswald,sans-serif;font-weight:700;font-size:clamp(34px,5vw,48px);letter-spacing:4px;color:#FBE3C6;
+    text-shadow:0 -1px 0 rgba(0,0,0,.35), 0 1px 0 rgba(255,255,255,.35)}
+  .plate .s{color:#FBE3C6;opacity:.9;font-weight:600;letter-spacing:3px;font-size:13px;margin-top:6px}
+  .embers{display:flex;justify-content:center;gap:8px;margin-top:20px}
+  .embers i{width:10px;height:10px;border-radius:50%;background:#FF7A1A;box-shadow:0 0 12px #FF6A00}
+  .embers i:nth-child(2n){background:#FFB347}
+
+  section{padding:72px 0}
+  h2{font-family:Oswald,sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:1px;font-size:clamp(28px,4vw,40px);line-height:1.1;margin-bottom:10px}
+  .lead{color:var(--muted);max-width:640px;margin-bottom:36px}
+
+  /* Menü */
+  .menu{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+  @media(max-width:820px){.menu{grid-template-columns:1fr}}
+  .mgroup{border:1px solid var(--line);border-radius:14px;padding:26px}
+  .mgroup h3{font-family:Oswald,sans-serif;text-transform:uppercase;letter-spacing:1px;color:var(--red);font-size:20px;margin-bottom:12px}
+  .item{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px dashed var(--line)}
+  .item:last-child{border-bottom:0}
+  .item b{display:block}
+  .item span{color:var(--muted);font-size:14px}
+  .item .p{color:var(--muted);font-size:13px;white-space:nowrap}
+  .tag{display:inline-block;background:var(--red);color:#fff;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;margin-left:6px;vertical-align:middle;letter-spacing:.5px}
+  .note{margin-top:20px;font-size:14px;color:var(--muted)}
+  .note a{color:var(--red-dark);font-weight:600}
+
+  /* Sofra */
+  .table{background:var(--cream)}
+  .sides{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+  .side{background:#fff;border-radius:12px;padding:18px;display:flex;gap:12px;align-items:center}
+  .side .e{font-size:26px}
+  .side b{display:block;font-size:15px}
+  .side span{color:var(--muted);font-size:13px}
+
+  /* Usta */
+  .usta{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:center}
+  @media(max-width:820px){.usta{grid-template-columns:1fr}}
+  .feats{display:grid;gap:12px}
+  .feat{display:flex;gap:14px;align-items:flex-start}
+  .feat .d{flex:none;width:30px;height:30px;border-radius:50%;background:var(--char);color:#fff;display:grid;place-items:center;font-size:14px}
+  .feat b{display:block}
+  .feat span{color:var(--muted);font-size:14px}
+
+  /* Yorumlar */
+  .gsum{display:flex;align-items:center;gap:16px;margin-bottom:28px}
+  .gsum .big{font-family:Oswald,sans-serif;font-weight:700;font-size:54px;line-height:1}
+  .reviews{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+  .rev{background:#fff;border:1px solid var(--line);border-top:4px solid var(--red);border-radius:12px;padding:20px 22px}
+  .rev .stars{font-size:15px}
+  .rev p{margin:8px 0 10px;font-size:15.5px}
+  .rev cite{font-style:normal;font-weight:600;color:var(--muted);font-size:14px}
+
+  .gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+  .ph{aspect-ratio:4/3;border-radius:12px;background:repeating-linear-gradient(45deg,#F6EFE3,#F6EFE3 12px,#EFE4D2 12px,#EFE4D2 24px);
+      border:1px dashed #D9C6A8;display:grid;place-items:center;text-align:center;color:#9A8466;font-size:13px;font-weight:600;padding:10px}
+
+  .contact{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+  @media(max-width:820px){.contact{grid-template-columns:1fr}}
+  .info{display:grid;gap:14px}
+  .row{display:flex;gap:14px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+  .row .k{flex:none;width:38px;height:38px;border-radius:10px;background:var(--cream);display:grid;place-items:center;font-size:18px}
+  .row a{font-weight:600;text-decoration:none}
+  .row a:hover{color:var(--red-dark)}
+  table{width:100%;border-collapse:collapse;font-size:15px}
+  td{padding:5px 0;border-bottom:1px dashed var(--line)}
+  td:last-child{text-align:right;font-weight:600}
+  tr.closed td:last-child{color:var(--red)}
+  tr.today td{color:var(--red-dark)}
+  .map{border-radius:14px;overflow:hidden;border:1px solid var(--line);min-height:380px}
+  .map iframe{width:100%;height:100%;min-height:380px;border:0}
+
+  footer{background:var(--char);color:#cfc7bf;padding:28px 0;font-size:14px}
+  footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+
+  .fab{display:none}
+  @media(max-width:720px){
+    .fab{display:flex;position:fixed;left:16px;right:16px;bottom:16px;z-index:20;justify-content:center;gap:8px;
+         background:var(--red);color:#fff;padding:15px;border-radius:12px;font-weight:700;text-decoration:none;box-shadow:0 8px 24px rgba(198,40,40,.4)}
+    footer{padding-bottom:96px}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="#">ÖZ ADANA KEBAP</a>
+    <nav>
+      <a href="#menu">Menü</a>
+      <a href="#usta">Metin Usta</a>
+      <a href="#yorumlar">Yorumlar</a>
+      <a href="#iletisim">İletişim</a>
+      <a class="call-top" href="tel:+902245133114">Ara</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" style="padding:0">
+  <div class="wrap">
+    <div>
+      <small>GEMLİK · KUVAYİ MİLLİYE BULVARI</small>
+      <h1>ÖZ ADANA<br>KEBAP</h1>
+      <p>Metin Usta'nın ocakbaşında, közde pişen Adana kebap ve dürüm. Küçük, temiz bir aile işletmesi.</p>
+      <div class="rating">
+        <span class="stars">★★★★★</span>
+        <span>4,7 · Google'da 386 yorum</span>
+      </div>
+      <div class="btns">
+        <a class="btn btn-red" href="tel:+902245133114">📞 0224 513 31 14</a>
+        <a class="btn btn-ghost" href="https://maps.app.goo.gl/ibFrBz3DPCkPk6kb9" target="_blank" rel="noopener">📍 Yol Tarifi</a>
+      </div>
+    </div>
+    <div class="plate" aria-hidden="true">
+      <div class="t">METİN USTA</div>
+      <div class="s">OCAKBAŞI</div>
+      <div class="embers"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
+  </div>
+</section>
+
+<section id="menu">
+  <div class="wrap">
+    <h2>Menü</h2>
+    <p class="lead">Hepsi ocakta, kömür ateşinde pişer.</p>
+    <div class="menu">
+      <div class="mgroup">
+        <h3>Kebaplar</h3>
+        <div class="item"><div><b>Adana Kebap <span class="tag">EN ÇOK SÖYLENEN</span></b><span>Yağlı lavaş üzerinde, közlenmiş biber ve domatesle</span></div><div class="p">Porsiyon</div></div>
+        <div class="item"><div><b>Adana Dürüm</b><span>Közde ısıtılmış lavaşa sarılı Adana, közlenmiş domates ve yeşillik</span></div><div class="p">Dürüm</div></div>
+        <div class="item"><div><b>Tavuk Kanat</b><span>Ocakta pişmiş tavuk kanat</span></div><div class="p">Porsiyon</div></div>
+        <div class="item"><div><b>Tavuk Şiş</b><span>Ocakta pişmiş tavuk şiş</span></div><div class="p">Porsiyon</div></div>
+        <div class="item"><div><b>Kuşbaşı</b><span>Ocakta pişmiş kuşbaşı</span></div><div class="p">Porsiyon</div></div>
+        <div class="item"><div><b>Karışık Tabak</b><span>Ocaktan karışık</span></div><div class="p">Tabak</div></div>
+      </div>
+      <div class="mgroup">
+        <h3>İçecekler</h3>
+        <div class="item"><div><b>Ayran</b></div></div>
+        <div class="item"><div><b>Kola</b></div></div>
+        <div class="item"><div><b>Soda</b></div></div>
+      </div>
+    </div>
+    <p class="note">Güncel fiyatlar ve günün menüsü için arayın: <a href="tel:+902245133114">0224 513 31 14</a></p>
+  </div>
+</section>
+
+<section class="table">
+  <div class="wrap">
+    <h2>Sofraya Gelenler</h2>
+    <p class="lead">Kebabın yanında masaya bunlar gelir.</p>
+    <div class="sides">
+      <div class="side"><div class="e">🫓</div><div><b>Lavaş</b><span>Közde ısıtılmış</span></div></div>
+      <div class="side"><div class="e">🌶️</div><div><b>Közlenmiş Biber</b><span>Ocaktan, bütün halde</span></div></div>
+      <div class="side"><div class="e">🍅</div><div><b>Közlenmiş Domates</b><span>Ocaktan</span></div></div>
+      <div class="side"><div class="e">🧅</div><div><b>Sumaklı Soğan</b><span>Maydanoz ve limonla</span></div></div>
+      <div class="side"><div class="e">🥗</div><div><b>Çoban Salata</b><span>Domates, soğan, maydanoz</span></div></div>
+      <div class="side"><div class="e">🫙</div><div><b>Turşu Biber</b><span>Masada</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="usta">
+  <div class="wrap usta">
+    <div>
+      <h2>Metin Usta'nın Ocağı</h2>
+      <p class="lead" style="margin-bottom:24px">Bakır ocağın başında Metin Usta durur. Kıyma şişe sarılır, kömür ateşinde pişer, lavaş aynı ateşte ısınır.</p>
+      <div class="feats">
+        <div class="feat"><div class="d">🔥</div><div><b>Kömür ateşinde ocakbaşı</b><span>Kebap, biber ve domates aynı közde pişer.</span></div></div>
+        <div class="feat"><div class="d">👨‍👩‍👧</div><div><b>Aile işletmesi</b><span>Samimi, mahalle esnafı sıcaklığında.</span></div></div>
+        <div class="feat"><div class="d">✨</div><div><b>Temiz ve sade</b><span>Küçük ama tertemiz bir dükkân.</span></div></div>
+        <div class="feat"><div class="d">🪑</div><div><b>Kapı önünde masalar</b><span>İçeride ya da dışarıda oturabilirsiniz.</span></div></div>
+        <div class="feat"><div class="d">♿</div><div><b>Tekerlekli sandalyeye uygun</b><span>Oturma alanı erişilebilir.</span></div></div>
+      </div>
+    </div>
+    <div class="gallery" style="grid-template-columns:1fr 1fr">
+      <div class="ph">Ocakbaşı / Metin Usta fotoğrafı</div>
+      <div class="ph">Adana kebap tabağı</div>
+      <div class="ph">Adana dürüm</div>
+      <div class="ph">Dükkân önü ve masalar</div>
+    </div>
+  </div>
+</section>
+
+<section id="yorumlar" class="table">
+  <div class="wrap">
+    <h2>Misafirlerimiz Ne Diyor?</h2>
+    <div class="gsum">
+      <div class="big">4,7</div>
+      <div><span class="stars">★★★★★</span><br><span style="color:var(--muted)">Google Haritalar'da 386 yorum</span></div>
+    </div>
+    <div class="reviews">
+      <div class="rev"><span class="stars">★★★★★</span>
+        <p>“Dürüm lavaşını çok başarılı bir şekilde servis ediyorlar ve aşırı lezzetli.”</p>
+        <cite>— Ayşenur</cite></div>
+      <div class="rev"><span class="stars">★★★★★</span>
+        <p>“Geldik, yedik, içtik. Herkesin emeğine sağlık. Aile işletmesi, lezzetli, hijyen 10 10 10.”</p>
+        <cite>— Ferhat</cite></div>
+      <div class="rev"><span class="stars">★★★★★</span>
+        <p>“Best Adana kebap in Turkey, so fresh and delicious.”</p>
+        <cite>— Mohammed</cite></div>
+    </div>
+  </div>
+</section>
+
+<section id="iletisim">
+  <div class="wrap">
+    <h2>Bize Ulaşın</h2>
+    <p class="lead">Kuvayi Milliye Bulvarı üzerindeyiz. Paket için arayabilirsiniz.</p>
+    <div class="contact">
+      <div class="info">
+        <div class="row"><div class="k">📞</div><div>
+          <div style="color:var(--muted);font-size:14px">Telefon</div>
+          <a href="tel:+902245133114">0224 513 31 14</a></div></div>
+        <div class="row"><div class="k">📍</div><div>
+          <div style="color:var(--muted);font-size:14px">Adres</div>
+          Eşref Dinçer Mah. Kuvayi Milliye Bulvarı No:25A<br>16600 Gemlik / Bursa
+          <br><a href="https://maps.app.goo.gl/ibFrBz3DPCkPk6kb9" target="_blank" rel="noopener" style="color:var(--red-dark)">Yol tarifi al →</a></div></div>
+        <div class="row" style="display:block">
+          <div style="display:flex;gap:14px;align-items:center;margin-bottom:8px"><div class="k">🕚</div><b>Çalışma Saatleri</b></div>
+          <table id="hours">
+            <tr data-d="1"><td>Pazartesi</td><td>11:00 – 21:00</td></tr>
+            <tr data-d="2"><td>Salı</td><td>11:00 – 21:00</td></tr>
+            <tr data-d="3"><td>Çarşamba</td><td>11:00 – 21:00</td></tr>
+            <tr data-d="4"><td>Perşembe</td><td>11:00 – 21:00</td></tr>
+            <tr data-d="5"><td>Cuma</td><td>11:00 – 21:00</td></tr>
+            <tr data-d="6"><td>Cumartesi</td><td>11:00 – 21:00</td></tr>
+            <tr data-d="0" class="closed"><td>Pazar</td><td>Kapalı</td></tr>
+          </table>
+        </div>
+      </div>
+      <div class="map">
+        <iframe loading="lazy" title="Öz Adana Kebapçısı konum"
+          src="https://maps.google.com/maps?q=40.431226,29.158299&z=17&hl=tr&output=embed"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© Öz Adana Kebapçısı · Metin Usta · Gemlik</span>
+    <span>Kuvayi Milliye Bl. No:25A</span>
+  </div>
+</footer>
+
+<a class="fab" href="tel:+902245133114">📞 Ara: 0224 513 31 14</a>
+
+<script>
+  var d=new Date().getDay(),r=document.querySelector('#hours tr[data-d="'+d+'"]');
+  if(r){r.classList.add('today');r.lastElementChild.textContent+=' · Bugün';}
+</script>
+</body>
+</html>
