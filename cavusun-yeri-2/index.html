@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Çavuş'un Yeri 2 Döner | Gemlik</title>
+<meta name="description" content="Çavuş'un Yeri 2 Döner – Gemlik Hamidiye'de günlük taze tavuk döner, pilav üstü döner. İçeride servis ve paket servis. Her gün 09:00–21:30.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --orange:#F26B1D; --orange-dark:#D4550E; --cream:#FBF4EA; --ink:#1F1A17; --muted:#6B625B; --line:#EADFD2;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:Inter,system-ui,sans-serif;color:var(--ink);background:#fff;line-height:1.6}
+  a{color:inherit}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+
+  /* Üst bar */
+  header{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid var(--line)}
+  header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+  .badge{width:40px;height:40px;border-radius:50%;background:var(--orange);display:grid;place-items:center}
+  .brand b{font-family:"Archivo Black",sans-serif;font-size:18px;letter-spacing:.3px}
+  .brand b span{color:var(--orange)}
+  nav a{margin-left:22px;text-decoration:none;font-weight:500;color:var(--muted);font-size:15px}
+  nav a:hover{color:var(--orange)}
+  .call-top{background:var(--orange);color:#fff !important;padding:9px 16px;border-radius:999px;font-weight:600}
+  @media(max-width:720px){nav a:not(.call-top){display:none}}
+
+  /* Tabela tarzı giriş */
+  .hero{background:var(--orange);color:#fff;position:relative;overflow:hidden}
+  .hero .wrap{padding:72px 20px 64px}
+  .hero small{display:inline-block;background:rgba(255,255,255,.18);padding:6px 12px;border-radius:999px;font-weight:600;font-size:13px;letter-spacing:.5px}
+  .hero h1{font-family:"Archivo Black",sans-serif;font-size:clamp(44px,9vw,92px);line-height:1;margin:18px 0 6px;text-shadow:3px 3px 0 rgba(0,0,0,.18)}
+  .hero h1 em{font-style:normal;font-size:.45em;color:var(--ink);vertical-align:top;margin-left:6px}
+  .strip{display:inline-block;background:#F1F1F1;color:var(--ink);font-family:"Archivo Black",sans-serif;font-size:clamp(20px,4vw,30px);padding:4px 18px;letter-spacing:6px;margin-bottom:22px}
+  .hero p{font-size:clamp(16px,2.2vw,19px);max-width:560px;opacity:.95}
+  .rating{display:flex;align-items:center;gap:10px;margin:22px 0 28px;font-weight:600}
+  .stars{color:#FFD54A;letter-spacing:2px;font-size:20px}
+  .btns{display:flex;flex-wrap:wrap;gap:12px}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:14px 22px;border-radius:12px;font-weight:700;text-decoration:none;font-size:16px}
+  .btn-white{background:#fff;color:var(--orange-dark)}
+  .btn-ghost{border:2px solid rgba(255,255,255,.7);color:#fff}
+  .hero .col{position:absolute;right:-10px;top:0;bottom:0;width:120px;display:flex;align-items:center;justify-content:center;
+    font-family:"Archivo Black",sans-serif;font-size:56px;writing-mode:vertical-rl;letter-spacing:18px;color:rgba(255,255,255,.14)}
+  @media(max-width:720px){.hero .col{display:none}}
+
+  section{padding:72px 0}
+  h2{font-family:"Archivo Black",sans-serif;font-size:clamp(28px,4vw,38px);line-height:1.15;margin-bottom:10px}
+  .lead{color:var(--muted);max-width:620px;margin-bottom:36px}
+
+  /* Lezzetlerimiz */
+  .menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+  .card{border:1px solid var(--line);border-radius:16px;padding:26px;background:#fff}
+  .card .ico{width:48px;height:48px;border-radius:12px;background:var(--cream);display:grid;place-items:center;font-size:24px;margin-bottom:14px}
+  .card h3{font-size:19px;margin-bottom:6px}
+  .card p{color:var(--muted);font-size:15px}
+  .note{margin-top:22px;font-size:14px;color:var(--muted)}
+  .note a{color:var(--orange-dark);font-weight:600}
+
+  /* Neden biz */
+  .why{background:var(--cream)}
+  .feats{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+  .feat{display:flex;gap:14px;align-items:flex-start;background:#fff;border-radius:14px;padding:18px}
+  .feat .dot{flex:none;width:36px;height:36px;border-radius:50%;background:var(--orange);color:#fff;display:grid;place-items:center;font-weight:700}
+  .feat b{display:block}
+  .feat span{color:var(--muted);font-size:14px}
+
+  /* Yorumlar */
+  .reviews{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+  .rev{border-left:4px solid var(--orange);background:#fff;padding:20px 22px;border-radius:0 14px 14px 0;box-shadow:0 1px 0 var(--line)}
+  .rev .stars{font-size:15px}
+  .rev p{margin:8px 0 10px;font-size:15.5px}
+  .rev cite{font-style:normal;font-weight:600;color:var(--muted);font-size:14px}
+  .gsum{display:flex;align-items:center;gap:16px;margin-bottom:28px}
+  .gsum .big{font-family:"Archivo Black",sans-serif;font-size:48px;line-height:1}
+
+  /* Fotoğraflar */
+  .gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+  .ph{aspect-ratio:4/3;border-radius:14px;background:repeating-linear-gradient(45deg,#FBF4EA,#FBF4EA 12px,#F6EADB 12px,#F6EADB 24px);
+      border:1px dashed #E2CDB5;display:grid;place-items:center;text-align:center;color:#A88B6D;font-size:13px;font-weight:600;padding:10px}
+
+  /* İletişim */
+  .contact{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+  @media(max-width:820px){.contact{grid-template-columns:1fr}}
+  .info{display:grid;gap:14px}
+  .row{display:flex;gap:14px;align-items:flex-start;border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+  .row .k{flex:none;width:38px;height:38px;border-radius:10px;background:var(--cream);display:grid;place-items:center;font-size:18px}
+  .row a{font-weight:600;text-decoration:none}
+  .row a:hover{color:var(--orange-dark)}
+  table{width:100%;border-collapse:collapse;font-size:15px}
+  td{padding:5px 0;border-bottom:1px dashed var(--line)}
+  td:last-child{text-align:right;font-weight:600}
+  tr.today td{color:var(--orange-dark)}
+  .map{border-radius:16px;overflow:hidden;border:1px solid var(--line);min-height:380px}
+  .map iframe{width:100%;height:100%;min-height:380px;border:0}
+
+  footer{background:var(--ink);color:#cfc6bd;padding:28px 0;font-size:14px}
+  footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+
+  /* Mobil sabit arama butonu */
+  .fab{display:none}
+  @media(max-width:720px){
+    .fab{display:flex;position:fixed;left:16px;right:16px;bottom:16px;z-index:20;justify-content:center;gap:8px;
+         background:var(--orange);color:#fff;padding:15px;border-radius:14px;font-weight:700;text-decoration:none;box-shadow:0 8px 24px rgba(242,107,29,.4)}
+    footer{padding-bottom:96px}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="#">
+      <span class="badge" aria-hidden="true">
+        <!-- aşçı şapkası -->
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><path d="M12 3a4.5 4.5 0 0 0-4.2 2.9A4 4 0 0 0 6 13.6V19a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1v-5.4a4 4 0 0 0-1.8-7.7A4.5 4.5 0 0 0 12 3Zm-4 14h8v1H8v-1Z"/></svg>
+      </span>
+      <b>ÇAVUŞ'UN <span>YERİ 2</span></b>
+    </a>
+    <nav>
+      <a href="#lezzetler">Lezzetlerimiz</a>
+      <a href="#yorumlar">Yorumlar</a>
+      <a href="#iletisim">İletişim</a>
+      <a class="call-top" href="tel:+905384076247">Hemen Ara</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" style="padding:0">
+  <div class="col" aria-hidden="true">DÖNER</div>
+  <div class="wrap">
+    <small>GEMLİK · HAMİDİYE</small>
+    <h1>ÇAVUŞ'UN<em>YERİ 2</em></h1>
+    <div class="strip">DÖNER</div>
+    <p>Günlük gelen taze tavuk döner, temiz bir mutfak ve güler yüzlü hizmet. İster içeride oturun, ister telefonla paket söyleyin.</p>
+    <div class="rating">
+      <span class="stars">★★★★★</span>
+      <span>5,0 · Google'da 120 yorum</span>
+    </div>
+    <div class="btns">
+      <a class="btn btn-white" href="tel:+905384076247">📞 Paket Sipariş Ver</a>
+      <a class="btn btn-ghost" href="https://maps.app.goo.gl/yeRiEXapkV8S2Fh18" target="_blank" rel="noopener">📍 Yol Tarifi Al</a>
+    </div>
+  </div>
+</section>
+
+<section id="lezzetler">
+  <div class="wrap">
+    <h2>Lezzetlerimiz</h2>
+    <p class="lead">İşimiz döner. Tavuk dönerimiz her gün taze gelir, ustamızın elinde ocakta pişer.</p>
+    <div class="menu">
+      <div class="card">
+        <div class="ico">🥙</div>
+        <h3>Tavuk Döner</h3>
+        <p>Günlük gelen taze tavuk, ocakta ağır ağır pişer. Doyurucu, bol porsiyon.</p>
+      </div>
+      <div class="card">
+        <div class="ico">🍚</div>
+        <h3>Pilav Üstü Döner</h3>
+        <p>Pilavın üzerinde sıcak döner. Misafirlerimizin en sevdiği tabak.</p>
+      </div>
+      <div class="card">
+        <div class="ico">🫖</div>
+        <h3>Yemek Sonrası Çay</h3>
+        <p>Yemeğinizin ardından ince belli bardakta demli çayımız bizden.</p>
+      </div>
+    </div>
+    <p class="note">Güncel menü ve fiyatlar için bizi arayın: <a href="tel:+905384076247">0538 407 62 47</a></p>
+  </div>
+</section>
+
+<section class="why">
+  <div class="wrap">
+    <h2>Neden Çavuş'un Yeri?</h2>
+    <p class="lead">Müşterilerimizin yorumlarında en çok bunlar geçiyor:</p>
+    <div class="feats">
+      <div class="feat"><div class="dot">1</div><div><b>Günlük taze et</b><span>Tavuk döner her gün taze gelir.</span></div></div>
+      <div class="feat"><div class="dot">2</div><div><b>Tertemiz mutfak</b><span>Hijyen önceliğimiz.</span></div></div>
+      <div class="feat"><div class="dot">3</div><div><b>Hızlı paket servis</b><span>Telefonla sipariş, kapınıza sıcak gelir.</span></div></div>
+      <div class="feat"><div class="dot">4</div><div><b>Aile ortamı</b><span>Sakin, temiz, ailece oturulacak bir yer.</span></div></div>
+      <div class="feat"><div class="dot">5</div><div><b>Esnaf samimiyeti</b><span>Güler yüz ve yemekten sonra ikram çay.</span></div></div>
+      <div class="feat"><div class="dot">6</div><div><b>Haftanın her günü açık</b><span>Pazar dahil, 09:00'dan itibaren.</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="yorumlar">
+  <div class="wrap">
+    <h2>Misafirlerimiz Ne Diyor?</h2>
+    <div class="gsum">
+      <div class="big">5,0</div>
+      <div><span class="stars" style="color:#F5B400">★★★★★</span><br><span style="color:var(--muted)">Google Haritalar'da 120 yorum</span></div>
+    </div>
+    <div class="reviews">
+      <div class="rev"><span class="stars" style="color:#F5B400">★★★★★</span>
+        <p>“Pilav üstü döner söyledik ve gerçekten çok memnun kaldık. Lezzeti harikaydı, kullanılan etin kalitesi ve tadı hemen fark ediliyordu.”</p>
+        <cite>— Muratcan</cite></div>
+      <div class="rev"><span class="stars" style="color:#F5B400">★★★★★</span>
+        <p>“Tavuk döneri günlük olarak geldiği için hem sağlıklı hem de tazeydi. Hijyen bakımından gayet başarılı.”</p>
+        <cite>— Ahmet</cite></div>
+      <div class="rev"><span class="stars" style="color:#F5B400">★★★★★</span>
+        <p>“Hem bol porsiyonlu hem çok lezzetliydi. Ayrıca hızlı servis. Hijyen açısından kesinlikle tavsiye edebileceğim bir yer.”</p>
+        <cite>— Kübra</cite></div>
+      <div class="rev"><span class="stars" style="color:#F5B400">★★★★★</span>
+        <p>“Çok güzeldi, çok memnun kaldık. Sonrasında çay ikramı da yaptılar, teşekkürler.”</p>
+        <cite>— Emir</cite></div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <h2>Dükkânımızdan</h2>
+    <p class="lead">Kendi fotoğraflarınızla doldurulacak alan.</p>
+    <div class="gallery">
+      <div class="ph">Dükkân önü / tabela fotoğrafı</div>
+      <div class="ph">Döner ocağı fotoğrafı</div>
+      <div class="ph">Pilav üstü döner tabağı</div>
+      <div class="ph">Oturma alanı fotoğrafı</div>
+    </div>
+  </div>
+</section>
+
+<section id="iletisim" class="why">
+  <div class="wrap">
+    <h2>Bize Ulaşın</h2>
+    <p class="lead">Paket sipariş için arayın ya da Hamidiye'deki dükkânımıza buyurun.</p>
+    <div class="contact">
+      <div class="info">
+        <div class="row"><div class="k">📞</div><div>
+          <div style="color:var(--muted);font-size:14px">Paket Sipariş</div>
+          <a href="tel:+905384076247">0538 407 62 47</a><br>
+          <a href="tel:+902245144242">0224 514 42 42</a></div></div>
+        <div class="row"><div class="k">📍</div><div>
+          <div style="color:var(--muted);font-size:14px">Adres</div>
+          Hamidiye Mah. Kuvayi Milliye Bulvarı No:55 D:C<br>16600 Gemlik / Bursa
+          <br><a href="https://maps.app.goo.gl/yeRiEXapkV8S2Fh18" target="_blank" rel="noopener" style="color:var(--orange-dark)">Yol tarifi al →</a></div></div>
+        <div class="row" style="display:block">
+          <div style="display:flex;gap:14px;align-items:center;margin-bottom:8px"><div class="k">🕘</div><b>Çalışma Saatleri</b></div>
+          <table id="hours">
+            <tr data-d="1"><td>Pazartesi</td><td>09:00 – 21:30</td></tr>
+            <tr data-d="2"><td>Salı</td><td>09:00 – 21:30</td></tr>
+            <tr data-d="3"><td>Çarşamba</td><td>09:00 – 21:30</td></tr>
+            <tr data-d="4"><td>Perşembe</td><td>09:00 – 21:30</td></tr>
+            <tr data-d="5"><td>Cuma</td><td>09:00 – 21:00</td></tr>
+            <tr data-d="6"><td>Cumartesi</td><td>09:00 – 21:30</td></tr>
+            <tr data-d="0"><td>Pazar</td><td>09:00 – 21:30</td></tr>
+          </table>
+        </div>
+      </div>
+      <div class="map">
+        <iframe loading="lazy" title="Çavuş'un Yeri 2 konum"
+          src="https://maps.google.com/maps?q=40.4305063,29.1611369&z=17&hl=tr&output=embed"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© Çavuş'un Yeri 2 Döner · Gemlik</span>
+    <span>Kuvayi Milliye Bl. No:55, Hamidiye</span>
+  </div>
+</footer>
+
+<a class="fab" href="tel:+905384076247">📞 Paket Sipariş: 0538 407 62 47</a>
+
+<script>
+  var d=new Date().getDay(),r=document.querySelector('#hours tr[data-d="'+d+'"]');
+  if(r){r.classList.add('today');r.lastElementChild.textContent+=' · Bugün';}
+</script>
+</body>
+</html>
