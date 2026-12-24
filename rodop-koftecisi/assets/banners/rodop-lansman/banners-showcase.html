@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Banner Tasarım Seti | Rodop Köftecisi Gemlik</title>
+  <link href="https://fonts.googleapis.com/css2?family=Karla:wght@400;500;600;700&family=Playfair+Display+SC:wght@700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../design-tokens.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: 'var(--color-primary)',
+            secondary: 'var(--color-secondary)',
+            accent: 'var(--color-accent)',
+            gold: 'var(--color-gold)',
+            background: 'var(--color-background)',
+            surface: 'var(--color-surface)',
+            card: 'var(--color-card)',
+            foreground: 'var(--color-foreground)',
+            'muted-foreground': 'var(--color-muted-foreground)',
+            border: 'var(--color-border)'
+          },
+          fontFamily: {
+            heading: ['Playfair Display', 'Georgia', 'serif'],
+            'display-sc': ['Playfair Display SC', 'Georgia', 'serif'],
+            body: ['Karla', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body { background: var(--color-background); color: var(--color-foreground); font-family: var(--typography-font-body); }
+    h1, h2, h3 { font-family: var(--typography-font-heading); }
+    .preview-frame { position: relative; overflow: hidden; background: var(--color-secondary); border-radius: var(--radius-xl); border: 1px solid var(--color-border); }
+    .preview-frame iframe { border: 0; transform-origin: top left; pointer-events: none; }
+  </style>
+</head>
+<body class="min-h-screen">
+  <header class="bg-secondary text-white py-5 px-4 sm:px-8 border-b border-white/10">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <img src="../../logos/logo-icon.svg" alt="RK" class="w-10 h-10 rounded-full">
+        <div>
+          <h1 class="text-xl font-bold leading-tight">Banner Tasarım Seti (4 Format)</h1>
+          <p class="text-xs text-white/75">Rodop Köftecisi Gemlik · Güvenli alan &amp; kontrast uyumlu HTML/CSS bannerlar</p>
+        </div>
+      </div>
+      <div class="flex flex-wrap gap-2 text-xs font-semibold">
+        <a href="../../../index.html" class="px-3.5 py-2 rounded-lg bg-white/10 hover:bg-white/20">Ana Web Sitesi</a>
+        <a href="../../../cip-showcase.html" class="px-3.5 py-2 rounded-lg bg-white/10 hover:bg-white/20">Marka &amp; CIP</a>
+        <a href="../../designs/slides/rodop-koftecisi-teklif-sunumu.html" class="px-3.5 py-2 rounded-lg bg-primary hover:opacity-90">Teklif Sunumu</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-8 py-10 space-y-10">
+    <div class="bg-card border border-border rounded-2xl p-6 space-y-2">
+      <h2 class="text-2xl font-bold">Sanat Yönetimi Özeti</h2>
+      <p class="text-sm text-muted-foreground">Her banner `banner-design` skill kurallarına göre tam platform boyutlarında, merkezi %70–80 güvenli alan içinde, maksimum 2 font, minimum 4.5:1 kontrast ve sağ altta tek CTA prensibiyle hazırlandı. PNG dışa aktarımı onay sonrası tarayıcı ekran görüntüsü ile tamamlanmak üzere HTML/CSS kaynak olarak teslim edilir.</p>
+    </div>
+
+    <!-- Banner 1: Wide Hero -->
+    <section class="bg-card border border-border rounded-2xl p-6 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-primary">1 · Editorial Stil</span>
+          <h3 class="text-xl font-bold">Web Hero / Billboard Banner (1920 × 640 px)</h3>
+        </div>
+        <a href="editorial-1920x640.html" target="_blank" class="px-4 py-2 rounded-lg bg-primary text-white text-xs font-bold hover:opacity-90">Tam Boyut Aç</a>
+      </div>
+      <div class="preview-frame w-full" style="aspect-ratio: 1920 / 640;" data-w="1920" data-h="640">
+        <iframe src="editorial-1920x640.html" width="1920" height="640" title="Web Hero Editorial Banner"></iframe>
+      </div>
+    </section>
+
+    <div class="grid lg:grid-cols-2 gap-8 items-start">
+      <!-- Banner 2: IG Post -->
+      <section class="bg-card border border-border rounded-2xl p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest text-primary">2 · Photo-Based Stil</span>
+            <h3 class="text-xl font-bold">Instagram Gönderi (1080 × 1080 px)</h3>
+          </div>
+          <a href="photo-based-1080x1080.html" target="_blank" class="px-4 py-2 rounded-lg border border-border text-xs font-bold hover:border-primary">Tam Boyut Aç</a>
+        </div>
+        <div class="preview-frame w-full" style="aspect-ratio: 1 / 1;" data-w="1080" data-h="1080">
+          <iframe src="photo-based-1080x1080.html" width="1080" height="1080" title="Instagram Post Photo Banner"></iframe>
+        </div>
+      </section>
+
+      <!-- Right stack: IG Story + FB Cover -->
+      <div class="space-y-8">
+        <section class="bg-card border border-border rounded-2xl p-6 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-widest text-primary">3 · Bold Typography Stil</span>
+              <h3 class="text-xl font-bold">Facebook Kapak (820 × 312 px)</h3>
+            </div>
+            <a href="bold-type-820x312.html" target="_blank" class="px-4 py-2 rounded-lg border border-border text-xs font-bold hover:border-primary">Tam Boyut Aç</a>
+          </div>
+          <div class="preview-frame w-full" style="aspect-ratio: 820 / 312;" data-w="820" data-h="312">
+            <iframe src="bold-type-820x312.html" width="820" height="312" title="Facebook Cover Banner"></iframe>
+          </div>
+        </section>
+
+        <section class="bg-card border border-border rounded-2xl p-6 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-widest text-primary">4 · Vintage Heritage Stil</span>
+              <h3 class="text-xl font-bold">Instagram Hikaye (1080 × 1920 px)</h3>
+            </div>
+            <a href="vintage-1080x1920.html" target="_blank" class="px-4 py-2 rounded-lg border border-border text-xs font-bold hover:border-primary">Tam Boyut Aç</a>
+          </div>
+          <div class="preview-frame max-w-[300px] mx-auto" style="aspect-ratio: 1080 / 1920;" data-w="1080" data-h="1920">
+            <iframe src="vintage-1080x1920.html" width="1080" height="1920" title="Instagram Story Heritage Banner"></iframe>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    function scaleFrames() {
+      document.querySelectorAll('.preview-frame').forEach(box => {
+        const w = Number(box.dataset.w);
+        const iframe = box.querySelector('iframe');
+        const scale = box.clientWidth / w;
+        iframe.style.transform = `scale(${scale})`;
+      });
+    }
+    window.addEventListener('resize', scaleFrames);
+    window.addEventListener('load', scaleFrames);
+    scaleFrames();
+  </script>
+</body>
+</html>

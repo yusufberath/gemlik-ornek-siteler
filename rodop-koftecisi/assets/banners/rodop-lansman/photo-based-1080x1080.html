@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <title>Banner 2 — Instagram Post Photo-Based (1080x1080) | Rodop Köftecisi Gemlik</title>
+  <link href="https://fonts.googleapis.com/css2?family=Karla:wght@400;600;700&family=Playfair+Display+SC:wght@700&family=Playfair+Display:ital,wght@0,700;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../design-tokens.css">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { background: var(--color-secondary); display: flex; align-items: center; justify-content: center; min-height: 100vh; font-family: var(--typography-font-body); }
+    .banner {
+      position: relative;
+      width: 1080px;
+      height: 1080px;
+      overflow: hidden;
+      background: var(--color-secondary);
+    }
+    .banner-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(18,16,14,0.68) 0%, rgba(18,16,14,0.12) 40%, rgba(18,16,14,0.88) 100%);
+    }
+    .safe-zone {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      padding: 86px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .top img { width: 88px; height: 88px; }
+    .pill {
+      padding: 12px 24px;
+      background: var(--color-secondary);
+      border: 2px solid var(--color-gold);
+      color: var(--color-gold-light);
+      border-radius: var(--radius-full);
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+    .bottom {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+    h1 {
+      font-family: var(--typography-font-heading);
+      font-size: 74px;
+      line-height: 1.06;
+      color: var(--primitive-parchment-0);
+    }
+    h1 span { color: var(--color-gold-light); font-style: italic; }
+    .footer-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .addr {
+      font-size: 22px;
+      color: var(--primitive-parchment-50);
+      opacity: 0.9;
+    }
+    .cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 68px;
+      padding: 0 38px;
+      background: var(--color-primary);
+      color: var(--color-on-primary);
+      border-radius: var(--radius-md);
+      font-size: 22px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="banner">
+    <img src="../../images/dish-kofte-piyaz.jpg" alt="" class="banner-bg">
+    <div class="overlay"></div>
+    <div class="safe-zone">
+      <div class="top">
+        <img src="../../logos/logo-icon.svg" alt="RK">
+        <span class="pill">4,6 / 5 · 187 Yorum</span>
+      </div>
+      <div class="bottom">
+        <h1>Sulu Köfte,<br><span>Taze Piyaz,</span><br>Gemlik Zeytini.</h1>
+        <div class="footer-row">
+          <div class="addr">Hamidiye · 08:00–21:15</div>
+          <a href="../../../menu.html" class="cta">Menüyü Gör</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

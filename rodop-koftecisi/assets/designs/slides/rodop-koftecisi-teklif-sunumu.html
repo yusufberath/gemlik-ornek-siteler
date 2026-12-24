@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Teklif Sunumu — Rodop Köftecisi Gemlik Dijital Dönüşüm</title>
+  <link href="https://fonts.googleapis.com/css2?family=Karla:wght@400;500;600;700&family=Playfair+Display+SC:wght@700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../design-tokens.css">
+  <link rel="stylesheet" href="../../css/slide-animations.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: var(--slide-bg);
+      color: var(--slide-text);
+      font-family: var(--typography-font-body);
+      overflow: hidden;
+      min-height: 100vh;
+    }
+
+    .progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 4px;
+      background: var(--primitive-gradient-primary);
+      transition: width var(--duration-slow) ease;
+      z-index: 1000;
+    }
+
+    .slide-deck {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    @media (min-width: 769px) {
+      .slide-deck {
+        max-width: calc(100vh * 16 / 9);
+        max-height: calc(100vw * 9 / 16);
+        margin: auto;
+        position: absolute;
+        inset: 0;
+      }
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 48px 64px 86px;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity var(--duration-slow) ease;
+      background: var(--slide-bg);
+      overflow: hidden;
+    }
+    .slide.active { opacity: 1; visibility: visible; }
+
+    .slide-bg-photo {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.28;
+    }
+    .slide-overlay {
+      position: absolute;
+      inset: 0;
+      background: var(--slide-overlay-dark);
+    }
+
+    .slide-content {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 1120px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .eyebrow {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--color-gold-light);
+      padding: 6px 14px;
+      border-radius: var(--radius-full);
+      border: 1px solid var(--slide-border);
+      background: var(--slide-surface);
+    }
+
+    h1, h2, h3 {
+      font-family: var(--typography-font-heading);
+      color: var(--slide-text);
+    }
+    .hero-title {
+      font-size: clamp(34px, 5.2vw, 66px);
+      line-height: 1.08;
+      background: var(--primitive-gradient-primary);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .slide-heading {
+      font-size: clamp(26px, 3.6vw, 44px);
+      line-height: 1.16;
+    }
+    .lead {
+      font-size: clamp(15px, 1.5vw, 20px);
+      line-height: 1.55;
+      color: var(--slide-text-muted);
+      max-width: 780px;
+    }
+
+    .grid-2 {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+      align-items: center;
+      text-align: left;
+    }
+    .grid-3 {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+      text-align: left;
+    }
+    .grid-4 {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+      text-align: left;
+    }
+
+    .panel {
+      background: var(--slide-surface);
+      border: 1px solid var(--slide-border);
+      border-radius: var(--radius-xl);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .panel-highlight {
+      background: var(--slide-surface-elevated);
+      border: 2px solid var(--color-gold);
+      transform: scale(1.03);
+    }
+    .panel-danger {
+      background: var(--slide-primary-tint);
+      border: 1px solid var(--color-primary);
+    }
+    .panel-gold {
+      background: var(--slide-gold-tint);
+      border: 1px solid var(--color-gold);
+    }
+    .panel-olive {
+      background: var(--slide-olive-tint);
+      border: 1px solid var(--color-olive);
+    }
+
+    .stat-num {
+      font-family: var(--typography-font-heading);
+      font-size: clamp(28px, 3vw, 42px);
+      font-weight: 700;
+      color: var(--color-gold-light);
+      line-height: 1;
+    }
+    .price-num {
+      font-family: var(--typography-font-heading);
+      font-size: clamp(28px, 3vw, 38px);
+      font-weight: 700;
+      color: var(--slide-text);
+    }
+    .price-badge {
+      align-self: flex-start;
+      padding: 4px 10px;
+      border-radius: var(--radius-full);
+      background: var(--color-gold);
+      color: var(--color-secondary);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .bullet-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 14px;
+      color: var(--slide-text);
+      opacity: 0.92;
+    }
+    .bullet-list li::before {
+      content: "• ";
+      color: var(--color-gold-light);
+      font-weight: 700;
+    }
+
+    .chart-box {
+      width: 100%;
+      height: clamp(220px, 36vh, 300px);
+      background: var(--slide-surface);
+      border: 1px solid var(--slide-border);
+      border-radius: var(--radius-xl);
+      padding: 16px;
+    }
+
+    .demo-shot {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--slide-border);
+    }
+
+    .logo-mark {
+      width: 76px;
+      height: 76px;
+      border-radius: var(--radius-full);
+    }
+
+    .cta-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 0 28px;
+      border-radius: var(--radius-md);
+      background: var(--color-primary);
+      color: var(--color-on-primary);
+      font-weight: 700;
+      font-size: 15px;
+      text-decoration: none;
+      transition: background var(--duration-fast) ease;
+    }
+    .cta-btn:hover { background: var(--color-primary-hover); }
+    .cta-secondary {
+      background: var(--slide-surface-elevated);
+      border: 1px solid var(--slide-border);
+      color: var(--slide-text);
+    }
+    .cta-secondary:hover { border-color: var(--color-gold-light); background: var(--slide-surface); }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
+      margin-top: 8px;
+    }
+
+    .small-text { font-size: 13px; color: var(--slide-text-muted); line-height: 1.45; }
+    .body-text { font-size: 15px; color: var(--slide-text); line-height: 1.5; }
+    .accent-title { font-family: var(--typography-font-display-sc); color: var(--color-gold-light); font-size: 14px; letter-spacing: 0.14em; }
+
+    /* Navigation Controls */
+    .nav-controls {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      z-index: 1000;
+      background: var(--slide-surface);
+      border: 1px solid var(--slide-border);
+      padding: 8px 18px;
+      border-radius: var(--radius-full);
+    }
+    .nav-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: var(--radius-full);
+      border: 1px solid var(--slide-border);
+      background: var(--slide-surface-elevated);
+      color: var(--slide-text);
+      font-size: 16px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .nav-btn:hover { border-color: var(--color-gold-light); color: var(--color-gold-light); }
+    .nav-btn:focus-visible { outline: 2px solid var(--color-gold-light); outline-offset: 2px; }
+    .slide-counter { font-size: 13px; font-weight: 700; color: var(--slide-text-muted); min-width: 58px; text-align: center; }
+
+    .brand-corner {
+      position: fixed;
+      top: 18px;
+      left: 24px;
+      z-index: 900;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--slide-text-muted);
+    }
+    .home-corner {
+      position: fixed;
+      top: 14px;
+      right: 24px;
+      z-index: 900;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--slide-text);
+      text-decoration: none;
+      padding: 7px 14px;
+      border-radius: var(--radius-full);
+      border: 1px solid var(--slide-border);
+      background: var(--slide-surface);
+    }
+    .home-corner:hover { border-color: var(--color-gold-light); }
+
+    @media (max-width: 768px) {
+      .slide { padding: 56px 20px 84px; overflow-y: auto; justify-content: flex-start; }
+      .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+      .panel-highlight { transform: none; }
+      .brand-corner { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="progress-bar" id="progressBar"></div>
+  <div class="brand-corner">Rodop Köftecisi Gemlik · Dijital Dönüşüm Teklifi</div>
+  <a href="../../../index.html" class="home-corner">Canlı Demoyu Aç</a>
+
+  <div class="slide-deck">
+    <!-- SLIDE 1: Cover / Personalized Hook -->
+    <section class="slide active" aria-label="Kapak">
+      <img src="../../images/hero-mangal-kofte.jpg" alt="" class="slide-bg-photo">
+      <div class="slide-overlay"></div>
+      <div class="slide-content animate-fade-up">
+        <img src="../../logos/logo-icon.svg" alt="RK Monogram" class="logo-mark">
+        <span class="eyebrow">Özel Dijital Dönüşüm &amp; Web Sitesi Teklifi</span>
+        <h1 class="hero-title">40 Yıllık Lezzete Yakışan<br>Dijital Vitrin</h1>
+        <p class="lead">Rodop Köftecisi Gemlik için hazırlanan web sitesi, şeffaf QR dijital menü, marka kimliği ve yerel büyüme sunumu.</p>
+        <div class="cta-row">
+          <a href="../../../index.html" class="cta-btn">Hazır Web Demosunu Gör</a>
+          <a href="../../../menu.html" class="cta-btn cta-secondary">QR Menü Demosu</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 2: Current Reality & Opportunity (Chart.js #1) -->
+    <section class="slide" aria-label="Mevcut Durum ve Google Analizi">
+      <div class="slide-content">
+        <span class="eyebrow">02 · Mevcut Durum Analizi</span>
+        <h2 class="slide-heading">Harika Bir İtibar, Eksik Bir Dijital Altyapı</h2>
+        <div class="grid-2 animate-stagger">
+          <div class="chart-box">
+            <canvas id="ratingChart" aria-label="Google Haritalar 187 yorum dağılımı grafiği"></canvas>
+          </div>
+          <div class="panel">
+            <p class="stat-num">4,6 / 5</p>
+            <p class="body-text"><strong>187 Google Yorumunun 150'si tam 5 yıldız.</strong></p>
+            <ul class="bullet-list">
+              <li>Google profilinde tıklanabilir bir <strong>web sitesi yok</strong> (yalnızca Instagram bağlantısı var).</li>
+              <li>Olumsuz (1★) yorumlarda bile <strong>yemek puanı 5/5</strong>; şikâyetlerin ana sebebi <strong>"menü yok"</strong> ve fiyat belirsizliği.</li>
+              <li>Misafirlerin bayıldığı ikramlık Gemlik zeytini ve zeytinyağı satışı dijitalde görünmüyor.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 3: Cost of Inaction (PAS) -->
+    <section class="slide" aria-label="Hareketsizliğin Maliyeti">
+      <div class="slide-content">
+        <span class="eyebrow">03 · Neden Şimdi?</span>
+        <h2 class="slide-heading">Görünür Olmayan Her Gün Ne Kaybediliyor?</h2>
+        <p class="lead">Problem: Lezzetiniz Gemlik'te efsane ama dışarıdan gelen ve Google'da arama yapan misafirler net bilgiye ulaşamıyor.</p>
+        <div class="grid-3 animate-stagger">
+          <div class="panel panel-danger">
+            <span class="accent-title">MENÜ BELİRSİZLİĞİ</span>
+            <h3>"Menü Yok" Algısı</h3>
+            <p class="small-text">Fiyatları önceden göremeyen aileler sipariş sırasında çekiniyor veya rakip köftecilere yöneliyor.</p>
+          </div>
+          <div class="panel panel-gold">
+            <span class="accent-title">KAÇAN EK SATIŞ</span>
+            <h3>Zeytinyağı &amp; Grup Sofraları</h3>
+            <p class="small-text">İkramlık zeytin ve zeytinyağı hikâyeniz web'de yer almadığı için dışarıdan sipariş fırsatı kaçıyor.</p>
+          </div>
+          <div class="panel">
+            <span class="accent-title">KOMİSYON &amp; BAĞIMLILIK</span>
+            <h3>Sadece Platformlara Kalmak</h3>
+            <p class="small-text">Kendi web siteniz olmadığında müşteriler sizi yalnızca sosyal medya ve yemek uygulamaları üzerinden arıyor.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 4: Our Solution -->
+    <section class="slide" aria-label="Çözümümüz">
+      <div class="slide-content">
+        <span class="eyebrow">04 · Çözümümüz</span>
+        <h2 class="slide-heading">4 Parçalı Esnaf Dostu Dijital Sistem</h2>
+        <div class="grid-4 animate-stagger">
+          <div class="panel panel-gold">
+            <span class="accent-title">01</span>
+            <h3>Kurumsal Web Sitesi</h3>
+            <p class="small-text">40 yıllık hikâye, yüksek kaliteli köfte fotoğrafları, tek tıkla arama ve Google Haritalar entegrasyonu.</p>
+          </div>
+          <div class="panel panel-olive">
+            <span class="accent-title">02</span>
+            <h3>QR Dijital Menü</h3>
+            <p class="small-text">Masada okutulan kartla telefondan anında açılan, aramalı, şeffaf ve kolay güncellenebilir menü.</p>
+          </div>
+          <div class="panel">
+            <span class="accent-title">03</span>
+            <h3>Zeytinyağı Vitrini</h3>
+            <p class="small-text">Misafirlerin övdüğü Gemlik zeytini, zeytinyağı ve yaş kekik için özel tanıtım bölümü.</p>
+          </div>
+          <div class="panel">
+            <span class="accent-title">04</span>
+            <h3>Marka &amp; Banner Seti</h3>
+            <p class="small-text">Mevcut kırmızı tabelayla uyumlu RK amblem, sosyal medya bannerları ve kartvizit/etiket tasarımları.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 5: Live Demo Showcase -->
+    <section class="slide" aria-label="Hazır Demo Önizlemesi">
+      <div class="slide-content">
+        <span class="eyebrow">05 · Canlı Demo Hazır</span>
+        <h2 class="slide-heading">Söz Değil, Hazırlanmış Örnek Çalışma</h2>
+        <div class="grid-2 animate-stagger">
+          <div class="grid-2">
+            <img src="../../images/dish-kofte-piyaz.jpg" alt="Rodop köfte piyaz görseli" class="demo-shot">
+            <img src="../../images/gemlik-zeytinyagi.jpg" alt="Gemlik zeytinyağı görseli" class="demo-shot">
+          </div>
+          <div class="panel">
+            <h3>Şu An İnceleyebileceğiniz Dosyalar</h3>
+            <ul class="bullet-list">
+              <li><strong>Ana Web Sitesi:</strong> Mobil &amp; masaüstü tam uyumlu, erişilebilir tasarım.</li>
+              <li><strong>QR Menü Ekranı:</strong> Arama ve kategori filtreli hızlı mobil deneyim.</li>
+              <li><strong>Masa QR Kartı:</strong> Baskıya hazır kart önizlemesi.</li>
+              <li><strong>CIP &amp; Banner Galerisi:</strong> 4 farklı sosyal medya boyutu ve kurumsal kimlik.</li>
+            </ul>
+            <div class="cta-row">
+              <a href="../../../index.html" class="cta-btn">Web Sitesini Aç</a>
+              <a href="../../../cip-showcase.html" class="cta-btn cta-secondary">CIP Dosyası</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 6: Differentiators -->
+    <section class="slide" aria-label="Rakiplerden Farkı">
+      <div class="slide-content">
+        <span class="eyebrow">06 · Fark Yaratan Detaylar</span>
+        <h2 class="slide-heading">Gemlik'te Neden Öne Çıkacaksınız?</h2>
+        <div class="grid-3 animate-stagger">
+          <div class="panel">
+            <h3>Gerçek Yorum Odaklı Güven</h3>
+            <p class="small-text">150 adet 5 yıldızlı yorumunuzu ve "evde misafir gibi" atmosferinizi yeni ziyaretçilere doğrudan ilk ekranda gösterir.</p>
+          </div>
+          <div class="panel">
+            <h3>Erişilebilirlik &amp; Aile Vurgusu</h3>
+            <p class="small-text">Tekerlekli sandalyeye uygun oturma düzeni, park yeri ve 7 gün 08:00–21:15 açık saatler net şekilde öne çıkarılır.</p>
+          </div>
+          <div class="panel">
+            <h3>Sıfır Karmaşa, Hızlı Açılış</h3>
+            <p class="small-text">Ağır yazılımlar yerine telefonda saniyeler içinde açılan, hosting maliyeti düşük ve güvenli statik altyapı.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 7: ROI / Impact Projection (Chart.js #2) -->
+    <section class="slide" aria-label="Etki ve Yatırım Getirisi Projeksiyonu">
+      <div class="slide-content">
+        <span class="eyebrow">07 · Beklenen Etki (Örnek Projeksiyon)</span>
+        <h2 class="slide-heading">Dijital Vitrin ile 6 Aylık Büyüme Potansiyeli</h2>
+        <div class="grid-2 animate-stagger">
+          <div class="chart-box">
+            <canvas id="roiChart" aria-label="6 aylık yerel arama ve QR menü etkileşim projeksiyonu"></canvas>
+          </div>
+          <div class="panel panel-gold">
+            <p class="accent-title">MUHAFAZAKAR HESAPLAMA</p>
+            <h3>Yatırımını Kısa Sürede Çıkarır</h3>
+            <p class="small-text">Google'da "Gemlik köfteci" aramalarından gelen ayda yalnızca <strong>12–15 ekstra masa</strong> ve birkaç şişe zeytinyağı satışı, tek seferlik web sitesi yatırımını birkaç ay içinde fazlasıyla karşılar.</p>
+            <p class="small-text"><em>* Grafikteki değerler benzer yerel restoran verilerine dayalı örnek projeksiyondur, garanti taahhüdü değildir.</em></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 8: Pricing Packages -->
+    <section class="slide" aria-label="Fiyat Teklifi Paketleri">
+      <div class="slide-content">
+        <span class="eyebrow">08 · Şeffaf Fiyat Teklifi</span>
+        <h2 class="slide-heading">İşletmenize Uygun 3 Esnek Paket</h2>
+        <div class="grid-3 animate-stagger">
+          <div class="panel">
+            <span class="accent-title">BAŞLANGIÇ VİTRİN</span>
+            <p class="price-num">₺9.500</p>
+            <ul class="bullet-list">
+              <li>Tek sayfa modern web sitesi</li>
+              <li>Google Haritalar &amp; telefon entegrasyonu</li>
+              <li>Temel yerel SEO ayarları</li>
+              <li>Mobil &amp; masaüstü uyumlu teslim</li>
+            </ul>
+            <p class="small-text">Teslim: 4–5 iş günü</p>
+          </div>
+
+          <div class="panel panel-highlight">
+            <span class="price-badge">En Çok Önerilen</span>
+            <span class="accent-title">ESNAF PRO + QR MENÜ</span>
+            <p class="price-num">₺14.500</p>
+            <ul class="bullet-list">
+              <li>Tam kurumsal web sitesi (bu demo)</li>
+              <li>Aramalı mobil QR Dijital Menü</li>
+              <li>Baskıya hazır Masa QR Kartı tasarımı</li>
+              <li>Zeytinyağı vitrini &amp; grup talep formu</li>
+              <li>30 gün ücretsiz metin/fiyat desteği</li>
+            </ul>
+            <p class="small-text">Teslim: 5–7 iş günü</p>
+          </div>
+
+          <div class="panel">
+            <span class="accent-title">TAM MARKA &amp; SOSYAL MEDYA</span>
+            <p class="price-num">₺21.500</p>
+            <ul class="bullet-list">
+              <li>Esnaf Pro paketindeki her şey</li>
+              <li>Özel RK logo &amp; kurumsal kimlik (CIP)</li>
+              <li>4 format sosyal medya banner seti</li>
+              <li>Zeytinyağı etiketi &amp; kartvizit tasarımı</li>
+              <li>Google İşletme Profili optimizasyonu</li>
+            </ul>
+            <p class="small-text">Teslim: 7–10 iş günü</p>
+          </div>
+        </div>
+        <p class="small-text">Alan adı (.com.tr / .com) ve barındırma yıllık ücreti ortalama ₺1.200–₺2.000/yıl olup işletme adına tescil edilir.</p>
+      </div>
+    </section>
+
+    <!-- SLIDE 9: Process & Objections -->
+    <section class="slide" aria-label="Süreç ve Sık Sorulanlar">
+      <div class="slide-content">
+        <span class="eyebrow">09 · Süreç &amp; Sık Sorulan Sorular</span>
+        <h2 class="slide-heading">Sıfır Baş Ağrısı, Net Takvim</h2>
+        <div class="grid-2 animate-stagger">
+          <div class="panel">
+            <span class="accent-title">ÖDEME &amp; ÇALIŞMA PLANI</span>
+            <ul class="bullet-list">
+              <li><strong>1. Gün:</strong> Paket seçimi ve güncel menü fiyat listesinin alınması.</li>
+              <li><strong>2–5. Gün:</strong> Fiyatların, gerçek fotoğrafların ve iletişim bilgilerinin işlenmesi.</li>
+              <li><strong>6–7. Gün:</strong> Son onay, alan adı bağlantısı ve yayına alma.</li>
+              <li><strong>Ödeme:</strong> %50 başlangıç, %50 site onaylanıp yayına hazır olduğunda.</li>
+            </ul>
+          </div>
+          <div class="panel">
+            <span class="accent-title">MERAK EDİLENLER</span>
+            <ul class="bullet-list">
+              <li><strong>"Zaten Instagram'ımız var."</strong> — Instagram keşif içindir; Google'da arayanlar ve masadaki QR menü için web sitesi şarttır.</li>
+              <li><strong>"Fiyatlar değişirse?"</strong> — Yeni menü fiyatlarını WhatsApp'tan yazmanız yeterli, dakikalar içinde güncellenir.</li>
+              <li><strong>"Komisyon var mı?"</strong> — Hayır. Tek seferlik hizmet bedelidir, sipariş başına komisyon yoktur.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 10: Next Steps / CTA -->
+    <section class="slide" aria-label="Sonraki Adım">
+      <img src="../../images/dish-meze-zeytin.jpg" alt="" class="slide-bg-photo">
+      <div class="slide-overlay"></div>
+      <div class="slide-content animate-fade-up">
+        <img src="../../logos/logo-icon.svg" alt="RK Monogram" class="logo-mark">
+        <span class="eyebrow">10 · Sonraki Adım</span>
+        <h2 class="hero-title">5 İş Gününde Yayına Alalım</h2>
+        <p class="lead">Hazır demoyu beğendiyseniz tek yapmamız gereken güncel menü fiyatlarınızı ekleyip alan adınızı bağlamak. 40 yıllık emeğinizi internette de en şık haliyle gösterelim.</p>
+        <div class="cta-row">
+          <a href="../../../index.html" class="cta-btn">Web Sitesi Demosu</a>
+          <a href="../../../menu.html" class="cta-btn cta-secondary">QR Menü Demosu</a>
+          <a href="../../banners/rodop-lansman/banners-showcase.html" class="cta-btn cta-secondary">Banner Galerisi</a>
+        </div>
+        <p class="small-text">Rodop Köftecisi Gemlik · Hamidiye, Orhangazi Cd. No:5/A · (0224) 513 17 13</p>
+      </div>
+    </section>
+  </div>
+
+  <!-- Navigation Controls -->
+  <nav class="nav-controls" aria-label="Slayt kontrolleri">
+    <button class="nav-btn" type="button" id="prevBtn" aria-label="Önceki slayt">←</button>
+    <span class="slide-counter"><span id="current">1</span> / <span id="total">10</span></span>
+    <button class="nav-btn" type="button" id="nextBtn" aria-label="Sonraki slayt">→</button>
+  </nav>
+
+  <script>
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    const total = slides.length;
+    let current = 1;
+    document.getElementById('total').textContent = total;
+
+    function showSlide(n) {
+      if (n < 1) n = 1;
+      if (n > total) n = total;
+      current = n;
+      slides.forEach((s, i) => s.classList.toggle('active', i === n - 1));
+      document.getElementById('current').textContent = n;
+      document.getElementById('progressBar').style.width = ((n / total) * 100) + '%';
+    }
+
+    document.getElementById('prevBtn').addEventListener('click', () => showSlide(current - 1));
+    document.getElementById('nextBtn').addEventListener('click', () => showSlide(current + 1));
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === ' ') {
+        if (e.target.tagName !== 'A' && e.target.tagName !== 'BUTTON') {
+          e.preventDefault();
+          showSlide(current + 1);
+        }
+      }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); showSlide(current - 1); }
+    });
+
+    showSlide(1);
+
+    // Pull live palette from design-tokens.css for Chart.js
+    const css = getComputedStyle(document.documentElement);
+    const cPrimary = css.getPropertyValue('--color-primary').trim();
+    const cBright = css.getPropertyValue('--color-primary-bright').trim();
+    const cGold = css.getPropertyValue('--color-gold').trim();
+    const cGoldLight = css.getPropertyValue('--color-gold-light').trim();
+    const cOlive = css.getPropertyValue('--color-olive').trim();
+    const cSuccess = css.getPropertyValue('--color-success').trim();
+    const cText = css.getPropertyValue('--slide-text').trim();
+    const cMuted = css.getPropertyValue('--slide-text-muted').trim();
+    const cBorder = css.getPropertyValue('--slide-border').trim();
+
+    // Chart 1: Real Google Maps 187 Rating Distribution
+    new Chart(document.getElementById('ratingChart'), {
+      type: 'bar',
+      data: {
+        labels: ['5 Yıldız', '4 Yıldız', '3 Yıldız', '2 Yıldız', '1 Yıldız'],
+        datasets: [{
+          label: 'Google Yorum Sayısı',
+          data: [150, 15, 9, 4, 9],
+          backgroundColor: [cSuccess, cOlive, cGold, cGoldLight, cBright],
+          borderRadius: 8,
+          borderSkipped: false
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { display: false },
+          title: {
+            display: true,
+            text: 'Google Haritalar Yorum Dağılımı (Toplam: 187)',
+            color: cText,
+            font: { size: 13, weight: 'bold' },
+            padding: { bottom: 12 }
+          }
+        },
+        scales: {
+          x: { grid: { display: false }, ticks: { color: cMuted } },
+          y: { grid: { color: cBorder }, ticks: { color: cMuted }, beginAtZero: true }
+        }
+      }
+    });
+
+    // Chart 2: Illustrative 6-Month Digital Interaction Projection
+    new Chart(document.getElementById('roiChart'), {
+      type: 'line',
+      data: {
+        labels: ['1. Ay', '2. Ay', '3. Ay', '4. Ay', '5. Ay', '6. Ay'],
+        datasets: [
+          {
+            label: 'QR Menü & Site Ziyareti',
+            data: [180, 310, 440, 560, 690, 820],
+            borderColor: cGoldLight,
+            backgroundColor: cGold,
+            borderWidth: 3,
+            tension: 0.35,
+            fill: false
+          },
+          {
+            label: 'Yol Tarifi / Arama Tıklaması',
+            data: [65, 95, 130, 165, 195, 230],
+            borderColor: cBright,
+            backgroundColor: cPrimary,
+            borderWidth: 3,
+            tension: 0.35,
+            fill: false
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: {
+            labels: { color: cText, font: { size: 11 } }
+          },
+          title: {
+            display: true,
+            text: 'Örnek 6 Aylık Dijital Etkileşim Projeksiyonu',
+            color: cText,
+            font: { size: 13, weight: 'bold' },
+            padding: { bottom: 10 }
+          }
+        },
+        scales: {
+          x: { grid: { color: cBorder }, ticks: { color: cMuted } },
+          y: { grid: { color: cBorder }, ticks: { color: cMuted }, beginAtZero: true }
+        }
+      }
+    });
+  </script>
+</body>
+</html>

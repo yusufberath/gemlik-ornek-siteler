@@ -1,282 +1,1120 @@
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="tr" class="scroll-smooth">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Rodop Köftecisi | Gemlik</title>
-<meta name="description" content="Rodop Köftecisi Gemlik – Orhangazi Caddesi'nde yılların eskitemediği İnegöl köfte, kaşarlı köfte, kuzu şiş, tahinli piyaz, günlük mezeler ve sütlü kadayıf.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>
-  :root{
-    --red:#B91C1C; --red-dark:#991B1B; --cream:#FAF6F0; --ink:#1F1B18; --muted:#635B54; --line:#E7DED2;
-  }
-  *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth}
-  body{font-family:Inter,system-ui,sans-serif;color:var(--ink);background:#fff;line-height:1.6}
-  a{color:inherit}
-  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rodop Köftecisi Gemlik | 40 Yıllık Kömür Ateşinde Köfte &amp; Meze</title>
+  <meta name="description" content="Gemlik'in 40 yıllık tarihi aile restoranı Rodop Köftecisi. Kömür ateşinde sulu İnegöl ve Rodop köfte, günlük taze piyaz, mezeler ve ikramlık Gemlik zeytini. Her gün 08:00–21:15.">
+  <meta property="og:title" content="Rodop Köftecisi Gemlik — 40 Yıllık Lezzet">
+  <meta property="og:description" content="Kömür ateşinde gerçek Rodop köftesi, günlük taze mezeler ve Gemlik zeytinyağı. Hamidiye, Orhangazi Cd. No:5/A, Gemlik/Bursa.">
+  <meta property="og:image" content="assets/images/hero-mangal-kofte.jpg">
+  <link rel="icon" type="image/svg+xml" href="assets/logos/logo-icon.svg">
 
-  header{position:sticky;top:0;z-index:10;background:#fff;border-bottom:2px solid var(--red)}
-  header .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
-  .brand{display:flex;align-items:center;gap:12px;text-decoration:none}
-  .mono{width:42px;height:42px;border-radius:50%;border:2px solid var(--red);color:var(--red);font-family:"Playfair Display",serif;font-weight:800;font-size:18px;display:grid;place-items:center}
-  .brand b{font-family:"Playfair Display",serif;font-weight:800;font-size:20px;color:var(--red);letter-spacing:.3px}
-  .brand small{display:block;font-size:11px;color:var(--muted);font-weight:600;letter-spacing:.6px}
-  nav a{margin-left:22px;text-decoration:none;font-weight:500;color:var(--muted);font-size:15px}
-  nav a:hover{color:var(--red)}
-  .call-top{background:var(--red);color:#fff !important;padding:9px 16px;border-radius:8px;font-weight:600}
-  @media(max-width:720px){nav a:not(.call-top){display:none}}
+  <!-- Google Fonts: Playfair Display / Playfair Display SC + Karla (Full Turkish latin-ext) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Karla:wght@400;500;600;700&family=Playfair+Display+SC:wght@700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet">
 
-  .hero{background:var(--cream);border-bottom:1px solid var(--line)}
-  .hero .wrap{padding:76px 20px 70px;display:grid;grid-template-columns:1.3fr 1fr;gap:40px;align-items:center}
-  @media(max-width:820px){.hero .wrap{grid-template-columns:1fr}}
-  .pill{display:inline-block;background:#fff;color:var(--red);border:1px solid rgba(185,28,28,.25);padding:5px 13px;border-radius:999px;font-weight:700;font-size:12px;letter-spacing:.8px}
-  .hero h1{font-family:"Playfair Display",serif;font-weight:800;font-size:clamp(40px,7vw,68px);line-height:1.05;margin:16px 0 12px;color:var(--red)}
-  .hero p{font-size:clamp(16px,2vw,18.5px);color:var(--muted);max-width:540px}
-  .rating{display:flex;align-items:center;gap:10px;margin:22px 0 28px;font-weight:600}
-  .stars{color:#EAB308;letter-spacing:2px;font-size:20px}
-  .btns{display:flex;flex-wrap:wrap;gap:12px}
-  .btn{display:inline-flex;align-items:center;gap:8px;padding:14px 22px;border-radius:10px;font-weight:700;text-decoration:none;font-size:15.5px}
-  .btn-red{background:var(--red);color:#fff}
-  .btn-outline{border:2px solid var(--red);color:var(--red);background:#fff}
+  <!-- Shared Design Tokens (Single Source of Truth) -->
+  <link rel="stylesheet" href="assets/design-tokens.css">
 
-  .plaque{background:#fff;border:2px solid var(--red);border-radius:16px;padding:30px 26px;text-align:center;box-shadow:0 12px 30px rgba(31,27,24,.06)}
-  .plaque .rk{width:64px;height:64px;border-radius:50%;border:2px solid var(--red);color:var(--red);font-family:"Playfair Display",serif;font-weight:800;font-size:28px;display:grid;place-items:center;margin:0 auto 14px}
-  .plaque h3{font-family:"Playfair Display",serif;font-size:22px;color:var(--ink);margin-bottom:6px}
-  .plaque p{color:var(--muted);font-size:14.5px}
-  .plaque .meta{margin-top:16px;padding-top:14px;border-top:1px dashed var(--line);font-size:14px;font-weight:600;color:var(--red)}
+  <!-- Tailwind Play CDN mapped to CSS custom properties -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: 'var(--color-primary)',
+            'primary-hover': 'var(--color-primary-hover)',
+            'primary-bright': 'var(--color-primary-bright)',
+            'primary-soft': 'var(--color-primary-soft)',
+            secondary: 'var(--color-secondary)',
+            accent: 'var(--color-accent)',
+            gold: 'var(--color-gold)',
+            'gold-light': 'var(--color-gold-light)',
+            olive: 'var(--color-olive)',
+            'olive-soft': 'var(--color-olive-soft)',
+            background: 'var(--color-background)',
+            surface: 'var(--color-surface)',
+            card: 'var(--color-card)',
+            foreground: 'var(--color-foreground)',
+            'muted-foreground': 'var(--color-muted-foreground)',
+            border: 'var(--color-border)',
+            'border-strong': 'var(--color-border-strong)',
+            success: 'var(--color-success)',
+            'success-soft': 'var(--color-success-soft)'
+          },
+          fontFamily: {
+            heading: ['Playfair Display', 'Georgia', 'serif'],
+            'display-sc': ['Playfair Display SC', 'Playfair Display', 'Georgia', 'serif'],
+            body: ['Karla', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
 
-  section{padding:72px 0}
-  h2{font-family:"Playfair Display",serif;font-weight:800;font-size:clamp(28px,4vw,38px);line-height:1.15;margin-bottom:10px}
-  .lead{color:var(--muted);max-width:640px;margin-bottom:36px}
-
-  .menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
-  .mgroup{border:1px solid var(--line);border-radius:14px;padding:24px;background:#fff}
-  .mgroup h3{font-family:"Playfair Display",serif;font-size:20px;color:var(--red);margin-bottom:12px;padding-bottom:8px;border-bottom:2px solid var(--cream)}
-  .item{padding:10px 0;border-bottom:1px dashed var(--line)}
-  .item:last-child{border-bottom:0}
-  .item b{display:block;font-size:15.5px}
-  .item span{color:var(--muted);font-size:13.5px}
-  .note{margin-top:22px;font-size:14px;color:var(--muted)}
-  .note a{color:var(--red);font-weight:700}
-
-  .soft{background:var(--cream)}
-  .feats{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
-  .feat{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px}
-  .feat .ico{width:40px;height:40px;border-radius:10px;background:var(--cream);color:var(--red);display:grid;place-items:center;font-size:20px;margin-bottom:12px}
-  .feat b{display:block;margin-bottom:4px}
-  .feat span{color:var(--muted);font-size:14px}
-
-  .gsum{display:flex;align-items:center;gap:16px;margin-bottom:28px}
-  .gsum .big{font-family:"Playfair Display",serif;font-weight:800;font-size:50px;line-height:1;color:var(--red)}
-  .reviews{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
-  .rev{background:#fff;border:1px solid var(--line);border-top:3px solid var(--red);border-radius:12px;padding:20px 22px}
-  .rev .stars{font-size:15px}
-  .rev p{margin:8px 0 10px;font-size:15px}
-  .rev cite{font-style:normal;font-weight:600;color:var(--muted);font-size:14px}
-
-  .gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
-  .ph{aspect-ratio:4/3;border-radius:12px;background:repeating-linear-gradient(45deg,#FAF6F0,#FAF6F0 12px,#F2EAE0 12px,#F2EAE0 24px);
-      border:1px dashed #D8C7B4;display:grid;place-items:center;text-align:center;color:#826C57;font-size:13px;font-weight:600;padding:10px}
-
-  .contact{display:grid;grid-template-columns:1fr 1fr;gap:28px}
-  @media(max-width:820px){.contact{grid-template-columns:1fr}}
-  .info{display:grid;gap:14px}
-  .row{display:flex;gap:14px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px}
-  .row .k{flex:none;width:38px;height:38px;border-radius:10px;background:var(--cream);display:grid;place-items:center;font-size:18px}
-  .row a{font-weight:600;text-decoration:none}
-  .row a:hover{color:var(--red)}
-  table{width:100%;border-collapse:collapse;font-size:15px}
-  td{padding:5px 0;border-bottom:1px dashed var(--line)}
-  td:last-child{text-align:right;font-weight:600}
-  tr.today td{color:var(--red)}
-  .map{border-radius:14px;overflow:hidden;border:1px solid var(--line);min-height:380px}
-  .map iframe{width:100%;height:100%;min-height:380px;border:0}
-
-  footer{background:var(--ink);color:#d6cfc7;padding:28px 0;font-size:14px}
-  footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
-  footer a{color:#fff;text-decoration:underline}
-
-  .fab{display:none}
-  @media(max-width:720px){
-    .fab{display:flex;position:fixed;left:16px;right:16px;bottom:16px;z-index:20;justify-content:center;gap:8px;
-         background:var(--red);color:#fff;padding:15px;border-radius:12px;font-weight:700;text-decoration:none;box-shadow:0 8px 24px rgba(185,28,28,.4)}
-    footer{padding-bottom:96px}
-  }
-</style>
+  <style>
+    body {
+      background-color: var(--color-background);
+      color: var(--color-foreground);
+      font-family: var(--typography-font-body);
+      -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, h3, .font-serif-heading {
+      font-family: var(--typography-font-heading);
+    }
+    .font-sc {
+      font-family: var(--typography-font-display-sc);
+    }
+    .hero-overlay {
+      background: var(--primitive-gradient-hero);
+    }
+    .focus-ring:focus-visible,
+    a:focus-visible,
+    button:focus-visible,
+    input:focus-visible,
+    textarea:focus-visible,
+    select:focus-visible {
+      outline: 2px solid var(--color-ring);
+      outline-offset: 2px;
+    }
+    .dark-surface a:focus-visible,
+    .dark-surface button:focus-visible {
+      outline-color: var(--color-gold-light);
+    }
+    dialog::backdrop {
+      background: rgba(18, 16, 14, 0.72);
+      backdrop-filter: blur(4px);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
 </head>
-<body>
+<body class="overflow-x-hidden">
+  <!-- Skip to Content Link -->
+  <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:bg-primary focus:text-white focus:px-4 focus:py-2.5 focus:rounded-lg focus:font-semibold">
+    Ana içeriğe atla
+  </a>
 
-<header>
-  <div class="wrap">
-    <a class="brand" href="#">
-      <span class="mono">RK</span>
-      <div><b>RODOP KÖFTECİSİ</b><small>IZGARA SALONU · GEMLİK</small></div>
-    </a>
-    <nav>
-      <a href="#menu">Menü</a>
-      <a href="#gelenek">Geleneğimiz</a>
-      <a href="#yorumlar">Yorumlar</a>
-      <a href="#iletisim">İletişim</a>
-      <a class="call-top" href="tel:+902245131713">Ara</a>
+  <!-- Sticky Header -->
+  <header class="sticky top-0 z-50 bg-background/95 backdrop-blur-md border-b border-border">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-18 py-3 flex items-center justify-between gap-4">
+      <!-- Brand Logo -->
+      <a href="#top" class="flex items-center gap-3 shrink-0 group" aria-label="Rodop Köftecisi Gemlik ana sayfa">
+        <img src="assets/logos/logo-icon.svg" alt="RK Monogram" class="w-11 h-11 rounded-full transition-transform duration-200 group-hover:scale-105" width="44" height="44">
+        <div class="leading-tight">
+          <span class="block font-sc text-base sm:text-lg font-bold tracking-wider text-primary">RODOP KÖFTECİSİ</span>
+          <span class="block text-[11px] font-semibold tracking-[0.2em] text-muted-foreground uppercase">Gemlik · 40 Yıllık Lezzet</span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav aria-label="Ana menü" class="hidden lg:flex items-center gap-7 text-sm font-semibold text-foreground">
+        <a href="#hikayemiz" class="hover:text-primary transition-colors">Hikayemiz</a>
+        <a href="#menu" class="hover:text-primary transition-colors">Menü</a>
+        <a href="#zeytinyagi" class="hover:text-primary transition-colors">Zeytinyağı</a>
+        <a href="#yorumlar" class="hover:text-primary transition-colors">Yorumlar</a>
+        <a href="#iletisim" class="hover:text-primary transition-colors">İletişim</a>
+      </nav>
+
+      <!-- Header Right Actions -->
+      <div class="hidden sm:flex items-center gap-2.5 shrink-0">
+        <span id="openStatusPill" class="hidden xl:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-success-soft text-success">
+          <span class="w-2 h-2 rounded-full bg-success" aria-hidden="true"></span>
+          <span>Her Gün 08:00–21:15</span>
+        </span>
+        <a href="menu.html" class="inline-flex items-center gap-1.5 min-h-[44px] px-4 rounded-lg border border-border-strong bg-card text-foreground text-sm font-semibold hover:border-primary hover:text-primary transition-colors">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="3" width="7" height="7" rx="1"/>
+            <rect x="14" y="3" width="7" height="7" rx="1"/>
+            <rect x="3" y="14" width="7" height="7" rx="1"/>
+            <path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M20 20h-3"/>
+          </svg>
+          <span>QR Menü</span>
+        </a>
+        <a href="tel:+902245131713" class="inline-flex items-center gap-1.5 min-h-[44px] px-4 rounded-lg bg-primary text-white text-sm font-semibold hover:bg-primary-hover transition-colors shadow-sm">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
+          </svg>
+          <span>Hemen Ara</span>
+        </a>
+      </div>
+
+      <!-- Mobile Menu Toggle -->
+      <button id="mobileMenuBtn" type="button" aria-expanded="false" aria-controls="mobileNav" aria-label="Menüyü aç veya kapat" class="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-lg border border-border-strong bg-card text-foreground hover:border-primary transition-colors">
+        <svg id="menuIconOpen" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <line x1="4" y1="7" x2="20" y2="7"/>
+          <line x1="4" y1="12" x2="20" y2="12"/>
+          <line x1="4" y1="17" x2="20" y2="17"/>
+        </svg>
+        <svg id="menuIconClose" class="w-5 h-5 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <line x1="6" y1="6" x2="18" y2="18"/>
+          <line x1="18" y1="6" x2="6" y2="18"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Accessible Mobile Drawer -->
+    <nav id="mobileNav" aria-label="Mobil menü" class="hidden lg:hidden border-t border-border bg-card px-4 py-4 space-y-2">
+      <a href="#hikayemiz" class="block px-3 py-2.5 rounded-lg text-base font-semibold hover:bg-surface hover:text-primary">Hikayemiz</a>
+      <a href="#menu" class="block px-3 py-2.5 rounded-lg text-base font-semibold hover:bg-surface hover:text-primary">Menü</a>
+      <a href="#zeytinyagi" class="block px-3 py-2.5 rounded-lg text-base font-semibold hover:bg-surface hover:text-primary">Zeytinyağı</a>
+      <a href="#yorumlar" class="block px-3 py-2.5 rounded-lg text-base font-semibold hover:bg-surface hover:text-primary">Yorumlar</a>
+      <a href="#iletisim" class="block px-3 py-2.5 rounded-lg text-base font-semibold hover:bg-surface hover:text-primary">İletişim</a>
+      <div class="pt-3 border-t border-border flex flex-col gap-2.5">
+        <a href="menu.html" class="w-full inline-flex items-center justify-center gap-2 min-h-[44px] rounded-lg border border-border-strong font-semibold text-foreground hover:border-primary">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 20h-3"/>
+          </svg>
+          <span>QR Dijital Menü</span>
+        </a>
+        <a href="tel:+902245131713" class="w-full inline-flex items-center justify-center gap-2 min-h-[44px] rounded-lg bg-primary text-white font-semibold hover:bg-primary-hover">
+          <span>Ara: (0224) 513 17 13</span>
+        </a>
+      </div>
     </nav>
-  </div>
-</header>
+  </header>
 
-<section class="hero" style="padding:0">
-  <div class="wrap">
-    <div>
-      <span class="pill">GEMLİK · ORHANGAZİ CADDESİ</span>
-      <h1>Rodop Köftecisi</h1>
-      <p>Yılların eskitemediği lezzet. Kömür ızgarasında İnegöl köfte, kaşarlı köfte, kuzu şiş, günlük taze mezeler, piyaz ve Gemlik zeytini ikramı.</p>
-      <div class="rating">
-        <span class="stars">★★★★★</span>
-        <span>4,6 · Google'da 187 yorum</span>
-      </div>
-      <div class="btns">
-        <a class="btn btn-red" href="tel:+902245131713">📞 0224 513 17 13</a>
-        <a class="btn btn-outline" href="https://maps.app.goo.gl/JsoV7Jd6p7GztA326" target="_blank" rel="noopener">📍 Yol Tarifi Al</a>
-      </div>
-    </div>
-    <div class="plaque">
-      <div class="rk">RK</div>
-      <h3>Rodop Izgara Salonu</h3>
-      <p>Kömür ızgarası, günlük meze dolabı ve güler yüzlü esnaf geleneğiyle Gemlik'in köklü aile lokantası.</p>
-      <div class="meta">Her Gün 08:00 – 21:15</div>
-    </div>
-  </div>
-</section>
+  <main id="main-content">
+    <!-- Hero Section -->
+    <section id="top" class="relative min-h-[580px] lg:min-h-[680px] flex items-center bg-secondary dark-surface overflow-hidden">
+      <img src="assets/images/hero-mangal-kofte.jpg" alt="Kömür ateşinde cızırdayan Rodop ve İnegöl köfte, közlenmiş sivri biber ve domates" class="absolute inset-0 w-full h-full object-cover object-center" fetchpriority="high">
+      <div class="hero-overlay absolute inset-0" aria-hidden="true"></div>
 
-<section id="menu">
-  <div class="wrap">
-    <h2>Menü</h2>
-    <p class="lead">Kömür ateşinde pişen ızgaralarımız, günlük mezelerimiz ve geleneksel tatlılarımız.</p>
-    <div class="menu">
-      <div class="mgroup">
-        <h3>🔥 Izgaralar (1 / 1,5 Porsiyon)</h3>
-        <div class="item"><b>İnegöl Köfte</b><span>Kömür ızgarasında sulu ve kıvamında</span></div>
-        <div class="item"><b>Kaşarlı Köfte &amp; Karışık Köfte</b><span>Közlenmiş biber, domates ve soğan eşliğinde</span></div>
-        <div class="item"><b>Kuzu Şiş &amp; Tavuk Şiş</b><span>Kömür ateşinde şiş çeşitleri</span></div>
-        <div class="item"><b>Karışık Izgara</b><span>Tavuklu veya tavuksuz seçenekleriyle</span></div>
-      </div>
+      <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24 w-full">
+        <div class="max-w-2xl space-y-6">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/20 backdrop-blur-sm">
+            <span class="w-2 h-2 rounded-full bg-gold-light" aria-hidden="true"></span>
+            <span class="text-xs font-bold tracking-[0.16em] uppercase text-gold-light">Gemlik'in 40 Yıllık Lezzet Durağı · Hamidiye</span>
+          </div>
 
-      <div class="mgroup">
-        <h3>🥗 Piyaz, Salata &amp; Mezeler</h3>
-        <div class="item"><b>Piyaz &amp; Tahinli Piyaz</b><span>Taze fasulye, soğan ve isteğe göre tahin sosuyla</span></div>
-        <div class="item"><b>Günlük Mezeler</b><span>Dolabımızda günün taze soğuk mezeleri</span></div>
-        <div class="item"><b>Cacık, Yoğurt &amp; Salatalar</b><span>Çoban salata, yeşil salata, cacık ve yoğurt</span></div>
-        <div class="item"><b>Günün Çorbası</b><span>Günlük sıcak çorba</span></div>
-      </div>
+          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold text-white leading-[1.08] tracking-tight">
+            Kömür Ateşinde<br>
+            <span class="text-gold-light italic font-semibold">Gerçek Rodop Köftesi</span>
+          </h1>
 
-      <div class="mgroup">
-        <h3>🍮 Tatlılar &amp; İçecekler</h3>
-        <div class="item"><b>Sütlü Kadayıf</b><span>Misafirlerimizin severek tercih ettiği tatlı</span></div>
-        <div class="item"><b>Kabak Tatlısı &amp; Kemalpaşa</b><span>Günlük tatlı dolabımızdan</span></div>
-        <div class="item"><b>İçecekler</b><span>Ayran, kola, fanta, gazoz, su</span></div>
-      </div>
-    </div>
-    <p class="note">Güncel fiyatlar ve günlük meze çeşitleri için arayın: <a href="tel:+902245131713">0224 513 17 13</a> · Instagram: <a href="https://www.instagram.com/gemlikrodopkoftecisi/" target="_blank" rel="noopener">@gemlikrodopkoftecisi</a></p>
-  </div>
-</section>
+          <p class="text-lg sm:text-xl text-white/90 leading-relaxed max-w-xl">
+            Sulu ve tam kıvamında İnegöl &amp; Rodop köftesi, günlük taze piyaz, vitrinden ev yapımı mezeler ve her masanın vazgeçilmezi ikramlık Gemlik zeytini.
+          </p>
 
-<section id="gelenek" class="soft">
-  <div class="wrap">
-    <h2>Yılların Eskitemediği Lezzet</h2>
-    <p class="lead">Köklü geçmişi, samimi esnaflığı ve taze ürünleriyle Gemlik'in sevilen aile lokantası.</p>
-    <div class="feats">
-      <div class="feat"><div class="ico">🔥</div><b>Kömür ızgarası</b><span>Köfte, şiş ve ekmekler gerçek közde pişer.</span></div>
-      <div class="feat"><div class="ico">🫒</div><b>Gemlik zeytini ikramı</b><span>Sofranıza meşhur Gemlik zeytini eşlik eder.</span></div>
-      <div class="feat"><div class="ico">🥗</div><b>Zengin meze dolabı</b><span>Her gün taze hazırlanan soğuk mezeler ve tatlılar.</span></div>
-      <div class="feat"><div class="ico">♿</div><b>Aile ve erişilebilirlik</b><span>Tekerlekli sandalyeye uygun oturma düzeni ve otopark.</span></div>
-    </div>
-  </div>
-</section>
+          <div class="flex flex-wrap items-center gap-3.5 pt-2">
+            <a href="#menu" class="inline-flex items-center gap-2 min-h-[48px] px-6 rounded-lg bg-primary text-white text-base font-semibold hover:bg-primary-hover transition-colors shadow-lg">
+              <span>Dijital Menüyü İncele</span>
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14M13 5l7 7-7 7"/>
+              </svg>
+            </a>
+            <a href="https://maps.app.goo.gl/bzN4doAihsg27NmXA" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 min-h-[48px] px-6 rounded-lg bg-white/10 text-white border border-white/30 backdrop-blur-sm text-base font-semibold hover:bg-white/20 transition-colors">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                <circle cx="12" cy="10" r="3"/>
+              </svg>
+              <span>Yol Tarifi Al</span>
+            </a>
+          </div>
+        </div>
 
-<section id="yorumlar">
-  <div class="wrap">
-    <h2>Misafirlerimiz Ne Diyor?</h2>
-    <div class="gsum">
-      <div class="big">4,6</div>
-      <div><span class="stars">★★★★★</span><br><span style="color:var(--muted)">Google Haritalar'da 187 yorum</span></div>
-    </div>
-    <div class="reviews">
-      <div class="rev"><span class="stars">★★★★★</span>
-        <p>“Köfteler sulu, tam kıvamında ve çok lezzetli.”</p>
-        <cite>— Cem</cite></div>
-      <div class="rev"><span class="stars">★★★★★</span>
-        <p>“Hayatımda yediğim en güzel köfte, tesadüf eseri rastladım ve pişman etmedi.”</p>
-        <cite>— Akula</cite></div>
-      <div class="rev"><span class="stars">★★★★★</span>
-        <p>“İşletme sahibi her şeyden önce güler yüzlü, samimi ve dürüst bir esnaf.”</p>
-        <cite>— Mert</cite></div>
-      <div class="rev"><span class="stars">★★★★★</span>
-        <p>“Yanına meşhur zeytininden ikram ettiler. Mekân 40 yıllık olmasına rağmen çok güzeldi.”</p>
-        <cite>— Nazlıcan</cite></div>
-    </div>
-  </div>
-</section>
-
-<section style="padding-top:0">
-  <div class="wrap">
-    <h2>Salonumuzdan &amp; Izgaramızdan</h2>
-    <p class="lead">Kendi ızgara, meze dolabı ve salon fotoğraflarınızla doldurulacak alan.</p>
-    <div class="gallery">
-      <div class="ph">Kömürde İnegöl köfte</div>
-      <div class="ph">Meze &amp; tatlı dolabı</div>
-      <div class="ph">Tahinli piyaz &amp; Gemlik zeytini</div>
-      <div class="ph">Rodop Izgara Salonu</div>
-    </div>
-  </div>
-</section>
-
-<section id="iletisim" class="soft">
-  <div class="wrap">
-    <h2>Bize Ulaşın</h2>
-    <p class="lead">Hamidiye, Orhangazi Caddesi No:5/A'dayız. Haftanın her günü 08:00'den itibaren açığız.</p>
-    <div class="contact">
-      <div class="info">
-        <div class="row"><div class="k">📞</div><div>
-          <div style="color:var(--muted);font-size:14px">Telefon</div>
-          <a href="tel:+902245131713">0224 513 17 13</a></div></div>
-        <div class="row"><div class="k">📍</div><div>
-          <div style="color:var(--muted);font-size:14px">Adres</div>
-          Hamidiye Mah. Orhangazi Cd. No:5/A<br>16600 Gemlik / Bursa
-          <br><a href="https://maps.app.goo.gl/JsoV7Jd6p7GztA326" target="_blank" rel="noopener" style="color:var(--red)">Yol tarifi al →</a></div></div>
-        <div class="row" style="display:block">
-          <div style="display:flex;gap:14px;align-items:center;margin-bottom:8px"><div class="k">🕗</div><b>Çalışma Saatleri</b></div>
-          <table id="hours">
-            <tr data-d="1"><td>Pazartesi</td><td>08:00 – 21:15</td></tr>
-            <tr data-d="2"><td>Salı</td><td>08:00 – 21:15</td></tr>
-            <tr data-d="3"><td>Çarşamba</td><td>08:00 – 21:15</td></tr>
-            <tr data-d="4"><td>Perşembe</td><td>08:00 – 21:15</td></tr>
-            <tr data-d="5"><td>Cuma</td><td>08:00 – 21:15</td></tr>
-            <tr data-d="6"><td>Cumartesi</td><td>08:00 – 21:15</td></tr>
-            <tr data-d="0"><td>Pazar</td><td>08:00 – 21:15</td></tr>
-          </table>
+        <!-- 4-Stat Trust Bar -->
+        <div class="mt-12 lg:mt-16 grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 max-w-5xl">
+          <div class="bg-white/95 backdrop-blur-sm rounded-xl p-4 sm:p-5 border border-white/40 shadow-md">
+            <div class="flex items-center gap-1.5 text-accent mb-1">
+              <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              <span class="font-heading text-2xl font-bold text-foreground">4,6 / 5</span>
+            </div>
+            <p class="text-xs sm:text-sm font-semibold text-muted-foreground">187 Google Değerlendirmesi</p>
+          </div>
+          <div class="bg-white/95 backdrop-blur-sm rounded-xl p-4 sm:p-5 border border-white/40 shadow-md">
+            <div class="flex items-center gap-1.5 text-primary mb-1">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 2c.5 4-2 6-2 10a5 5 0 0 0 10 0c0-3-1.5-5-3-7 0 2-1 3-2 3 .5-2.5-.5-4.5-3-6z"/></svg>
+              <span class="font-heading text-2xl font-bold text-foreground">40+ Yıl</span>
+            </div>
+            <p class="text-xs sm:text-sm font-semibold text-muted-foreground">Tarihi Aile İşletmesi</p>
+          </div>
+          <div class="bg-white/95 backdrop-blur-sm rounded-xl p-4 sm:p-5 border border-white/40 shadow-md">
+            <div class="flex items-center gap-1.5 text-success mb-1">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+              <span class="font-heading text-2xl font-bold text-foreground">08:00–21:15</span>
+            </div>
+            <p class="text-xs sm:text-sm font-semibold text-muted-foreground">Haftanın 7 Günü Açık</p>
+          </div>
+          <div class="bg-white/95 backdrop-blur-sm rounded-xl p-4 sm:p-5 border border-white/40 shadow-md">
+            <div class="flex items-center gap-1.5 text-olive mb-1">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="4" r="2"/><path d="M10 9h4l-1 5h4l2 5M10 9l-2 6a4 4 0 0 0 6.5 3.1"/></svg>
+              <span class="font-heading text-2xl font-bold text-foreground">Tam Erişim</span>
+            </div>
+            <p class="text-xs sm:text-sm font-semibold text-muted-foreground">Tekerlekli Sandalyeye Uygun</p>
+          </div>
         </div>
       </div>
-      <div class="map">
-        <iframe loading="lazy" title="Rodop Köftecisi Gemlik konum"
-          src="https://maps.google.com/maps?q=40.4291159,29.1566117&z=17&hl=tr&output=embed"></iframe>
+    </section>
+
+    <!-- Hikayemiz Section -->
+    <section id="hikayemiz" class="scroll-mt-20 py-16 lg:py-24 bg-background">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+        <div class="lg:col-span-6 space-y-6">
+          <div class="relative">
+            <img src="assets/images/dish-kofte-piyaz.jpg" alt="Közlenmiş biber, domates, taze fasulye piyazı ve kızarmış ekmek eşliğinde servis edilen Rodop köfte tabağı" class="w-full aspect-[4/3] object-cover rounded-2xl shadow-lg border border-border" loading="lazy">
+            <div class="hidden sm:flex items-center gap-3 absolute -bottom-5 right-6 bg-card border border-border rounded-xl px-5 py-3.5 shadow-md">
+              <img src="assets/logos/logo-icon.svg" alt="" class="w-10 h-10 rounded-full" aria-hidden="true">
+              <div>
+                <p class="text-xs font-bold uppercase tracking-wider text-primary">Hamidiye · Gemlik</p>
+                <p class="text-sm font-semibold text-foreground">Rezervasyon gerekmez</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 space-y-6">
+          <span class="text-xs font-bold tracking-[0.18em] uppercase text-primary block">Hikayemiz &amp; Ustalığımız</span>
+          <h2 class="text-3xl sm:text-4xl font-bold text-foreground leading-tight">
+            Kırk Yıldır Aynı Ateş,<br>Aynı Esnaf Samimiyeti
+          </h2>
+          <p class="text-base sm:text-lg text-muted-foreground leading-relaxed">
+            Hamidiye Mahallesi Orhangazi Caddesi'nde kırk yılı aşkın süredir misafirlerimizi ağırlayan Rodop Köftecisi, Gemlik'in değişmeyen aile sofrasıdır. Gösterişten uzak, tertemiz salonumuzda her porsiyon taze yoğrulup kömür ateşinde tam kıvamında pişirilir.
+          </p>
+
+          <blockquote class="border-l-4 border-accent bg-surface px-5 py-4 rounded-r-xl italic text-foreground text-base sm:text-lg">
+            "Evlerinde misafir gibi ağırladılar. Meze ve köfteleri bir yana, güler yüzleri ve misafirperverliklerini tek geçiyorum."
+            <footer class="not-italic text-sm font-semibold text-muted-foreground mt-2">— Bahar Canbeyli, Google Yerel Rehber (5/5)</footer>
+          </blockquote>
+
+          <div class="grid sm:grid-cols-3 gap-4 pt-2">
+            <div class="bg-card border border-border rounded-xl p-4">
+              <div class="w-9 h-9 rounded-lg bg-primary-soft text-primary flex items-center justify-center mb-3">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 2c.5 4-2 6-2 10a5 5 0 0 0 10 0c0-3-1.5-5-3-7 0 2-1 3-2 3 .5-2.5-.5-4.5-3-6z"/></svg>
+              </div>
+              <h3 class="text-base font-bold text-foreground mb-1">Kömür Ateşi</h3>
+              <p class="text-sm text-muted-foreground">Sulu ve dışı hafif çıtır İnegöl &amp; Rodop usulü ızgara köfte.</p>
+            </div>
+            <div class="bg-card border border-border rounded-xl p-4">
+              <div class="w-9 h-9 rounded-lg bg-olive-soft text-olive flex items-center justify-center mb-3">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>
+              </div>
+              <h3 class="text-base font-bold text-foreground mb-1">Günlük Vitrinden</h3>
+              <p class="text-sm text-muted-foreground">Her gün taze piyaz, haydari, köz biber ve zeytinyağlı enginar.</p>
+            </div>
+            <div class="bg-card border border-border rounded-xl p-4">
+              <div class="w-9 h-9 rounded-lg bg-accent-soft text-accent flex items-center justify-center mb-3">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              </div>
+              <h3 class="text-base font-bold text-foreground mb-1">Aile &amp; Grup Uygun</h3>
+              <p class="text-sm text-muted-foreground">Tek kişilik hızlı öğleden 8 kişilik aile sofralarına kadar.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Digital Menu Section -->
+    <section id="menu" class="scroll-mt-20 py-16 lg:py-24 bg-surface border-y border-border">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
+          <div class="max-w-2xl space-y-3">
+            <span class="text-xs font-bold tracking-[0.18em] uppercase text-primary block">Dijital QR Menü</span>
+            <h2 class="text-3xl sm:text-4xl font-bold text-foreground">Şeffaf &amp; Güncel Lezzet Listesi</h2>
+            <p class="text-base text-muted-foreground">
+              Sipariş öncesinde tüm lezzetlerimizi ve porsiyon içeriklerini rahatça inceleyebilirsiniz. Masadaki QR kartından da telefona anında açılır.
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-3 shrink-0">
+            <button id="openQrModalBtn" type="button" class="inline-flex items-center gap-2 min-h-[44px] px-4 rounded-lg border border-border-strong bg-card text-foreground text-sm font-semibold hover:border-primary hover:text-primary transition-colors">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 20h-3"/>
+              </svg>
+              <span>Masa QR Kartını Önizle</span>
+            </button>
+            <a href="menu.html" class="inline-flex items-center gap-2 min-h-[44px] px-5 rounded-lg bg-primary text-white text-sm font-semibold hover:bg-primary-hover transition-colors">
+              <span>Tam QR Menüyü Aç</span>
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M7 7h10v10"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Demo Price Transparency Notice -->
+        <div role="note" class="mb-8 flex items-start gap-3 px-4 py-3.5 rounded-xl bg-accent-soft border border-gold/40 text-foreground text-sm">
+          <svg class="w-5 h-5 text-accent shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
+          <p><strong>Şeffaf Menü Önizlemesi:</strong> Aşağıda görünen fiyatlar sunum amaçlı <em>örnek demo değerleridir</em>. İşletme onayı sonrasında güncel resmi fiyatlar tek tıkla yayına alınır.</p>
+        </div>
+
+        <!-- Accessible Tablist -->
+        <div role="tablist" aria-label="Menü kategorileri" class="flex flex-wrap gap-2.5 mb-8">
+          <button role="tab" type="button" id="tab-izgaralar" aria-selected="true" aria-controls="panel-izgaralar" data-category="izgaralar" class="menu-tab min-h-[44px] px-5 rounded-full text-sm font-semibold bg-primary text-white transition-colors">
+            Izgaralar
+          </button>
+          <button role="tab" type="button" id="tab-mezeler" aria-selected="false" aria-controls="panel-mezeler" data-category="mezeler" tabindex="-1" class="menu-tab min-h-[44px] px-5 rounded-full text-sm font-semibold bg-card border border-border-strong text-foreground hover:border-primary transition-colors">
+            Piyaz &amp; Mezeler
+          </button>
+          <button role="tab" type="button" id="tab-salata" aria-selected="false" aria-controls="panel-salata" data-category="salata" tabindex="-1" class="menu-tab min-h-[44px] px-5 rounded-full text-sm font-semibold bg-card border border-border-strong text-foreground hover:border-primary transition-colors">
+            Salata &amp; İçecekler
+          </button>
+          <button role="tab" type="button" id="tab-zeytin" aria-selected="false" aria-controls="panel-zeytin" data-category="zeytin" tabindex="-1" class="menu-tab min-h-[44px] px-5 rounded-full text-sm font-semibold bg-card border border-border-strong text-foreground hover:border-primary transition-colors">
+            Zeytin &amp; Zeytinyağı
+          </button>
+        </div>
+
+        <!-- Tab Panels -->
+        <div id="panel-izgaralar" role="tabpanel" aria-labelledby="tab-izgaralar" class="menu-panel grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <article class="bg-card border border-border rounded-2xl p-6 shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between gap-4">
+            <div class="space-y-2.5">
+              <div class="flex items-start justify-between gap-3">
+                <span class="inline-block px-2.5 py-1 rounded-full text-xs font-bold bg-primary-soft text-primary">İmza Lezzet</span>
+                <span class="text-xs font-semibold text-muted-foreground">Demo</span>
+              </div>
+              <h3 class="text-xl font-bold text-foreground">Rodop / İnegöl Köfte (1 Porsiyon)</h3>
+              <p class="text-sm text-muted-foreground leading-relaxed">Kömür ateşinde pişmiş sulu köfte, közlenmiş sivri biber, domates ve kızarmış taze ekmek eşliğinde.</p>
+            </div>
+            <div class="pt-3 border-t border-border flex items-baseline justify-between">
+              <span class="text-xs text-muted-foreground">İkramlık Gemlik zeytini ile</span>
+              <span class="font-heading text-xl font-bold text-primary">₺— (Demo)</span>
+            </div>
+          </article>
+
+          <article class="bg-card border border-border rounded-2xl p-6 shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between gap-4">
+            <div class="space-y-2.5">
+              <div class="flex items-start justify-between gap-3">
+                <span class="inline-block px-2.5 py-1 rounded-full text-xs font-bold bg-accent-soft text-accent">Doyurucu</span>
+                <span class="text-xs font-semibold text-muted-foreground">Demo</span>
+              </div>
+              <h3 class="text-xl font-bold text-foreground">Rodop Köfte (1,5 Porsiyon)</h3>
+              <p class="text-sm text-muted-foreground leading-relaxed">Bol porsiyon köfte severler için közlenmiş domates, yeşil biber ve taze ekmek ile servis edilir.</p>
+            </div>
+            <div class="pt-3 border-t border-border flex items-baseline justify-between">
+              <span class="text-xs text-muted-foreground">Kömür ateşinde</span>
+              <span class="font-heading text-xl font-bold text-primary">₺— (Demo)</span>
+            </div>
+          </article>
+
+          <article class="bg-card border border-border rounded-2xl p-6 shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between gap-4">
+            <div class="space-y-2.5">
+              <div class="flex items-start justify-between gap-3">
+                <span class="inline-block px-2.5 py-1 rounded-full text-xs font-bold bg-surface text-foreground">Izgara</span>
+                <span class="text-xs font-semibold text-muted-foreground">Demo</span>
+              </div>
+              <h3 class="text-xl font-bold text-foreground">Tavuk Şiş</h3>
+              <p class="text-sm text-muted-foreground leading-relaxed">Özel terbiyeli yumuşak tavuk parçaları, mangalda pişirilmiş biber ve domates garnitürüyle.</p>
+            </div>
+            <div class="pt-3 border-t border-border flex items-baseline justify-between">
+              <span class="text-xs text-muted-foreground">Günlük taze marine</span>
+              <span class="font-heading text-xl font-bold text-primary">₺— (Demo)</span>
+            </div>
+          </article>
+
+          <article class="bg-card border border-border rounded-2xl p-6 shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between gap-4">
+            <div class="space-y-2.5">
+              <div class="flex items-start justify-between gap-3">
+                <span class="inline-block px-2.5 py-1 rounded-full text-xs font-bold bg-surface text-foreground">Izgara</span>
+                <span class="text-xs font-semibold text-muted-foreground">Demo</span>
+              </div>
+              <h3 class="text-xl font-bold text-foreground">Et Şiş</h3>
+              <p class="text-sm text-muted-foreground leading-relaxed">Dinlendirilmiş seçme etten hazırlanan, köz kokulu klasik ızgara et şiş porsiyonu.</p>
+            </div>
+            <div class="pt-3 border-t border-border flex items-baseline justify-between">
+              <span class="text-xs text-muted-foreground">Siparişe özel pişirim</span>
+              <span class="font-heading text-xl font-bold text-primary">₺— (Demo)</span>
+            </div>
+          </article>
+
+          <article class="bg-card border border-border rounded-2xl p-6 shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between gap-4 sm:col-span-2 lg:col-span-2">
+            <div class="space-y-2.5">
+              <div class="flex items-start justify-between gap-3">
+                <span class="inline-block px-2.5 py-1 rounded-full text-xs font-bold bg-primary-soft text-primary">Paylaşımlık · Aile Favorisi</span>
+                <span class="text-xs font-semibold text-muted-foreground">Demo</span>
+              </div>
+              <h3 class="text-xl font-bold text-foreground">Karışık Izgara Tabağı</h3>
+              <p class="text-sm text-muted-foreground leading-relaxed">Rodop köfte, tavuk şiş ve et şişin bir araya geldiği; közde domates, biber ve kızarmış ekmek ile zenginleştirilmiş imza tabağımız.</p>
+            </div>
+            <div class="pt-3 border-t border-border flex items-baseline justify-between">
+              <span class="text-xs text-muted-foreground">4 kişilik aile sofralarına da uyarlanır</span>
+              <span class="font-heading text-xl font-bold text-primary">₺— (Demo)</span>
+            </div>
+          </article>
+        </div>
+
+        <div id="panel-mezeler" role="tabpanel" aria-labelledby="tab-mezeler" class="menu-panel hidden grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <article class="bg-card border border-border rounded-2xl p-6 shadow-sm flex flex-col justify-between gap-4">
+            <div class="space-y-2.5">
+              <span class="inline-block px-2.5 py-1 rounded-full text-xs font-bold bg-olive-soft text-olive">Klasik Eşlikçi</span>
+              <h3 class="text-xl font-bold text-foreground">Taze Fasulye Piyazı</h3>
+              <p class="text-sm text-muted-foreground leading-relaxed">İnce kıyım kırmızı soğan, taze maydanoz ve hakiki Gemlik zeytinyağı gezdirilmiş günlük haşlanmış piyaz.</p>
+            </div>
+            <div class="pt-3 border-t border-border flex items-baseline justify-between">
+              <span class="text-xs text-muted-foreground">Köftenin en iyi dostu</span>
+              <span class="font-heading text-xl font-bold text-primary">₺— (Demo)</span>
+            </div>
+          </article>
+          <article class="bg-card border border-border rounded-2xl p-6 shadow-sm flex flex-col justify-between gap-4">
+            <div class="space-y-2.5">
+              <span class="inline-block px-2.5 py-1 rounded-full text-xs font-bold bg-surface text-foreground">Soğuk Vitrin</span>
+              <h3 class="text-xl font-bold text-foreground">Yoğurtlu Meze / Haydari</h3>
+              <p class="text-sm text-muted-foreground leading-relaxed">Süzme yoğurt, zeytinyağı, hafif otlar ve üzerinde siyah Gemlik zeytini ile servis edilen ferah meze.</p>
+            </div>
+            <div class="pt-3 border-t border-border flex items-baseline justify-between">
+              <span class="text-xs text-muted-foreground">Günlük hazırlanır</span>
+              <span class="font-heading text-xl font-bold text-primary">₺— (Demo)</span>
+            </div>
+          </article>
+          <article class="bg-card border border-border rounded-2xl p-6 shadow-sm flex flex-col justify-between gap-4">
+            <div class="space-y-2.5">
+              <span class="inline-block px-2.5 py-1 rounded-full text-xs font-bold bg-primary-soft text-primary">Çok Sevilen</span>
+              <h3 class="text-xl font-bold text-foreground">Köz Kırmızı Biber</h3>
+              <p class="text-sm text-muted-foreground leading-relaxed">Odun/kömür ateşinde közlenmiş kapya biber, zeytinyağı sosu ve siyah zeytin dokunuşuyla.</p>
+            </div>
+            <div class="pt-3 border-t border-border flex items-baseline justify-between">
+              <span class="text-xs text-muted-foreground">Hafif isli lezzet</span>
+              <span class="font-heading text-xl font-bold text-primary">₺— (Demo)</span>
+            </div>
+          </article>
+          <article class="bg-card border border-border rounded-2xl p-6 shadow-sm flex flex-col justify-between gap-4 sm:col-span-2 lg:col-span-3">
+            <div class="space-y-2.5">
+              <span class="inline-block px-2.5 py-1 rounded-full text-xs font-bold bg-olive-soft text-olive">Mevsimsel · Zeytinyağlı</span>
+              <h3 class="text-xl font-bold text-foreground">Zeytinyağlı Enginar &amp; Günlük Vitrin Mezeleri</h3>
+              <p class="text-sm text-muted-foreground leading-relaxed">Mevsimine göre soğuk dolabımızda günlük hazırlanan zeytinyağlı enginar ve ev yapımı mezeler. Güncel vitrin çeşitlerini ve adet/porsiyon fiyatlarını garsona veya QR menüye danışabilirsiniz.</p>
+            </div>
+            <div class="pt-3 border-t border-border flex items-baseline justify-between">
+              <span class="text-xs text-muted-foreground">Adet / Porsiyon seçeneği</span>
+              <span class="font-heading text-xl font-bold text-primary">₺— (Demo)</span>
+            </div>
+          </article>
+        </div>
+
+        <div id="panel-salata" role="tabpanel" aria-labelledby="tab-salata" class="menu-panel hidden grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <article class="bg-card border border-border rounded-2xl p-6 shadow-sm flex flex-col justify-between gap-4">
+            <div class="space-y-2.5">
+              <span class="inline-block px-2.5 py-1 rounded-full text-xs font-bold bg-olive-soft text-olive">Taze</span>
+              <h3 class="text-xl font-bold text-foreground">Mevsim Salata</h3>
+              <p class="text-sm text-muted-foreground leading-relaxed">Marul, domates, salatalık, mor lahana, rendelenmiş havuç, Gemlik zeytini ve taze limon.</p>
+            </div>
+            <div class="pt-3 border-t border-border flex items-baseline justify-between">
+              <span class="text-xs text-muted-foreground">Bol zeytinyağlı</span>
+              <span class="font-heading text-xl font-bold text-primary">₺— (Demo)</span>
+            </div>
+          </article>
+          <article class="bg-card border border-border rounded-2xl p-6 shadow-sm flex flex-col justify-between gap-4">
+            <div class="space-y-2.5">
+              <span class="inline-block px-2.5 py-1 rounded-full text-xs font-bold bg-surface text-foreground">İçecek</span>
+              <h3 class="text-xl font-bold text-foreground">Ayran</h3>
+              <p class="text-sm text-muted-foreground leading-relaxed">Köftenin vazgeçilmez ferahlatıcı eşlikçisi, soğuk servis edilir.</p>
+            </div>
+            <div class="pt-3 border-t border-border flex items-baseline justify-between">
+              <span class="text-xs text-muted-foreground">Soğuk dolaptan</span>
+              <span class="font-heading text-xl font-bold text-primary">₺— (Demo)</span>
+            </div>
+          </article>
+          <article class="bg-card border border-border rounded-2xl p-6 shadow-sm flex flex-col justify-between gap-4">
+            <div class="space-y-2.5">
+              <span class="inline-block px-2.5 py-1 rounded-full text-xs font-bold bg-surface text-foreground">İçecek</span>
+              <h3 class="text-xl font-bold text-foreground">Meşrubat &amp; Su Çeşitleri</h3>
+              <p class="text-sm text-muted-foreground leading-relaxed">Cam şişe su, gazlı meşrubat çeşitleri ve yemek sonrası taze demlenmiş çay.</p>
+            </div>
+            <div class="pt-3 border-t border-border flex items-baseline justify-between">
+              <span class="text-xs text-muted-foreground">Çeşitli seçenekler</span>
+              <span class="font-heading text-xl font-bold text-primary">₺— (Demo)</span>
+            </div>
+          </article>
+        </div>
+
+        <div id="panel-zeytin" role="tabpanel" aria-labelledby="tab-zeytin" class="menu-panel hidden grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <article class="bg-card border border-border rounded-2xl p-6 shadow-sm flex flex-col justify-between gap-4">
+            <div class="space-y-2.5">
+              <span class="inline-block px-2.5 py-1 rounded-full text-xs font-bold bg-success-soft text-success">Misafir İkramı</span>
+              <h3 class="text-xl font-bold text-foreground">Zeytinyağlı Gemlik Zeytini</h3>
+              <p class="text-sm text-muted-foreground leading-relaxed">Yemek öncesinde masalara bol sızma zeytinyağı ve hafif baharat dokunuşuyla ikram edilen meşhur Gemlik zeytinimiz.</p>
+            </div>
+            <div class="pt-3 border-t border-border flex items-baseline justify-between">
+              <span class="text-xs text-muted-foreground">Her masaya</span>
+              <span class="font-heading text-xl font-bold text-success">İkram</span>
+            </div>
+          </article>
+          <article class="bg-card border border-border rounded-2xl p-6 shadow-sm flex flex-col justify-between gap-4">
+            <div class="space-y-2.5">
+              <span class="inline-block px-2.5 py-1 rounded-full text-xs font-bold bg-accent-soft text-accent">Eve Alınabilir</span>
+              <h3 class="text-xl font-bold text-foreground">Gemlik Soğuk Sıkım Zeytinyağı</h3>
+              <p class="text-sm text-muted-foreground leading-relaxed">Müşterilerimizin ikramlık zeytinde tadıp çok beğendiği yöresel Gemlik zeytinyağımızı dükkândan temin edebilirsiniz.</p>
+            </div>
+            <div class="pt-3 border-t border-border flex items-baseline justify-between">
+              <span class="text-xs text-muted-foreground">Stok sorunuz</span>
+              <span class="font-heading text-xl font-bold text-primary">₺— (Demo)</span>
+            </div>
+          </article>
+          <article class="bg-card border border-border rounded-2xl p-6 shadow-sm flex flex-col justify-between gap-4">
+            <div class="space-y-2.5">
+              <span class="inline-block px-2.5 py-1 rounded-full text-xs font-bold bg-olive-soft text-olive">Yöresel</span>
+              <h3 class="text-xl font-bold text-foreground">Yaş Kekik &amp; Yöresel Dokunuşlar</h3>
+              <p class="text-sm text-muted-foreground leading-relaxed">Mevsiminde misafirlerimize sunduğumuz taze yaş kekik ve zeytin sofrası eşlikçileri.</p>
+            </div>
+            <div class="pt-3 border-t border-border flex items-baseline justify-between">
+              <span class="text-xs text-muted-foreground">Mevsime göre</span>
+              <span class="font-heading text-xl font-bold text-olive">Sorunuz</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Gemlik Olive Oil & Meze Feature Band -->
+    <section id="zeytinyagi" class="scroll-mt-20 py-16 lg:py-24 bg-secondary text-white dark-surface">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <div class="lg:col-span-5 space-y-6">
+          <span class="text-xs font-bold tracking-[0.18em] uppercase text-gold-light block">Gemlik Sofrası Ayrıcalığı</span>
+          <h2 class="text-3xl sm:text-4xl font-bold leading-tight text-white">
+            Köfte Öncesi Gelen<br>
+            <span class="text-gold-light italic font-semibold">O Meşhur Zeytin &amp; Zeytinyağı</span>
+          </h2>
+          <p class="text-white/85 text-base sm:text-lg leading-relaxed">
+            Misafirlerimizin yorumlarında en çok söz ettiği detaylardan biri: Yemekten önce masanıza gelen bol sızma zeytinyağında Gemlik siyah zeytini ve vitrinimizden taze mezeler. Beğenen misafirlerimiz aynı zeytinyağını evlerine de götürebiliyor.
+          </p>
+          <ul class="space-y-3 text-white/90 text-sm sm:text-base">
+            <li class="flex items-start gap-3">
+              <svg class="w-5 h-5 text-gold-light shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+              <span>Her masaya yemek öncesi taze zeytinyağlı Gemlik zeytini ikramı</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <svg class="w-5 h-5 text-gold-light shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+              <span>Günlük hazırlanan yoğurtlu haydari, köz kapya biber ve enginar</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <svg class="w-5 h-5 text-gold-light shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+              <span>Dükkândan doğrudan Gemlik zeytinyağı ve mevsiminde yaş kekik temini</span>
+            </li>
+          </ul>
+          <a href="#iletisim" class="inline-flex items-center gap-2 min-h-[44px] px-5 rounded-lg bg-gold text-secondary font-bold text-sm hover:bg-gold-light transition-colors">
+            <span>Zeytinyağı &amp; Sipariş Sorun</span>
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+
+        <div class="lg:col-span-7 grid sm:grid-cols-2 gap-4 sm:gap-5">
+          <figure class="space-y-2.5">
+            <img src="assets/images/dish-meze-zeytin.jpg" alt="Beyaz masa örtüsü üzerinde haydari, közlenmiş kırmızı biber meze, zeytinyağlı enginar ve Gemlik zeytini" class="w-full aspect-[4/3] object-cover rounded-2xl border border-white/15 shadow-lg" loading="lazy">
+            <figcaption class="text-xs text-white/75 px-1">Günlük vitrin mezelerimiz ve ikramlık siyah zeytin</figcaption>
+          </figure>
+          <figure class="space-y-2.5 sm:mt-8">
+            <img src="assets/images/gemlik-zeytinyagi.jpg" alt="Altın sarısı Gemlik soğuk sıkım zeytinyağı cam şişesi, siyah zeytin kasesi ve taze yaş kekik" class="w-full aspect-[4/3] object-cover rounded-2xl border border-white/15 shadow-lg" loading="lazy">
+            <figcaption class="text-xs text-white/75 px-1">Yöresel Gemlik zeytinyağı ve mevsiminde yaş kekik</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Verified Google Reviews Section -->
+    <section id="yorumlar" class="scroll-mt-20 py-16 lg:py-24 bg-background">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid lg:grid-cols-12 gap-8 lg:gap-12 items-start mb-12">
+          <div class="lg:col-span-5 space-y-4">
+            <span class="text-xs font-bold tracking-[0.18em] uppercase text-primary block">Google Değerlendirmeleri</span>
+            <h2 class="text-3xl sm:text-4xl font-bold text-foreground">Misafirlerimiz Ne Diyor?</h2>
+            <p class="text-muted-foreground text-base leading-relaxed">
+              Gerçek Google Haritalar yorumlarından derlenen değerlendirmelerimiz. 187 yorumun 150'si tam 5 yıldız.
+            </p>
+            <div class="flex items-center gap-4 pt-2">
+              <div class="text-5xl font-heading font-bold text-foreground">4,6</div>
+              <div>
+                <div class="flex items-center gap-1 text-accent" aria-label="5 üzerinden 4,6 yıldız">
+                  <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                  <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                  <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                  <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                  <svg class="w-5 h-5 fill-current opacity-60" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                </div>
+                <p class="text-sm font-semibold text-muted-foreground">Toplam 187 Google Yorumu</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Accessible Rating Distribution Bars -->
+          <div class="lg:col-span-7 bg-card border border-border rounded-2xl p-6 shadow-sm space-y-3" aria-label="Yıldız dağılımı">
+            <div class="flex items-center gap-3 text-sm">
+              <span class="w-10 font-bold text-foreground">5★</span>
+              <div class="flex-1 h-3 rounded-full bg-surface overflow-hidden">
+                <div class="h-full bg-success rounded-full" style="width: 80.2%"></div>
+              </div>
+              <span class="w-12 text-right font-semibold text-muted-foreground">150</span>
+            </div>
+            <div class="flex items-center gap-3 text-sm">
+              <span class="w-10 font-bold text-foreground">4★</span>
+              <div class="flex-1 h-3 rounded-full bg-surface overflow-hidden">
+                <div class="h-full bg-olive rounded-full" style="width: 8.0%"></div>
+              </div>
+              <span class="w-12 text-right font-semibold text-muted-foreground">15</span>
+            </div>
+            <div class="flex items-center gap-3 text-sm">
+              <span class="w-10 font-bold text-foreground">3★</span>
+              <div class="flex-1 h-3 rounded-full bg-surface overflow-hidden">
+                <div class="h-full bg-gold rounded-full" style="width: 4.8%"></div>
+              </div>
+              <span class="w-12 text-right font-semibold text-muted-foreground">9</span>
+            </div>
+            <div class="flex items-center gap-3 text-sm">
+              <span class="w-10 font-bold text-foreground">2★</span>
+              <div class="flex-1 h-3 rounded-full bg-surface overflow-hidden">
+                <div class="h-full bg-accent rounded-full" style="width: 2.1%"></div>
+              </div>
+              <span class="w-12 text-right font-semibold text-muted-foreground">4</span>
+            </div>
+            <div class="flex items-center gap-3 text-sm">
+              <span class="w-10 font-bold text-foreground">1★</span>
+              <div class="flex-1 h-3 rounded-full bg-surface overflow-hidden">
+                <div class="h-full bg-primary rounded-full" style="width: 4.8%"></div>
+              </div>
+              <span class="w-12 text-right font-semibold text-muted-foreground">9</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Accessible Review Grid + Carousel Highlight Controls -->
+        <div id="reviewCarousel" aria-roledescription="carousel" aria-label="Öne çıkan müşteri yorumları" class="space-y-6">
+          <div class="flex items-center justify-between gap-4">
+            <p id="carouselStatus" aria-live="polite" class="text-sm font-semibold text-muted-foreground">Sayfa 1 / 2 — Doğrulanmış Google Yorumları</p>
+            <div class="flex items-center gap-2">
+              <button id="prevReviewBtn" type="button" aria-label="Önceki yorumlar" class="w-11 h-11 rounded-full border border-border-strong bg-card flex items-center justify-center hover:border-primary hover:text-primary transition-colors">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+              </button>
+              <button id="nextReviewBtn" type="button" aria-label="Sonraki yorumlar" class="w-11 h-11 rounded-full border border-border-strong bg-card flex items-center justify-center hover:border-primary hover:text-primary transition-colors">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Slide Group 1 -->
+          <div data-review-page="0" class="review-page grid md:grid-cols-3 gap-6">
+            <article class="bg-card border border-border rounded-2xl p-6 shadow-sm flex flex-col justify-between gap-4">
+              <div class="space-y-3">
+                <div class="text-accent text-sm font-bold tracking-wider" aria-label="5 yıldız">★★★★★ <span class="text-muted-foreground font-normal text-xs ml-1">Google Yorumu</span></div>
+                <p class="text-foreground text-sm sm:text-base leading-relaxed italic">"Gemlik Rodop Köftecisi'nde yediğim köfte uzun zamandır tattığım en lezzetli köftelerden biriydi. Köfteler sulu, tam kıvamında. Piyazı ve ekmeği taze, servis hızlı."</p>
+              </div>
+              <div class="pt-3 border-t border-border">
+                <p class="font-bold text-sm text-foreground">cem aktas</p>
+                <p class="text-xs text-muted-foreground">Yerel Rehber · Yiyecek 5 / Hizmet 5 / Atmosfer 5</p>
+              </div>
+            </article>
+
+            <article class="bg-card border border-border rounded-2xl p-6 shadow-sm flex flex-col justify-between gap-4">
+              <div class="space-y-3">
+                <div class="text-accent text-sm font-bold tracking-wider" aria-label="5 yıldız">★★★★★ <span class="text-muted-foreground font-normal text-xs ml-1">Google Yorumu</span></div>
+                <p class="text-foreground text-sm sm:text-base leading-relaxed italic">"Ailece 4 kişi geldik, 4 çeşit meze ve köfte söyledik. İşletme sahibi güler yüzlü, samimi ve dürüst bir esnaf... Zaten Gemlik'in eski ve meşhur mekânlarından biri."</p>
+              </div>
+              <div class="pt-3 border-t border-border">
+                <p class="font-bold text-sm text-foreground">Mert Furkan Kuşoğlu</p>
+                <p class="text-xs text-muted-foreground">Aile Yemeği · Yiyecek 5 / Hizmet 5 / Atmosfer 5</p>
+              </div>
+            </article>
+
+            <article class="bg-card border border-border rounded-2xl p-6 shadow-sm flex flex-col justify-between gap-4">
+              <div class="space-y-3">
+                <div class="text-accent text-sm font-bold tracking-wider" aria-label="5 yıldız">★★★★★ <span class="text-muted-foreground font-normal text-xs ml-1">Google Yorumu</span></div>
+                <p class="text-foreground text-sm sm:text-base leading-relaxed italic">"Köfte gerçekten lezzetli ve porsiyon doyurucu. Yanına meşhur zeytininden ikram ettiler. İkramlık zeytinin yağını çok beğendiğimiz için oradan zeytinyağı da aldık."</p>
+              </div>
+              <div class="pt-3 border-t border-border">
+                <p class="font-bold text-sm text-foreground">Nazlıcan Gümüş</p>
+                <p class="text-xs text-muted-foreground">Yerel Rehber · Yiyecek 5 / Hizmet 5 / Atmosfer 5</p>
+              </div>
+            </article>
+          </div>
+
+          <!-- Slide Group 2 -->
+          <div data-review-page="1" class="review-page hidden grid md:grid-cols-3 gap-6">
+            <article class="bg-card border border-border rounded-2xl p-6 shadow-sm flex flex-col justify-between gap-4">
+              <div class="space-y-3">
+                <div class="text-accent text-sm font-bold tracking-wider" aria-label="5 yıldız">★★★★★ <span class="text-muted-foreground font-normal text-xs ml-1">Google Yorumu</span></div>
+                <p class="text-foreground text-sm sm:text-base leading-relaxed italic">"Hayatımda yediğim en güzel köfte, tesadüf eseri rastladım ve pişman etmedi. Artık bilerek geleceğim. Samimi ve doyurucu bir yemek oldu."</p>
+              </div>
+              <div class="pt-3 border-t border-border">
+                <p class="font-bold text-sm text-foreground">Akula Volk</p>
+                <p class="text-xs text-muted-foreground">Google Misafiri · Yiyecek 5 / Hizmet 5 / Atmosfer 5</p>
+              </div>
+            </article>
+
+            <article class="bg-card border border-border rounded-2xl p-6 shadow-sm flex flex-col justify-between gap-4">
+              <div class="space-y-3">
+                <div class="text-accent text-sm font-bold tracking-wider" aria-label="5 yıldız">★★★★★ <span class="text-muted-foreground font-normal text-xs ml-1">Google Yorumu</span></div>
+                <p class="text-foreground text-sm sm:text-base leading-relaxed italic">"Güler yüzlü işletme sahibi... Piyaz ve mezeler harika, yemekten önce gelen bol zeytinyağında zeytin çok güzeldi. Herkese tavsiye ederim."</p>
+              </div>
+              <div class="pt-3 border-t border-border">
+                <p class="font-bold text-sm text-foreground">Birsen Ekentok</p>
+                <p class="text-xs text-muted-foreground">Yerel Rehber · Google Doğrulanmış</p>
+              </div>
+            </article>
+
+            <article class="bg-card border border-border rounded-2xl p-6 shadow-sm flex flex-col justify-between gap-4">
+              <div class="space-y-3">
+                <div class="text-accent text-sm font-bold tracking-wider" aria-label="5 yıldız">★★★★★ <span class="text-muted-foreground font-normal text-xs ml-1">Google Yorumu</span></div>
+                <p class="text-foreground text-sm sm:text-base leading-relaxed italic">"Köfte oldukça lezzetli, piyaz ve salata hem taze hem lezzetli, hizmet hızlı ve temiz memnun kaldık."</p>
+              </div>
+              <div class="pt-3 border-t border-border">
+                <p class="font-bold text-sm text-foreground">Murat Polat</p>
+                <p class="text-xs text-muted-foreground">Google Misafiri · Yiyecek 5 / Hizmet 5</p>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <div class="mt-8 text-center">
+          <a href="https://maps.app.goo.gl/bzN4doAihsg27NmXA" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 min-h-[44px] px-5 rounded-lg border border-border-strong bg-card font-semibold text-sm text-foreground hover:border-primary hover:text-primary transition-colors">
+            <span>Tüm 187 Yorumu Google Haritalar'da Gör</span>
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M7 7h10v10"/></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Visit, Contact, Map & Group Inquiry Section -->
+    <section id="iletisim" class="scroll-mt-20 py-16 lg:py-24 bg-surface border-t border-border">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-2xl space-y-3 mb-10">
+          <span class="text-xs font-bold tracking-[0.18em] uppercase text-primary block">Ziyaret &amp; İletişim</span>
+          <h2 class="text-3xl sm:text-4xl font-bold text-foreground">Gemlik'in Kalbinde Sizi Bekliyoruz</h2>
+          <p class="text-muted-foreground text-base">Rezervasyon gerekmez; kalabalık aile sofraları veya paket siparişleriniz için doğrudan telefonla ya da formdan ulaşabilirsiniz.</p>
+        </div>
+
+        <div class="grid lg:grid-cols-12 gap-8 items-start">
+          <!-- Left Info & Hours Card -->
+          <div class="lg:col-span-6 space-y-6">
+            <div class="bg-card border border-border rounded-2xl p-6 shadow-sm space-y-5">
+              <div class="flex items-start gap-3.5">
+                <div class="w-10 h-10 rounded-lg bg-primary-soft text-primary flex items-center justify-center shrink-0">
+                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                </div>
+                <div>
+                  <h3 class="font-bold text-foreground">Adres</h3>
+                  <p class="text-sm text-muted-foreground mt-0.5">Hamidiye, Orhangazi Cd. No:5/A, 16600 Gemlik / Bursa</p>
+                  <p class="text-xs text-muted-foreground mt-1">Plus Code: C5H4+JJ Gemlik, Bursa</p>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-3.5">
+                <div class="w-10 h-10 rounded-lg bg-primary-soft text-primary flex items-center justify-center shrink-0">
+                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                </div>
+                <div>
+                  <h3 class="font-bold text-foreground">Telefon &amp; Instagram</h3>
+                  <div class="flex flex-wrap items-center gap-x-5 gap-y-1 mt-1 text-sm">
+                    <a href="tel:+902245131713" class="font-bold text-primary hover:underline">(0224) 513 17 13</a>
+                    <a href="https://www.instagram.com/gemlikrodopkoftecisi/" target="_blank" rel="noopener noreferrer" class="font-semibold text-foreground hover:text-primary hover:underline">@gemlikrodopkoftecisi</a>
+                  </div>
+                </div>
+              </div>
+
+              <div class="pt-4 border-t border-border">
+                <h3 class="font-bold text-foreground text-sm mb-3">Çalışma Saatleri (Haftanın 7 Günü)</h3>
+                <dl class="grid grid-cols-2 gap-y-1.5 text-sm">
+                  <dt class="text-muted-foreground">Pazartesi – Perşembe</dt><dd class="text-right font-semibold text-foreground">08:00 – 21:15</dd>
+                  <dt class="text-muted-foreground">Cuma – Cumartesi</dt><dd class="text-right font-semibold text-foreground">08:00 – 21:15</dd>
+                  <dt class="text-muted-foreground">Pazar</dt><dd class="text-right font-semibold text-foreground">08:00 – 21:15</dd>
+                </dl>
+              </div>
+
+              <div class="pt-4 border-t border-border flex flex-wrap gap-2">
+                <span class="px-3 py-1 rounded-full text-xs font-semibold bg-olive-soft text-olive">Tekerlekli sandalyeye uygun oturma düzeni</span>
+                <span class="px-3 py-1 rounded-full text-xs font-semibold bg-olive-soft text-olive">Tekerlekli sandalyeye uygun park yeri</span>
+                <span class="px-3 py-1 rounded-full text-xs font-semibold bg-surface text-foreground">Kapalı yemek alanı</span>
+              </div>
+            </div>
+
+            <!-- Group / Info Inquiry Form -->
+            <form id="inquiryForm" novalidate class="bg-card border border-border rounded-2xl p-6 shadow-sm space-y-4">
+              <div>
+                <h3 class="text-xl font-bold text-foreground">Grup Sofrası &amp; Bilgi Talebi</h3>
+                <p class="text-sm text-muted-foreground mt-1">Kalabalık aile yemeği, paket köfte veya zeytinyağı bilgisi için not bırakın.</p>
+              </div>
+              <div class="grid sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="senderName" class="block text-sm font-semibold text-foreground mb-1">Ad Soyad <span class="text-primary">*</span></label>
+                  <input id="senderName" name="senderName" type="text" required autocomplete="name" class="w-full min-h-[44px] px-3.5 rounded-lg border border-border-strong bg-background text-foreground text-sm" placeholder="Örn. Ahmet Yılmaz">
+                  <p id="senderNameError" class="hidden text-xs font-semibold text-primary mt-1" role="alert"></p>
+                </div>
+                <div>
+                  <label for="senderPhone" class="block text-sm font-semibold text-foreground mb-1">Telefon <span class="text-primary">*</span></label>
+                  <input id="senderPhone" name="senderPhone" type="tel" required autocomplete="tel" class="w-full min-h-[44px] px-3.5 rounded-lg border border-border-strong bg-background text-foreground text-sm" placeholder="05XX XXX XX XX">
+                  <p id="senderPhoneError" class="hidden text-xs font-semibold text-primary mt-1" role="alert"></p>
+                </div>
+              </div>
+              <div>
+                <label for="senderNote" class="block text-sm font-semibold text-foreground mb-1">Mesajınız / Kişi Sayısı <span class="text-primary">*</span></label>
+                <textarea id="senderNote" name="senderNote" rows="3" required class="w-full px-3.5 py-2.5 rounded-lg border border-border-strong bg-background text-foreground text-sm" placeholder="Örn. Cumartesi akşamı 6 kişilik masa bilgisi veya zeytinyağı fiyatı..."></textarea>
+                <p id="senderNoteError" class="hidden text-xs font-semibold text-primary mt-1" role="alert"></p>
+              </div>
+              <button type="submit" class="w-full sm:w-auto min-h-[44px] px-6 rounded-lg bg-primary text-white text-sm font-semibold hover:bg-primary-hover transition-colors">
+                Talebi Hazırla (Demo)
+              </button>
+              <div id="formSuccess" role="status" class="hidden px-4 py-3 rounded-lg bg-success-soft text-success text-sm font-semibold">
+                Teşekkür ederiz! Demo formunuz başarıyla doğrulandı. Gerçek yayında talebiniz doğrudan işletmenin WhatsApp veya e-posta hattına iletilir.
+              </div>
+            </form>
+          </div>
+
+          <!-- Right Map Card -->
+          <div class="lg:col-span-6 space-y-4">
+            <div class="bg-card border border-border rounded-2xl overflow-hidden shadow-sm">
+              <iframe
+                title="Rodop Köftecisi Gemlik konum haritası"
+                src="https://maps.google.com/maps?q=40.4291159,29.1566117&amp;hl=tr&amp;z=16&amp;output=embed"
+                class="w-full h-[420px] lg:h-[520px] border-0"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade">
+              </iframe>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-3 px-1">
+              <p class="text-xs text-muted-foreground">Hamidiye Cd. çevresinde yoğun saatlerde park alanı sınırlı olabilir.</p>
+              <a href="https://maps.app.goo.gl/bzN4doAihsg27NmXA" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-sm font-bold text-primary hover:underline">
+                <span>Google Haritalar'da Aç</span>
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M7 7h10v10"/></svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-secondary text-white dark-surface border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8 pb-10 border-b border-white/10">
+        <div class="sm:col-span-2 space-y-4">
+          <img src="assets/logos/logo-mono.svg" alt="Rodop Köftecisi Gemlik" class="h-12 w-auto" width="210" height="48">
+          <p class="text-sm text-white/75 max-w-md leading-relaxed">
+            40 yılı aşkın süredir Hamidiye Mahallesi'nde kömür ateşinde İnegöl ve Rodop köftesi, günlük taze piyaz, mezeler ve Gemlik zeytinyağı sunan aile restoranı.
+          </p>
+        </div>
+        <div class="space-y-2.5 text-sm">
+          <h3 class="font-bold text-gold-light uppercase tracking-wider text-xs">Hızlı Bağlantılar</h3>
+          <ul class="space-y-2 text-white/80">
+            <li><a href="#hikayemiz" class="hover:text-white">Hikayemiz</a></li>
+            <li><a href="menu.html" class="hover:text-white">QR Dijital Menü</a></li>
+            <li><a href="#zeytinyagi" class="hover:text-white">Zeytin &amp; Zeytinyağı</a></li>
+            <li><a href="#yorumlar" class="hover:text-white">Google Yorumları</a></li>
+          </ul>
+        </div>
+        <div class="space-y-2.5 text-sm">
+          <h3 class="font-bold text-gold-light uppercase tracking-wider text-xs">İletişim</h3>
+          <p class="text-white/80">Hamidiye, Orhangazi Cd. No:5/A<br>16600 Gemlik / Bursa</p>
+          <p><a href="tel:+902245131713" class="text-white font-semibold hover:underline">(0224) 513 17 13</a></p>
+          <p><a href="https://www.instagram.com/gemlikrodopkoftecisi/" target="_blank" rel="noopener noreferrer" class="text-white/80 hover:text-white">Instagram: @gemlikrodopkoftecisi</a></p>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/65">
+        <p>© 2026 Rodop Köftecisi Gemlik. Tüm hakları saklıdır.</p>
+        <div class="flex flex-wrap items-center gap-4">
+          <a href="cip-showcase.html" class="hover:text-gold-light transition-colors">Marka &amp; CIP Dosyası</a>
+          <a href="assets/banners/rodop-lansman/banners-showcase.html" class="hover:text-gold-light transition-colors">Banner Seti</a>
+          <a href="assets/designs/slides/rodop-koftecisi-teklif-sunumu.html" class="hover:text-gold-light transition-colors">Teklif Sunumu (Slaytlar)</a>
+        </div>
       </div>
     </div>
-  </div>
-</section>
+  </footer>
 
-<footer>
-  <div class="wrap">
-    <span>© Rodop Köftecisi Gemlik · Orhangazi Cd. No:5/A</span>
-    <span><a href="https://www.instagram.com/gemlikrodopkoftecisi/" target="_blank" rel="noopener">Instagram: @gemlikrodopkoftecisi</a></span>
-  </div>
-</footer>
+  <!-- Accessible Native Dialog: Table QR Card Preview -->
+  <dialog id="qrDialog" aria-labelledby="qrDialogTitle" class="rounded-2xl p-0 max-w-md w-[92vw] bg-card border border-border shadow-2xl text-foreground">
+    <div class="p-6 space-y-5">
+      <div class="flex items-start justify-between gap-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-primary">Masa Üstü Önizleme</span>
+          <h3 id="qrDialogTitle" class="text-2xl font-bold text-foreground mt-0.5">Dijital QR Menü Kartı</h3>
+        </div>
+        <button id="closeQrDialogBtn" type="button" aria-label="Pencereyi kapat" class="w-10 h-10 rounded-full border border-border flex items-center justify-center hover:border-primary hover:text-primary transition-colors">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
 
-<a class="fab" href="tel:+902245131713">📞 Ara: 0224 513 17 13</a>
+      <!-- Styled Printable Card Mockup -->
+      <div class="bg-background border-2 border-gold/60 rounded-xl p-6 text-center space-y-4">
+        <img src="assets/logos/logo-icon.svg" alt="Rodop Köftecisi RK Monogram" class="w-14 h-14 mx-auto rounded-full">
+        <div>
+          <p class="font-sc text-lg font-bold tracking-wider text-primary">RODOP KÖFTECİSİ</p>
+          <p class="text-xs font-semibold tracking-[0.2em] uppercase text-muted-foreground">Gemlik · 1986'dan Beri</p>
+        </div>
+        <!-- Clean Vector QR Pattern (Decorative Demo) -->
+        <div class="w-36 h-36 mx-auto bg-white border border-border rounded-xl p-3 flex items-center justify-center" aria-hidden="true">
+          <svg viewBox="0 0 100 100" class="w-full h-full text-foreground" fill="currentColor">
+            <rect x="4" y="4" width="28" height="28" rx="3" fill="none" stroke="currentColor" stroke-width="6"/>
+            <rect x="13" y="13" width="10" height="10" rx="1"/>
+            <rect x="68" y="4" width="28" height="28" rx="3" fill="none" stroke="currentColor" stroke-width="6"/>
+            <rect x="77" y="13" width="10" height="10" rx="1"/>
+            <rect x="4" y="68" width="28" height="28" rx="3" fill="none" stroke="currentColor" stroke-width="6"/>
+            <rect x="13" y="77" width="10" height="10" rx="1"/>
+            <rect x="42" y="8" width="7" height="7"/><rect x="52" y="8" width="7" height="14"/>
+            <rect x="42" y="22" width="7" height="14"/><rect x="8" y="42" width="14" height="7"/>
+            <rect x="28" y="42" width="7" height="7"/><rect x="42" y="42" width="16" height="16" rx="2" fill="#B91C1C"/>
+            <rect x="66" y="42" width="14" height="7"/><rect x="86" y="42" width="8" height="14"/>
+            <rect x="12" y="54" width="16" height="7"/><rect x="66" y="54" width="7" height="14"/>
+            <rect x="42" y="66" width="14" height="7"/><rect x="66" y="74" width="14" height="7"/>
+            <rect x="84" y="66" width="10" height="10"/><rect x="42" y="80" width="7" height="14"/>
+            <rect x="54" y="86" width="14" height="8"/><rect x="76" y="86" width="18" height="8"/>
+          </svg>
+        </div>
+        <p class="text-sm font-bold text-foreground">Menüyü görmek için telefon kameranızı okutun</p>
+        <p class="text-xs text-muted-foreground">Şeffaf fiyatlı dijital menü · Her gün 08:00–21:15</p>
+      </div>
 
-<script>
-  var d=new Date().getDay(),r=document.querySelector('#hours tr[data-d="'+d+'"]');
-  if(r){r.classList.add('today');r.lastElementChild.textContent+=' · Bugün';}
-</script>
+      <div class="flex items-center justify-end gap-3">
+        <a href="menu.html" class="inline-flex items-center justify-center min-h-[44px] px-5 rounded-lg bg-primary text-white text-sm font-semibold hover:bg-primary-hover transition-colors w-full">
+          QR Menü Ekranını Aç
+        </a>
+      </div>
+    </div>
+  </dialog>
+
+  <script>
+    // Mobile drawer toggle with Escape key & focus return
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileNav = document.getElementById('mobileNav');
+    const menuIconOpen = document.getElementById('menuIconOpen');
+    const menuIconClose = document.getElementById('menuIconClose');
+
+    function setMobileMenu(open) {
+      mobileMenuBtn.setAttribute('aria-expanded', String(open));
+      mobileNav.classList.toggle('hidden', !open);
+      menuIconOpen.classList.toggle('hidden', open);
+      menuIconClose.classList.toggle('hidden', !open);
+    }
+
+    mobileMenuBtn.addEventListener('click', () => {
+      const isOpen = mobileMenuBtn.getAttribute('aria-expanded') === 'true';
+      setMobileMenu(!isOpen);
+    });
+    mobileNav.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => setMobileMenu(false));
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && mobileMenuBtn.getAttribute('aria-expanded') === 'true') {
+        setMobileMenu(false);
+        mobileMenuBtn.focus();
+      }
+    });
+
+    // Accessible ARIA Tabs for Menu
+    const tabs = Array.from(document.querySelectorAll('.menu-tab'));
+    const panels = Array.from(document.querySelectorAll('.menu-panel'));
+
+    function activateTab(tab) {
+      tabs.forEach(t => {
+        const selected = t === tab;
+        t.setAttribute('aria-selected', String(selected));
+        t.setAttribute('tabindex', selected ? '0' : '-1');
+        t.classList.toggle('bg-primary', selected);
+        t.classList.toggle('text-white', selected);
+        t.classList.toggle('bg-card', !selected);
+        t.classList.toggle('text-foreground', !selected);
+        t.classList.toggle('border', !selected);
+        t.classList.toggle('border-border-strong', !selected);
+      });
+      const targetId = tab.getAttribute('aria-controls');
+      panels.forEach(p => p.classList.toggle('hidden', p.id !== targetId));
+    }
+
+    tabs.forEach((tab, idx) => {
+      tab.addEventListener('click', () => activateTab(tab));
+      tab.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight') {
+          e.preventDefault();
+          const next = tabs[(idx + 1) % tabs.length];
+          activateTab(next);
+          next.focus();
+        } else if (e.key === 'ArrowLeft') {
+          e.preventDefault();
+          const prev = tabs[(idx - 1 + tabs.length) % tabs.length];
+          activateTab(prev);
+          prev.focus();
+        }
+      });
+    });
+
+    // Native <dialog> Modal for Table QR Card Preview
+    const qrDialog = document.getElementById('qrDialog');
+    const openQrModalBtn = document.getElementById('openQrModalBtn');
+    const closeQrDialogBtn = document.getElementById('closeQrDialogBtn');
+
+    openQrModalBtn.addEventListener('click', () => {
+      qrDialog.showModal();
+      closeQrDialogBtn.focus();
+    });
+    closeQrDialogBtn.addEventListener('click', () => qrDialog.close());
+    qrDialog.addEventListener('click', (e) => {
+      if (e.target === qrDialog) qrDialog.close();
+    });
+    qrDialog.addEventListener('close', () => openQrModalBtn.focus());
+
+    // Review Carousel Pagination
+    const reviewPages = Array.from(document.querySelectorAll('.review-page'));
+    const carouselStatus = document.getElementById('carouselStatus');
+    let reviewPageIdx = 0;
+
+    function showReviewPage(idx) {
+      reviewPageIdx = (idx + reviewPages.length) % reviewPages.length;
+      reviewPages.forEach((page, i) => page.classList.toggle('hidden', i !== reviewPageIdx));
+      carouselStatus.textContent = `Sayfa ${reviewPageIdx + 1} / ${reviewPages.length} — Doğrulanmış Google Yorumları`;
+    }
+
+    document.getElementById('prevReviewBtn').addEventListener('click', () => showReviewPage(reviewPageIdx - 1));
+    document.getElementById('nextReviewBtn').addEventListener('click', () => showReviewPage(reviewPageIdx + 1));
+
+    // Client-side accessible validation for Group Inquiry Form
+    const inquiryForm = document.getElementById('inquiryForm');
+    const formSuccess = document.getElementById('formSuccess');
+
+    function setFieldError(id, msg) {
+      const input = document.getElementById(id);
+      const err = document.getElementById(id + 'Error');
+      if (msg) {
+        err.textContent = msg;
+        err.classList.remove('hidden');
+        input.setAttribute('aria-invalid', 'true');
+        input.setAttribute('aria-describedby', err.id);
+      } else {
+        err.textContent = '';
+        err.classList.add('hidden');
+        input.removeAttribute('aria-invalid');
+        input.removeAttribute('aria-describedby');
+      }
+    }
+
+    inquiryForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      formSuccess.classList.add('hidden');
+      const name = document.getElementById('senderName').value.trim();
+      const phone = document.getElementById('senderPhone').value.trim();
+      const note = document.getElementById('senderNote').value.trim();
+
+      let firstInvalid = null;
+      if (name.length < 2) {
+        setFieldError('senderName', 'Lütfen adınızı ve soyadınızı yazın.');
+        firstInvalid = firstInvalid || document.getElementById('senderName');
+      } else setFieldError('senderName', '');
+
+      if (phone.replace(/\D/g, '').length < 7) {
+        setFieldError('senderPhone', 'Lütfen geçerli bir telefon numarası girin.');
+        firstInvalid = firstInvalid || document.getElementById('senderPhone');
+      } else setFieldError('senderPhone', '');
+
+      if (note.length < 5) {
+        setFieldError('senderNote', 'Lütfen kısa bir mesaj veya kişi sayısı belirtin.');
+        firstInvalid = firstInvalid || document.getElementById('senderNote');
+      } else setFieldError('senderNote', '');
+
+      if (firstInvalid) {
+        firstInvalid.focus();
+        return;
+      }
+      formSuccess.classList.remove('hidden');
+      inquiryForm.reset();
+    });
+
+    // Instant section snap helper (?snap=<section-id>)
+    const snapTarget = new URLSearchParams(window.location.search).get('snap');
+    if (snapTarget) {
+      window.addEventListener('load', () => {
+        const el = document.getElementById(snapTarget);
+        if (el) el.scrollIntoView({ behavior: 'instant', block: 'start' });
+      });
+    }
+  </script>
 </body>
 </html>
