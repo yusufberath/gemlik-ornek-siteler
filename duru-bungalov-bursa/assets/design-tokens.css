@@ -21,10 +21,10 @@
   --primitive-amber-dark: #9B5F27;
   --primitive-amber-soft: #F6ECDF;
 
-  --primitive-linen: #F7F3EC;
-  --primitive-travertine: #EFE9DF;
+  --primitive-linen: #F4F5F6;
+  --primitive-travertine: #ECEEF0;
   --primitive-white: #FFFFFF;
-  --primitive-sand-border: #DDD4C6;
+  --primitive-sand-border: #D8DCE0;
 
   --primitive-olive: #3A4E3A;
   --primitive-olive-soft: #EBF0EA;
@@ -56,7 +56,7 @@
 
   /* Typography */
   --font-heading: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
-  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-sans: 'Manrope', system-ui, -apple-system, sans-serif;
 
   /* Radii & Shadows */
   --radius-card: 0.75rem;

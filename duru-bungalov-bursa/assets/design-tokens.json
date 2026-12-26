@@ -12,10 +12,10 @@
     "amberDark": "#9B5F27",
     "amberGlow": "#E5BA85",
     "amberSoft": "#F6ECDF",
-    "background": "#F7F3EC",
-    "surface": "#EFE9DF",
+    "background": "#F4F5F6",
+    "surface": "#ECEEF0",
     "card": "#FFFFFF",
-    "border": "#DDD4C6",
+    "border": "#D8DCE0",
     "olive": "#3A4E3A",
     "oliveSoft": "#EBF0EA",
     "pool": "#257384",
@@ -23,7 +23,7 @@
   },
   "typography": {
     "heading": "Cormorant Garamond",
-    "body": "Plus Jakarta Sans",
+    "body": "Manrope",
     "weights": {
       "heading": [500, 600, 700],
       "body": [400, 500, 600, 700]
