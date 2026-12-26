@@ -1,0 +1,28 @@
+{
+  "name": "Olea Suites Otel Gemlik",
+  "version": "1.0.0",
+  "palette": {
+    "primary": "#4A593D",
+    "primaryDark": "#37442D",
+    "ink": "#1E201D",
+    "brass": "#9B7E46",
+    "slate": "#273B4E",
+    "alert": "#A34A36",
+    "background": "#F5F4F0",
+    "surface": "#EAE8E1",
+    "card": "#FFFFFF",
+    "mutedForeground": "#555851",
+    "border": "#D8D5CC",
+    "borderStrong": "#BDB9AD"
+  },
+  "typography": {
+    "heading": "Outfit",
+    "body": "DM Sans"
+  },
+  "radius": {
+    "sm": "4px",
+    "md": "8px",
+    "lg": "12px",
+    "xl": "16px"
+  }
+}

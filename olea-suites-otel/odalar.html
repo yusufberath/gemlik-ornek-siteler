@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Suit Odalar &amp; Konaklama Rehberi | Olea Suites Otel Gemlik</title>
+  <meta name="description" content="Olea Suites Gemlik Suite ve Suite Balkonlu oda karşılaştırması, tam mutfak detayları ve komisyonsuz konaklama hesaplayıcısı.">
+  <link rel="icon" type="image/svg+xml" href="assets/logos/logo-icon.svg">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/design-tokens.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: { primary: 'var(--color-primary)', 'primary-dark': 'var(--color-primary-dark)', 'primary-soft': 'var(--color-primary-soft)', ink: 'var(--color-ink)', brass: 'var(--color-brass)', background: 'var(--color-background)', surface: 'var(--color-surface)', card: 'var(--color-card)', foreground: 'var(--color-foreground)', 'muted-foreground': 'var(--color-muted-foreground)', border: 'var(--color-border)', 'border-strong': 'var(--color-border-strong)' },
+          fontFamily: { heading: ['Outfit', 'system-ui', 'sans-serif'], body: ['DM Sans', 'system-ui', 'sans-serif'] }
+        }
+      }
+    };
+  </script>
+  <style>
+    body { background: var(--color-background); color: var(--color-foreground); font-family: var(--typography-font-body); }
+    h1, h2, h3 { font-family: var(--typography-font-heading); }
+    a:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px solid var(--color-ring); outline-offset: 2px; }
+  </style>
+</head>
+<body class="pb-24 overflow-x-hidden">
+  <header class="bg-ink text-white px-4 py-4">
+    <div class="max-w-4xl mx-auto flex items-center justify-between gap-3">
+      <a href="index.html" class="flex items-center gap-3 min-w-0">
+        <img src="assets/logos/logo-icon.svg" alt="Olea Suites" class="w-10 h-10 rounded-lg shrink-0">
+        <div class="leading-tight min-w-0">
+          <span class="block font-heading text-lg font-bold truncate">Olea Suites Gemlik</span>
+          <span class="block text-xs text-white/75">Oda &amp; Konaklama Rehberi</span>
+        </div>
+      </a>
+      <a href="index.html" class="shrink-0 inline-flex items-center min-h-[40px] px-3.5 rounded-lg bg-white/10 text-white text-xs font-semibold hover:bg-white/20">Ana Sayfa</a>
+    </div>
+  </header>
+
+  <main class="max-w-4xl mx-auto px-4 py-8 space-y-8">
+    <!-- Interactive Stay Cost Estimator -->
+    <section class="bg-card border border-border rounded-xl p-5 sm:p-6">
+      <h1 class="text-2xl sm:text-3xl font-bold text-ink">Doğrudan konaklama planlayıcı</h1>
+      <p class="mt-2 text-sm text-muted-foreground">Aşağıdaki hesaplama <strong>27–28 Ara 2026 Google Fiyatlar</strong> gözlemindeki <code>₺3.600 / gece</code> resmi başlangıç referansını kullanır; kesin tutar rezervasyon motorunda tarihe göre güncellenir.</p>
+
+      <div class="mt-5 grid grid-cols-1 sm:grid-cols-3 gap-4 items-end">
+        <div>
+          <label for="calcRoom" class="block text-xs font-semibold text-ink mb-1.5">Suit Tipi</label>
+          <select id="calcRoom" class="w-full min-h-[44px] px-3 rounded-lg border border-border-strong bg-background text-sm">
+            <option value="3600" data-cap="4 yetişkin">Suite (maks. 4 yetişkin)</option>
+            <option value="3600" data-cap="5 misafir">Suite Balkonlu (maks. 5 misafir)</option>
+          </select>
+        </div>
+        <div>
+          <label for="calcNights" class="block text-xs font-semibold text-ink mb-1.5">Gece Sayısı</label>
+          <select id="calcNights" class="w-full min-h-[44px] px-3 rounded-lg border border-border-strong bg-background text-sm tabular">
+            <option value="1" selected>1 Gece</option>
+            <option value="2">2 Gece</option>
+            <option value="3">3 Gece</option>
+            <option value="5">5 Gece</option>
+            <option value="7">7 Gece</option>
+          </select>
+        </div>
+        <div class="pt-3 sm:pt-0 sm:pl-5 sm:border-l border-border flex items-center justify-between gap-3">
+          <div>
+            <span class="block text-xs text-muted-foreground">Tahmini Resmi Tutar</span>
+            <span id="calcTotal" class="text-2xl font-bold font-heading text-primary tabular">₺3.600</span>
+          </div>
+          <span id="calcCap" class="text-xs font-semibold text-ink">4 yetişkin</span>
+        </div>
+      </div>
+
+      <p class="mt-3 text-xs text-muted-foreground">Aracı portal referansı (Etstur / Enuygun <code>₺4.140 / gece</code>): aynı sürede yaklaşık <strong id="calcOtaDiff" class="text-ink tabular">₺540</strong> daha yüksek fiyat farkı.</p>
+    </section>
+
+    <!-- Suite 1 -->
+    <article id="suite" class="bg-card border border-border rounded-xl overflow-hidden grid grid-cols-1 md:grid-cols-12">
+      <div class="md:col-span-5 bg-surface">
+        <img src="assets/images/suite-standard.jpg" alt="Olea Suites standart suit" class="w-full h-56 md:h-full object-cover">
+      </div>
+      <div class="md:col-span-7 p-5 sm:p-6">
+        <div class="flex items-start justify-between gap-3">
+          <h2 class="text-xl font-bold text-ink">Suite</h2>
+          <span class="text-xs font-semibold px-2.5 py-1 rounded bg-surface text-ink shrink-0">Maks. 4 Yetişkin</span>
+        </div>
+        <p class="mt-2 text-sm text-muted-foreground">Çiftler, iş seyahati misafirleri ve çekirdek aileler için tam donanımlı mutfaklı ferah düzen.</p>
+        <ul class="mt-4 grid grid-cols-2 gap-2 text-xs text-ink">
+          <li>• Tam donanımlı mutfak</li>
+          <li>• Ücretsiz Wi-Fi</li>
+          <li>• Klima &amp; ısıtma</li>
+          <li>• Özel banyo &amp; saç kurutma</li>
+          <li>• Emanet kasa</li>
+          <li>• Sigara içilmez</li>
+        </ul>
+        <a href="https://olea-suites-gemlik.rezervasyonal.com/?Adult=2&child=0&currency=TRY&tenantId=30099" target="_blank" rel="noopener noreferrer" class="mt-5 inline-flex items-center justify-center min-h-[42px] px-5 rounded-lg bg-primary hover:bg-primary-dark text-white text-sm font-semibold">Resmi siteden tarih seç</a>
+      </div>
+    </article>
+
+    <!-- Suite 2 -->
+    <article id="balkonlu" class="bg-card border border-border rounded-xl overflow-hidden grid grid-cols-1 md:grid-cols-12">
+      <div class="md:col-span-5 bg-surface">
+        <img src="assets/images/suite-balcony.jpg" alt="Olea Suites balkonlu suit" class="w-full h-56 md:h-full object-cover">
+      </div>
+      <div class="md:col-span-7 p-5 sm:p-6">
+        <div class="flex items-start justify-between gap-3">
+          <h2 class="text-xl font-bold text-ink">Suite Balkonlu</h2>
+          <span class="text-xs font-semibold px-2.5 py-1 rounded bg-primary-soft text-primary shrink-0">Maks. 5 Misafir</span>
+        </div>
+        <p class="mt-2 text-sm text-muted-foreground">Özel balkon, geniş oturma alanı ve tam mutfak avantajıyla kalabalık ailelerin en çok tercih ettiği seçenek.</p>
+        <ul class="mt-4 grid grid-cols-2 gap-2 text-xs text-ink">
+          <li>• Özel balkon</li>
+          <li>• Tam donanımlı mutfak</li>
+          <li>• Ücretsiz Wi-Fi</li>
+          <li>• Klima &amp; ısıtma</li>
+          <li>• Özel banyo &amp; saç kurutma</li>
+          <li>• Emanet kasa</li>
+        </ul>
+        <a href="https://olea-suites-gemlik.rezervasyonal.com/?Adult=4&child=0&currency=TRY&tenantId=30099" target="_blank" rel="noopener noreferrer" class="mt-5 inline-flex items-center justify-center min-h-[42px] px-5 rounded-lg bg-ink hover:bg-primary text-white text-sm font-semibold">Resmi siteden tarih seç</a>
+      </div>
+    </article>
+
+    <!-- Compact Rules -->
+    <section class="bg-surface border border-border-strong rounded-xl p-5 sm:p-6 text-sm">
+      <h2 class="text-lg font-bold text-ink mb-3">Konaklama öncesi önemli notlar</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-muted-foreground">
+        <p><strong class="text-ink">Giriş / Çıkış:</strong> 14:00 / 12:00</p>
+        <p><strong class="text-ink">Kahvaltı &amp; Otopark:</strong> Ücretli (geliş öncesi teyit ediniz)</p>
+        <p><strong class="text-ink">Sigara / Evcil Hayvan:</strong> Kabul edilmez</p>
+        <p><strong class="text-ink">Tesis Dışı:</strong> Havuz, spor salonu, restoran, transfer ve engelli erişimi yoktur</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Solid white sticky mobile action bar -->
+  <div class="fixed bottom-0 inset-x-0 z-50 bg-white border-t border-border px-4 py-3">
+    <div class="max-w-4xl mx-auto flex gap-3">
+      <a href="tel:+905011257845" class="flex-1 inline-flex items-center justify-center min-h-[44px] rounded-lg bg-primary text-white text-sm font-semibold tabular">Ara: 0501 125 78 45</a>
+      <a href="https://wa.me/905011257845" target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center min-h-[44px] rounded-lg border border-border-strong bg-background text-ink text-sm font-semibold">WhatsApp</a>
+    </div>
+  </div>
+
+  <script>
+    const roomSel = document.getElementById('calcRoom');
+    const nightSel = document.getElementById('calcNights');
+    const totalEl = document.getElementById('calcTotal');
+    const capEl = document.getElementById('calcCap');
+    const diffEl = document.getElementById('calcOtaDiff');
+    const fmtTL = n => '₺' + n.toLocaleString('tr-TR');
+    function updateCalc() {
+      const rate = parseInt(roomSel.value, 10);
+      const nights = parseInt(nightSel.value, 10);
+      totalEl.textContent = fmtTL(rate * nights);
+      diffEl.textContent = fmtTL((4140 - rate) * nights);
+      capEl.textContent = roomSel.options[roomSel.selectedIndex].dataset.cap;
+    }
+    roomSel.addEventListener('change', updateCalc);
+    nightSel.addEventListener('change', updateCalc);
+    updateCalc();
+  </script>
+</body>
+</html>

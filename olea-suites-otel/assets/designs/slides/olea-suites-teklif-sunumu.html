@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Olea Suites Otel Gemlik | Dijital Denetim &amp; Teklif Sunumu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../design-tokens.css">
+  <link rel="stylesheet" href="../../css/slide-animations.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: var(--slide-bg); color: var(--slide-text); font-family: var(--typography-font-body); overflow: hidden; min-height: 100vh; }
+    .deck { position: relative; width: 100vw; height: 100vh; overflow: hidden; }
+    @media (min-width: 769px) { .deck { max-width: calc(100vh * 16 / 9); max-height: calc(100vw * 9 / 16); margin: auto; position: absolute; inset: 0; } }
+    .slide { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 48px 56px 86px; opacity: 0; visibility: hidden; transition: opacity var(--duration-slow) ease; background: var(--slide-bg); overflow: hidden; }
+    .slide.active { opacity: 1; visibility: visible; }
+    .bg-img { position: absolute; inset: 0; background-size: cover; background-position: center; opacity: 0.34; }
+    .bg-ov { position: absolute; inset: 0; background: var(--slide-overlay-dark); }
+    .content { position: relative; z-index: 2; width: 100%; max-width: 1120px; }
+    h1, h2, h3 { font-family: var(--typography-font-heading); color: var(--slide-text); }
+    h1 { font-size: clamp(2.1rem, 4.4vw, 3.8rem); font-weight: 800; line-height: 1.08; letter-spacing: -0.025em; }
+    h2 { font-size: clamp(1.55rem, 2.8vw, 2.45rem); font-weight: 700; line-height: 1.18; margin-bottom: 14px; }
+    .lead { font-size: clamp(0.95rem, 1.4vw, 1.18rem); color: var(--slide-text-muted); line-height: 1.55; max-width: 760px; margin: 0 auto; }
+    .accent { color: var(--color-brass-light); }
+    .accent-olive { color: var(--color-primary-soft); }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 28px; text-align: left; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; margin-top: 26px; text-align: left; }
+    .card { background: var(--slide-surface); border: 1px solid var(--slide-border); border-radius: var(--radius-lg); padding: 22px; }
+    .card-alert { background: var(--slide-alert-tint); border-color: var(--color-alert); }
+    .card-olive { background: var(--slide-olive-tint); border-color: var(--color-primary); }
+    .card-brass { background: var(--slide-brass-tint); border-color: var(--color-brass); }
+    .big-num { font-family: var(--typography-font-heading); font-size: clamp(1.85rem, 3.2vw, 2.9rem); font-weight: 800; font-variant-numeric: tabular-nums; margin-bottom: 8px; }
+    .card h3 { font-size: 1.05rem; font-weight: 700; margin-bottom: 8px; }
+    .card p, .card li { font-size: 0.9rem; color: var(--slide-text-muted); line-height: 1.5; }
+    .card ul { padding-left: 18px; display: grid; gap: 6px; margin-top: 6px; }
+    .price-tag { font-family: var(--typography-font-heading); font-size: 2rem; font-weight: 800; color: var(--slide-text); font-variant-numeric: tabular-nums; margin: 8px 0; }
+    .pill { display: inline-block; padding: 4px 10px; border-radius: var(--radius-full); background: var(--color-primary); color: var(--color-on-primary); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 10px; }
+    .chart-box { position: relative; height: 270px; background: var(--slide-surface); border: 1px solid var(--slide-border); border-radius: var(--radius-lg); padding: 16px; }
+    .nav-bar { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); z-index: 40; display: flex; align-items: center; gap: 14px; background: var(--slide-surface); border: 1px solid var(--slide-border); border-radius: var(--radius-full); padding: 8px 16px; }
+    .nav-btn { width: 34px; height: 34px; border-radius: var(--radius-full); border: 1px solid var(--slide-border); background: var(--slide-surface-elevated); color: var(--slide-text); cursor: pointer; font-size: 1rem; transition: background var(--duration-fast) ease; }
+    .nav-btn:hover { background: var(--color-primary); }
+    .nav-count { font-size: 0.82rem; font-weight: 600; color: var(--slide-text-muted); font-variant-numeric: tabular-nums; min-width: 52px; text-align: center; }
+    .top-link { position: fixed; top: 18px; right: 24px; z-index: 40; text-decoration: none; color: var(--slide-text); font-size: 0.78rem; font-weight: 600; padding: 7px 14px; border-radius: var(--radius-full); border: 1px solid var(--slide-border); background: var(--slide-surface); }
+    .top-link:hover { border-color: var(--color-brass); }
+    .progress { position: fixed; top: 0; left: 0; height: 3px; background: var(--color-brass); z-index: 50; transition: width var(--duration-normal) ease; }
+    .tbl { width: 100%; border-collapse: collapse; margin-top: 18px; font-size: 0.86rem; text-align: left; }
+    .tbl th, .tbl td { padding: 10px 14px; border: 1px solid var(--slide-border); }
+    .tbl th { background: var(--slide-surface-elevated); color: var(--slide-text); }
+    .tbl td { background: var(--slide-surface); color: var(--slide-text-muted); }
+    @media (max-width: 820px) { .grid-3, .grid-2 { grid-template-columns: 1fr; } .slide { padding: 32px 20px 84px; overflow-y: auto; } }
+  </style>
+</head>
+<body>
+  <div class="progress" id="progressBar"></div>
+  <a href="../../../index.html" class="top-link">Canlı demoyu aç</a>
+
+  <main class="deck" id="deck">
+    <!-- Slide 1: Cover -->
+    <section class="slide active">
+      <div class="bg-img" style="background-image:url('../../images/hero-suite-living.jpg')"></div>
+      <div class="bg-ov"></div>
+      <div class="content animate-fade-up">
+        <img src="../../logos/logo-mono.svg" alt="Olea Suites Gemlik" style="height:56px; margin:0 auto 24px;">
+        <h1>Olea Suites Otel<br><span class="accent">Dijital Denetim &amp; Doğrudan Rezervasyon Planı</span></h1>
+        <p class="lead" style="margin-top:18px;">Çöken <strong>oleasuites.com.tr</strong> alan adınızı kurtaran, aracı komisyonunu azaltan ve <strong>4,9 / 5</strong> puanınızı doğrudan rezervasyona dönüştüren özel teklif sunumu.</p>
+      </div>
+    </section>
+
+    <!-- Slide 2: Critical PHP Crash Audit (Capture Target) -->
+    <section class="slide">
+      <div class="content">
+        <h2>Mevcut oleasuites.com.tr teknik denetimi</h2>
+        <p class="lead">Google Haritalar’daki resmi web bağlantısına tıklayan her misafir şu an çalışan bir otel sitesi yerine ham sunucu hatası görüyor.</p>
+        <div class="grid-3 animate-stagger">
+          <div class="card card-alert">
+            <div class="big-num" style="color:var(--color-alert)">PHP</div>
+            <h3>Bozuk index.php &amp; yol sızıntısı</h3>
+            <p>Kök URL, beyaz ekranda <code>/home/oleascomtr/.../index.php is corrupted</code> hatasını doğrudan ziyaretçiye gösteriyor.</p>
+          </div>
+          <div class="card card-alert">
+            <div class="big-num" style="color:var(--color-alert)">0 / 6</div>
+            <h3>SEO, viewport ve şema yok</h3>
+            <p><code>meta description</code>, <code>canonical</code>, Open Graph, mobil <code>viewport</code>, <code>robots.txt</code> (404) ve <code>Hotel</code> JSON-LD şemasının tamamı eksik.</p>
+          </div>
+          <div class="card">
+            <div class="big-num" style="color:var(--color-brass-light)">HTTP</div>
+            <h3>HTTPS yönlendirmesi kapalı</h3>
+            <p><code>http://oleasuites.com.tr/</code> şifreli <code>https://</code> adresine 301 ile yönlenmiyor; güven algısını ve Google sıralamasını zedeliyor.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 3: Booking Portal Friction Points -->
+    <section class="slide">
+      <div class="content">
+        <h2>rezervasyonal.com portalındaki 5 sürtünme noktası</h2>
+        <p class="lead">Google Fiyatlar’daki “Resmi site” linki üçüncü parti motora açılıyor; ancak orada da dönüşüm kaybettiren sorunlar var.</p>
+        <table class="tbl">
+          <thead><tr><th>Bulgu</th><th>Mevcut Durum</th><th>Çözümümüz</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Geri dönüş linki</strong></td><td>Çöken <code>www.oleasuites.com.tr</code> adresine bağlı</td><td>Yeni hızlı, HTTPS korumalı resmi siteye bağlanır</td></tr>
+            <tr><td><strong>Yıldız tutarsızlığı</strong></td><td>Google’da 4 yıldız, portalda <strong>2 yıldız</strong></td><td>Kurumsal kimlik ve <code>Hotel</code> şeması tekilleştirilir</td></tr>
+            <tr><td><strong>Belge uyarısı</strong></td><td>“Turizm işletme belge numarası girilmemiştir”</td><td>İşletme onayıyla resmi belge no eklenir</td></tr>
+            <tr><td><strong>Kırık ağ varlıkları</strong></td><td><code>/definitions</code> 404 ve ORB engelli hero görsel</td><td>Yerel, hızlı ve lisanslı mimari fotoğraflar</td></tr>
+            <tr><td><strong>İletişim eksiği</strong></td><td>WhatsApp hızlı soru ve sosyal medya linki yok</td><td>Her ekranda tek tıkla WhatsApp + arama</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Slide 4: Rating Dominance Chart -->
+    <section class="slide">
+      <div class="content">
+        <h2>4,9 / 5 puan: Gemlik’in en güçlü güven varlığı</h2>
+        <p class="lead">250 Google yorumunun 230’u (%92) tam 5 yıldız. Bu itibar şu an kırık bir web sitesi yüzünden satışa dönemiyor.</p>
+        <div class="grid-2" style="align-items:center;">
+          <div class="chart-box"><canvas id="ratingChart"></canvas></div>
+          <div class="card card-olive">
+            <h3>Öne Çıkan Misafir Güçleri</h3>
+            <ul>
+              <li><strong>Lekesiz hijyen:</strong> Neredeyse her olumlu yorumda temizlik vurgusu</li>
+              <li><strong>Tam mutfaklı suitler:</strong> Aileler ve uzun konaklamalar için ideal</li>
+              <li><strong>Merkezi konum:</strong> Hamidiye’den Gemlik sahiline hızlı ulaşım</li>
+              <li><strong>Avrupalı misafir potansiyeli:</strong> Hollanda’dan gelen 5★ yorum → TR/EN dil desteği</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 5: OTA Commission Leakage Math -->
+    <section class="slide">
+      <div class="content">
+        <h2>Doğrudan rezervasyon vs aracı portal farkı</h2>
+        <p class="lead">27–28 Ara 2026 Google Fiyatlar gözlemi: Resmi site <strong>₺3.600</strong>, aracı portallar <strong>₺4.099–₺5.031</strong>.</p>
+        <div class="grid-2" style="align-items:center;">
+          <div class="chart-box"><canvas id="priceChart"></canvas></div>
+          <div class="card card-brass">
+            <div class="big-num" style="color:var(--color-brass-light)">+₺540 / gece</div>
+            <h3>Örnek ROI hesabı</h3>
+            <p>Ayda yalnızca <strong>5 rezervasyonu</strong> (ort. 2 gece) aracı portal yerine kendi sitenizden (%15–%20 komisyonsuz) aldığınızda, ortalama <strong>₺5.400–₺7.200/ay</strong> komisyon işletmenizde kalır. Proje bedeli ilk <strong>3–4 ayda</strong> kendini amorti eder.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 6: New Architectural Experience -->
+    <section class="slide">
+      <div class="content">
+        <h2>Otelinizin mimarisiyle birebir uyumlu yeni vitrin</h2>
+        <p class="lead">Sıcak greige duvarlar, meşe dokusu, beyaz mermer banyo ve pirinç vurgular dijital deneyime taşındı.</p>
+        <div class="grid-3 animate-stagger">
+          <div class="card">
+            <h3>Canlı Tarih Seçici Bar</h3>
+            <p>Misafir doğrudan ana sayfadan tarih ve kişi seçerek <code>rezervasyonal.com</code> ekranına tek tıkla geçer; ekstra yazılım masrafı yoktur.</p>
+          </div>
+          <div class="card">
+            <h3>Çift Dil (TR / EN)</h3>
+            <p>Gurbetçi ve yabancı ziyaretçiler tek düğmeyle tüm sayfayı İngilizce görüntüleyip WhatsApp’tan soru sorabilir.</p>
+          </div>
+          <div class="card">
+            <h3>Dürüst Olanak &amp; Politika</h3>
+            <p>Havuz/evcil hayvan olmadığı açıkça belirtilir; geç çıkış, kahvaltı ve DND kuralları sürpriz şikâyetleri önler.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 7: Gallery & Review Quick Wins -->
+    <section class="slide">
+      <div class="content">
+        <h2>Ücretsiz Google Haritalar iyileştirme listesi</h2>
+        <p class="lead">Sadece site değil; ilk izlenimi güçlendirecek 4 hızlı saha düzeltmesi teklife dahil edilir.</p>
+        <div class="grid-2 animate-stagger">
+          <div class="card">
+            <h3>1. Galeri hijyeni</h3>
+            <p>2. sıradaki 46 sn dikey saç kurutma videosu yerine aydınlık suit/lobi kapak fotoğrafı öne alınmalı; kapalı havalı Hotelbeds görselleri yenilenmeli.</p>
+          </div>
+          <div class="card">
+            <h3>2. Otopark &amp; iletişim netliği</h3>
+            <p>Google’da “ücretli park”, Trip.com’da “ücretsiz park” çelişkisi giderilmeli; <code>info@oleasuites.com.tr</code> ve Instagram profili Google’a eklenmeli.</p>
+          </div>
+          <div class="card">
+            <h3>3. Geç çıkış &amp; kahvaltı şeffaflığı</h3>
+            <p>Nadir 1★ ve 3★ yorumlardaki soğuk çay ve geç çıkış ücret sürprizi net politika kartları ve termos servis standardıyla çözülür.</p>
+          </div>
+          <div class="card">
+            <h3>4. Turizm belge no &amp; yıldız</h3>
+            <p>Rezervasyon portalındaki 2 yıldız gösterimi ve eksik belge uyarısı yetkili panelinden güncellenerek güven tamamlanır.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 8: Pricing Packages -->
+    <section class="slide">
+      <div class="content">
+        <h2>Şeffaf, tek seferlik teklif paketleri</h2>
+        <p class="lead">Rezervasyon başına komisyon yoktur. İlk 24 saatte çöken <code>index.php</code> bakım sayfası tüm paketlerde ücretsiz kurulur.</p>
+        <div class="grid-3 animate-stagger">
+          <div class="card">
+            <h3>Acil Kurtarma &amp; Vitrin</h3>
+            <div class="price-tag">₺14.900</div>
+            <ul>
+              <li>Bozuk PHP hatasının kaldırılması</li>
+              <li>HTTPS 301 + yeni kurumsal site</li>
+              <li><code>rezervasyonal.com</code> bağlama</li>
+              <li><code>Hotel</code> + <code>FAQPage</code> şema</li>
+              <li>Teslim: 4–5 iş günü</li>
+            </ul>
+          </div>
+          <div class="card card-olive">
+            <span class="pill">Önerilen</span>
+            <h3>Doğrudan Rezervasyon Pro</h3>
+            <div class="price-tag">₺21.900</div>
+            <ul>
+              <li>Vitrin paketinin tamamı</li>
+              <li>Çift dil (TR / EN) + Oda rehberi</li>
+              <li>WhatsApp rezervasyon formu</li>
+              <li>Konaklama fiyat hesaplayıcı</li>
+              <li>30 gün ücretsiz destek · 6–8 gün</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Tam Dijital Otel Dönüşümü</h3>
+            <div class="price-tag">₺31.500</div>
+            <ul>
+              <li>Pro paketinin tamamı</li>
+              <li>AR / DE ek dil seçeneği altyapısı</li>
+              <li>Google Haritalar &amp; galeri optimizasyonu</li>
+              <li>Sosyal medya banner &amp; dijital kart seti</li>
+              <li>60 gün öncelikli destek · 10–12 gün</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 9: Attractive Bonuses & Terms -->
+    <section class="slide">
+      <div class="content">
+        <h2>Teklifi cazip kılan ücretsiz bonuslar</h2>
+        <div class="grid-3 animate-stagger">
+          <div class="card card-brass">
+            <h3>24 Saatte Acil Müdahale</h3>
+            <p>Onay günü mevcut PHP hata ekranı kaldırılır ve şık geçici karşılama + doğrudan rezervasyon linki hemen yayına alınır.</p>
+          </div>
+          <div class="card card-olive">
+            <h3>Oda İçi QR Rehber Kartı</h3>
+            <p>Her suit masasına uygun baskıya hazır QR kart tasarımı: Wi-Fi, kahvaltı, DND, sahil yürüyüş önerisi ve WhatsApp resepsiyon.</p>
+          </div>
+          <div class="card">
+            <h3>Esnek Ödeme (%40 / %60)</h3>
+            <p>%40 başlangıç, %60 yeni siteniz test edilip onaylandıktan sonra teslim. Gizli aylık abonelik veya komisyon yoktur.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 10: Next Steps -->
+    <section class="slide">
+      <div class="bg-img" style="background-image:url('../../images/suite-balcony.jpg')"></div>
+      <div class="bg-ov"></div>
+      <div class="content">
+        <img src="../../logos/logo-mono.svg" alt="Olea Suites Gemlik" style="height:50px; margin:0 auto 20px;">
+        <h2>Sıradaki adım: 15 dakikalık değerlendirme</h2>
+        <p class="lead" style="margin-bottom:26px;">Hamidiye, Menekşe Sk. No:3’te yüz yüze ya da telefonla üzerinden geçip <code>oleasuites.com.tr</code> adresinizi bu hafta yeniden ayağa kaldırabiliriz.</p>
+        <div class="card" style="max-width:460px; margin:0 auto;">
+          <h3 style="font-size:1.3rem;">Yusuf Yıldırım</h3>
+          <p style="margin-top:6px; font-size:1rem; color:var(--color-brass-light); font-weight:700; font-variant-numeric:tabular-nums;">+90 537 799 08 12</p>
+          <p style="margin-top:4px;">yusufbrtx@gmail.com</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <nav class="nav-bar" aria-label="Slayt gezinme">
+    <button class="nav-btn" id="prevBtn" type="button" aria-label="Önceki slayt">←</button>
+    <span class="nav-count" id="counter">1 / 10</span>
+    <button class="nav-btn" id="nextBtn" type="button" aria-label="Sonraki slayt">→</button>
+  </nav>
+
+  <script>
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    const counter = document.getElementById('counter');
+    const progress = document.getElementById('progressBar');
+    let cur = 1;
+    const tot = slides.length;
+    function show(n) {
+      cur = Math.max(1, Math.min(tot, n));
+      slides.forEach((s, i) => s.classList.toggle('active', i === cur - 1));
+      counter.textContent = cur + ' / ' + tot;
+      progress.style.width = ((cur / tot) * 100) + '%';
+    }
+    document.getElementById('prevBtn').addEventListener('click', () => show(cur - 1));
+    document.getElementById('nextBtn').addEventListener('click', () => show(cur + 1));
+    document.addEventListener('keydown', e => {
+      if (e.key === 'ArrowRight' || e.key === ' ') show(cur + 1);
+      if (e.key === 'ArrowLeft') show(cur - 1);
+    });
+    const initS = parseInt(new URLSearchParams(window.location.search).get('slide'), 10) || 1;
+    show(initS);
+
+    if (typeof Chart !== 'undefined') {
+      new Chart(document.getElementById('ratingChart'), {
+        type: 'bar',
+        data: {
+          labels: ['5★', '4★', '3★', '2★', '1★'],
+          datasets: [{ label: 'Google Yorum Sayısı', data: [230, 13, 4, 0, 3], backgroundColor: ['#4A593D', '#9B7E46', '#273B4E', '#BDB9AD', '#A34A36'], borderRadius: 6 }]
+        },
+        options: {
+          responsive: true, maintainAspectRatio: false,
+          plugins: { legend: { display: false }, title: { display: true, text: 'Google Yıldız Dağılımı (250 Yorum · 4,9/5)', color: '#F5F4F0' } },
+          scales: { x: { ticks: { color: '#F5F4F0' }, grid: { display: false } }, y: { ticks: { color: '#9EA298' }, grid: { color: 'rgba(255,255,255,0.08)' } } }
+        }
+      });
+
+      new Chart(document.getElementById('priceChart'), {
+        type: 'bar',
+        data: {
+          labels: ['Resmi Site', 'Jolly Tur', 'Trip.com', 'Etstur', 'Otelz', 'Wego'],
+          datasets: [{ label: 'Gecelik Fiyat (₺)', data: [3600, 4099, 4112, 4140, 5000, 5031], backgroundColor: ['#4A593D', '#3D4039', '#3D4039', '#9B7E46', '#A34A36', '#A34A36'], borderRadius: 6 }]
+        },
+        options: {
+          responsive: true, maintainAspectRatio: false,
+          plugins: { legend: { display: false }, title: { display: true, text: '27–28 Ara 2026 Gecelik Fiyat Gözlemi (2 Yetişkin)', color: '#F5F4F0' } },
+          scales: { x: { ticks: { color: '#F5F4F0', font: { size: 11 } }, grid: { display: false } }, y: { ticks: { color: '#9EA298' }, grid: { color: 'rgba(255,255,255,0.08)' } } }
+        }
+      });
+    }
+  </script>
+</body>
+</html>

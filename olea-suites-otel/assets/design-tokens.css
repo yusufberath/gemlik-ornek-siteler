@@ -1,0 +1,99 @@
+/* ==========================================================================
+   Olea Suites Otel Gemlik — Single Source of Truth Design Tokens
+   Derived from the actual property: warm greige suite walls, white marble
+   bathrooms, vertical oak lobby slats, brass accents & deep olive leaf.
+   ========================================================================== */
+
+:root {
+  /* Layer 1: Primitive */
+  --primitive-olive-700: #37442D;
+  --primitive-olive-600: #4A593D;
+  --primitive-olive-100: #E9ECE5;
+
+  --primitive-ink-950: #141613;
+  --primitive-ink-900: #1E201D;
+  --primitive-ink-800: #292C27;
+  --primitive-ink-700: #3D4039;
+  --primitive-ink-600: #555851;
+  --primitive-ink-400: #9EA298;
+
+  --primitive-brass-600: #9B7E46;
+  --primitive-brass-400: #C8AD72;
+  --primitive-brass-100: #F4EFE4;
+
+  --primitive-slate-700: #273B4E;
+  --primitive-slate-100: #E8EEF3;
+
+  --primitive-limestone-0: #FFFFFF;
+  --primitive-limestone-50: #F5F4F0;
+  --primitive-limestone-100: #EAE8E1;
+  --primitive-limestone-200: #D8D5CC;
+  --primitive-limestone-300: #BDB9AD;
+
+  --primitive-terracotta-600: #A34A36;
+  --primitive-terracotta-100: #F6E9E6;
+
+  --primitive-gradient-hero: linear-gradient(96deg, rgba(20, 22, 19, 0.88) 0%, rgba(30, 32, 29, 0.68) 48%, rgba(30, 32, 29, 0.28) 100%);
+  --primitive-gradient-card: linear-gradient(180deg, rgba(20, 22, 19, 0.10) 0%, rgba(20, 22, 19, 0.78) 100%);
+
+  /* Typography */
+  --typography-font-heading: 'Outfit', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --typography-font-body: 'DM Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  /* Geometry & Depth */
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+  --radius-full: 9999px;
+
+  --shadow-sm: 0 2px 10px rgba(30, 32, 29, 0.05);
+  --shadow-md: 0 14px 32px rgba(30, 32, 29, 0.09);
+  --shadow-lg: 0 24px 52px rgba(20, 22, 19, 0.18);
+
+  --duration-fast: 160ms;
+  --duration-normal: 260ms;
+  --duration-slow: 420ms;
+
+  /* Layer 2: Semantic */
+  --color-primary: var(--primitive-olive-600);
+  --color-primary-dark: var(--primitive-olive-700);
+  --color-primary-soft: var(--primitive-olive-100);
+  --color-on-primary: var(--primitive-limestone-0);
+
+  --color-ink: var(--primitive-ink-900);
+  --color-charcoal: var(--primitive-ink-800);
+  --color-brass: var(--primitive-brass-600);
+  --color-brass-light: var(--primitive-brass-400);
+  --color-brass-soft: var(--primitive-brass-100);
+  --color-slate: var(--primitive-slate-700);
+  --color-slate-soft: var(--primitive-slate-100);
+  --color-alert: var(--primitive-terracotta-600);
+  --color-alert-soft: var(--primitive-terracotta-100);
+
+  --color-background: var(--primitive-limestone-50);
+  --color-surface: var(--primitive-limestone-100);
+  --color-card: var(--primitive-limestone-0);
+  --color-foreground: var(--primitive-ink-900);
+  --color-muted-foreground: var(--primitive-ink-600);
+  --color-border: var(--primitive-limestone-200);
+  --color-border-strong: var(--primitive-limestone-300);
+  --color-ring: var(--primitive-olive-600);
+
+  /* Layer 3: Slide Tokens */
+  --slide-bg: var(--primitive-ink-950);
+  --slide-surface: var(--primitive-ink-900);
+  --slide-surface-elevated: var(--primitive-ink-800);
+  --slide-text: var(--primitive-limestone-50);
+  --slide-text-muted: var(--primitive-ink-400);
+  --slide-border: var(--primitive-ink-700);
+  --slide-overlay-dark: rgba(20, 22, 19, 0.84);
+  --slide-olive-tint: rgba(74, 89, 61, 0.24);
+  --slide-brass-tint: rgba(155, 126, 70, 0.18);
+  --slide-alert-tint: rgba(163, 74, 54, 0.20);
+}
+
+/* Themed Browser Surfaces */
+::selection { background: var(--color-primary); color: var(--color-on-primary); }
+html { caret-color: var(--color-primary); scrollbar-color: var(--color-border-strong) var(--color-background); }
+.tabular { font-variant-numeric: tabular-nums; }
