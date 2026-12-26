@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Odalar ve Temel Donanım | Gemlik Otel</title>
+  <meta name="description" content="Gemlik Otel yenilenmiş ekonomik oda seçenekleri. Tüm odalarda TV, klima, özel banyo ve WC. Yemek ve kahvaltı hizmeti sunulmamaktadır. Tek hat: 0505 236 96 74.">
+  <meta name="theme-color" content="#142A42">
+  <link rel="icon" type="image/svg+xml" href="assets/logos/logo-icon.svg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="assets/design-tokens.css">
+</head>
+<body class="bg-background text-ink pb-20 md:pb-0">
+
+  <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:bg-primary focus:text-white focus:px-4 focus:py-2 focus:rounded-md">
+    İçeriğe geç
+  </a>
+
+  <!-- Header -->
+  <header class="sticky top-0 z-40 header-solid">
+    <div class="max-w-6xl mx-auto px-5 h-[76px] flex items-center justify-between gap-4">
+      <a href="index.html" class="shrink-0 flex items-center" aria-label="Gemlik Otel Ana Sayfa">
+        <img src="assets/logos/logo-full-horizontal.svg" alt="Gemlik Otel — Demirsubaşı, Gemlik" class="h-11 w-auto" width="232" height="44">
+      </a>
+
+      <nav class="hidden lg:flex items-center gap-6 text-sm font-medium text-ink" aria-label="Ana menü">
+        <a href="index.html" class="hover-text-primary transition-colors">Ana Sayfa</a>
+        <a href="odalar.html" class="text-primary font-semibold" aria-current="page">Odalar</a>
+        <a href="index.html#yenilenme" class="hover-text-primary transition-colors">Yenilenme</a>
+        <a href="index.html#donanim" class="hover-text-primary transition-colors">Donanım</a>
+        <a href="index.html#konum" class="hover-text-primary transition-colors">Konum</a>
+        <a href="index.html#sss" class="hover-text-primary transition-colors">SSS</a>
+      </nav>
+
+      <div class="hidden md:flex items-center gap-3 shrink-0">
+        <a href="tel:+905052369674" class="inline-flex items-center gap-2 px-4 py-2 rounded-md bg-primary hover-bg-primary-dark text-white text-sm font-semibold transition-colors whitespace-nowrap">
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
+          </svg>
+          <span>0505 236 96 74</span>
+        </a>
+      </div>
+
+      <button type="button" id="mobile-menu-btn" class="md:hidden p-2 rounded-md border border-line text-ink bg-card" aria-label="Menüyü aç" aria-expanded="false" aria-controls="mobile-drawer">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6"/>
+          <line x1="3" y1="12" x2="21" y2="12"/>
+          <line x1="3" y1="18" x2="21" y2="18"/>
+        </svg>
+      </button>
+    </div>
+
+    <div id="mobile-drawer" class="hidden md:hidden border-t border-line bg-card">
+      <nav class="max-w-6xl mx-auto px-5 py-4 flex flex-col gap-3 text-base font-medium text-ink" aria-label="Mobil menü">
+        <a href="index.html" class="py-2 border-b border-line">Ana Sayfa</a>
+        <a href="odalar.html" class="py-2 border-b border-line text-primary font-semibold">Odalar</a>
+        <a href="index.html#yenilenme" class="py-2 border-b border-line">Yenilenme</a>
+        <a href="index.html#donanim" class="py-2 border-b border-line">Donanım</a>
+        <a href="index.html#konum" class="py-2 border-b border-line">Konum</a>
+        <a href="index.html#rezervasyon" class="py-2 text-primary font-semibold">Bilgi ve Rezervasyon</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+
+    <!-- Page Intro -->
+    <section class="bg-ink text-white py-14 md:py-20">
+      <div class="max-w-6xl mx-auto px-5">
+        <nav aria-label="Sayfa yolu" class="text-xs text-white/70 mb-4 flex items-center gap-2">
+          <a href="index.html" class="hover:text-white underline-offset-4 hover:underline">Ana Sayfa</a>
+          <span aria-hidden="true">/</span>
+          <span class="text-white">Odalar ve Temel Donanım</span>
+        </nav>
+        <h1 class="font-heading text-3xl sm:text-4xl font-bold tracking-tight max-w-2xl">
+          Yenilenmiş ekonomik oda tipleri
+        </h1>
+        <p class="mt-4 text-white/85 max-w-2xl leading-relaxed text-sm sm:text-base">
+          Her odamızda temel ihtiyaçlara yönelik olarak TV, klima, özel banyo ve WC yer alır. Otelimizde kahvaltı ve yemek servisi sunulmamaktadır. Güncel müsaitlik ve fiyat bilgisini tek hattımızdan (<strong class="text-white">0505 236 96 74</strong>) teyit edebilirsiniz.
+        </p>
+      </div>
+    </section>
+
+    <!-- Filter bar + Room cards -->
+    <section class="py-12 md:py-16 bg-background border-b border-line">
+      <div class="max-w-6xl mx-auto px-5">
+        <!-- Interactive filter -->
+        <div class="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-line mb-10">
+          <div class="flex flex-wrap gap-2" role="group" aria-label="Oda tipine göre filtrele">
+            <button type="button" data-filter="all" class="room-filter px-4 py-2 rounded-md text-xs font-semibold bg-primary text-white transition-colors">Tümü (3)</button>
+            <button type="button" data-filter="single" class="room-filter px-4 py-2 rounded-md text-xs font-semibold bg-card border border-line text-ink hover-border-primary transition-colors">Tek Kişilik</button>
+            <button type="button" data-filter="double" class="room-filter px-4 py-2 rounded-md text-xs font-semibold bg-card border border-line text-ink hover-border-primary transition-colors">Çift Kişilik</button>
+            <button type="button" data-filter="multi" class="room-filter px-4 py-2 rounded-md text-xs font-semibold bg-card border border-line text-ink hover-border-primary transition-colors">İki Yataklı / Çoklu</button>
+          </div>
+          <p class="text-xs text-muted">Sitedeki oda görselleri temsilidir.</p>
+        </div>
+
+        <div class="space-y-10" id="room-list">
+
+          <!-- Room 1: Tek Kişilik -->
+          <article id="tek-kisilik" data-category="single" class="room-item bg-card border border-line rounded-lg overflow-hidden grid lg:grid-cols-12">
+            <div class="lg:col-span-5">
+              <img src="assets/images/oda-minimal-tek.jpg" alt="Tek Kişilik Ekonomik Oda (temsili görsel)" class="w-full h-64 lg:h-full object-cover" width="1400" height="1750">
+            </div>
+            <div class="lg:col-span-7 p-7 md:p-9 flex flex-col justify-between">
+              <div>
+                <div class="flex flex-wrap items-baseline justify-between gap-2 pb-4 border-b border-line">
+                  <h2 class="font-heading text-2xl font-bold text-ink">Tek Kişilik Ekonomik Oda</h2>
+                  <span class="text-xs font-semibold text-primary">1 misafir için uygun</span>
+                </div>
+                <p class="mt-4 text-sm text-muted leading-relaxed">
+                  Gemlik’e iş veya kısa kişisel ziyaret için gelen tek misafirlere yönelik, sade ve düzenli ekonomik konaklama seçeneği.
+                </p>
+
+                <div class="mt-6 grid sm:grid-cols-2 gap-4 text-sm text-ink">
+                  <div class="flex items-center gap-2">
+                    <svg class="w-4 h-4 text-primary shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                    <span>Televizyon (TV)</span>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <svg class="w-4 h-4 text-primary shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                    <span>Klima</span>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <svg class="w-4 h-4 text-primary shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                    <span>Oda içi özel banyo</span>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <svg class="w-4 h-4 text-primary shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                    <span>Oda içi özel WC</span>
+                  </div>
+                </div>
+                <p class="mt-4 text-xs text-muted">Yemek ve kahvaltı servisi yoktur. Güncel ücret tarih ve müsaitliğe göre teyit edilir.</p>
+              </div>
+
+              <div class="mt-6 pt-5 border-t border-line flex flex-wrap gap-3">
+                <a href="https://wa.me/905052369674?text=Merhaba%2C%20Tek%20Ki%C5%9Filik%20Ekonomik%20Oda%20i%C3%A7in%20m%C3%BCsaitlik%20ve%20g%C3%BCncel%20fiyat%20bilgisi%20alabilir%20miyim%3F" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-md bg-primary hover-bg-primary-dark text-white text-sm font-semibold transition-colors">
+                  WhatsApp ile Fiyat Sor
+                </a>
+                <a href="tel:+905052369674" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-md border border-line bg-card hover-bg-surface text-ink text-sm font-semibold transition-colors">
+                  Ara: 0505 236 96 74
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Room 2: Çift Kişilik -->
+          <article id="cift-kisilik" data-category="double" class="room-item bg-card border border-line rounded-lg overflow-hidden grid lg:grid-cols-12">
+            <div class="lg:col-span-5">
+              <img src="assets/images/oda-mavi-detay.jpg" alt="Çift Kişilik Ekonomik Oda (temsili görsel)" class="w-full h-64 lg:h-full object-cover" width="1400" height="933">
+            </div>
+            <div class="lg:col-span-7 p-7 md:p-9 flex flex-col justify-between">
+              <div>
+                <div class="flex flex-wrap items-baseline justify-between gap-2 pb-4 border-b border-line">
+                  <h2 class="font-heading text-2xl font-bold text-ink">Çift Kişilik Ekonomik Oda</h2>
+                  <span class="text-xs font-semibold text-primary">2 misafir için uygun</span>
+                </div>
+                <p class="mt-4 text-sm text-muted leading-relaxed">
+                  Demirsubaşı merkezinde ve sahile yürüme mesafesinde, ekonomik ve yenilenmiş çift kişilik konaklama seçeneği.
+                </p>
+
+                <div class="mt-6 grid sm:grid-cols-2 gap-4 text-sm text-ink">
+                  <div class="flex items-center gap-2">
+                    <svg class="w-4 h-4 text-primary shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                    <span>Televizyon (TV)</span>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <svg class="w-4 h-4 text-primary shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                    <span>Klima</span>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <svg class="w-4 h-4 text-primary shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                    <span>Oda içi özel banyo</span>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <svg class="w-4 h-4 text-primary shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                    <span>Oda içi özel WC</span>
+                  </div>
+                </div>
+                <p class="mt-4 text-xs text-muted">Yemek ve kahvaltı servisi yoktur. Güncel ücret tarih ve müsaitliğe göre teyit edilir.</p>
+              </div>
+
+              <div class="mt-6 pt-5 border-t border-line flex flex-wrap gap-3">
+                <a href="https://wa.me/905052369674?text=Merhaba%2C%20%C3%87ift%20Ki%C5%9Filik%20Ekonomik%20Oda%20i%C3%A7in%20m%C3%BCsaitlik%20ve%20g%C3%BCncel%20fiyat%20bilgisi%20alabilir%20miyim%3F" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-md bg-primary hover-bg-primary-dark text-white text-sm font-semibold transition-colors">
+                  WhatsApp ile Fiyat Sor
+                </a>
+                <a href="tel:+905052369674" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-md border border-line bg-card hover-bg-surface text-ink text-sm font-semibold transition-colors">
+                  Ara: 0505 236 96 74
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Room 3: İki Yataklı / Çoklu -->
+          <article id="iki-yatakli" data-category="multi" class="room-item bg-card border border-line rounded-lg overflow-hidden grid lg:grid-cols-12">
+            <div class="lg:col-span-5">
+              <img src="assets/images/oda-klima-cift.jpg" alt="İki Yataklı Klimalı Oda (temsili görsel)" class="w-full h-64 lg:h-full object-cover" width="1400" height="1050">
+            </div>
+            <div class="lg:col-span-7 p-7 md:p-9 flex flex-col justify-between">
+              <div>
+                <div class="flex flex-wrap items-baseline justify-between gap-2 pb-4 border-b border-line">
+                  <h2 class="font-heading text-2xl font-bold text-ink">İki Yataklı / Çoklu Oda</h2>
+                  <span class="text-xs font-semibold text-primary">2+ misafir (teyit ediniz)</span>
+                </div>
+                <p class="mt-4 text-sm text-muted leading-relaxed">
+                  Birlikte konaklayan iş arkadaşları veya aileler için uygun yatak düzenine sahip ekonomik oda seçeneğimiz. Kişi sayısını rezervasyon öncesinde lütfen telefonla teyit edin.
+                </p>
+
+                <div class="mt-6 grid sm:grid-cols-2 gap-4 text-sm text-ink">
+                  <div class="flex items-center gap-2">
+                    <svg class="w-4 h-4 text-primary shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                    <span>Televizyon (TV)</span>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <svg class="w-4 h-4 text-primary shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                    <span>Klima</span>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <svg class="w-4 h-4 text-primary shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                    <span>Oda içi özel banyo</span>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <svg class="w-4 h-4 text-primary shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                    <span>Oda içi özel WC</span>
+                  </div>
+                </div>
+                <p class="mt-4 text-xs text-muted">Yemek ve kahvaltı servisi yoktur. Güncel ücret tarih ve müsaitliğe göre teyit edilir.</p>
+              </div>
+
+              <div class="mt-6 pt-5 border-t border-line flex flex-wrap gap-3">
+                <a href="https://wa.me/905052369674?text=Merhaba%2C%20%C4%B0ki%20Yatakl%C4%B1%20%2F%20%C3%87oklu%20Oda%20i%C3%A7in%20m%C3%BCsaitlik%20ve%20g%C3%BCncel%20fiyat%20bilgisi%20alabilir%20miyim%3F" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-md bg-primary hover-bg-primary-dark text-white text-sm font-semibold transition-colors">
+                  WhatsApp ile Fiyat Sor
+                </a>
+                <a href="tel:+905052369674" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-md border border-line bg-card hover-bg-surface text-ink text-sm font-semibold transition-colors">
+                  Ara: 0505 236 96 74
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Comparison Table -->
+    <section class="py-14 md:py-20 bg-card border-b border-line">
+      <div class="max-w-6xl mx-auto px-5">
+        <h2 class="font-heading text-2xl font-bold text-ink">Oda özellikleri özeti</h2>
+        <p class="mt-2 text-sm text-muted">Tüm oda tiplerinde temel donanım standarttır; konaklama yalnızca oda olarak sunulur.</p>
+
+        <div class="mt-8 overflow-x-auto border border-line rounded-lg">
+          <table class="w-full text-left text-sm border-collapse min-w-[600px]">
+            <thead class="bg-surface text-ink font-heading">
+              <tr>
+                <th class="px-5 py-3.5 font-semibold border-b border-line">Özellik</th>
+                <th class="px-5 py-3.5 font-semibold border-b border-line">Tek Kişilik</th>
+                <th class="px-5 py-3.5 font-semibold border-b border-line">Çift Kişilik</th>
+                <th class="px-5 py-3.5 font-semibold border-b border-line">İki Yataklı / Çoklu</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-gray-200">
+              <tr>
+                <td class="px-5 py-3.5 font-medium text-ink">Televizyon (TV)</td>
+                <td class="px-5 py-3.5 text-primary font-semibold">Var</td>
+                <td class="px-5 py-3.5 text-primary font-semibold">Var</td>
+                <td class="px-5 py-3.5 text-primary font-semibold">Var</td>
+              </tr>
+              <tr>
+                <td class="px-5 py-3.5 font-medium text-ink">Klima</td>
+                <td class="px-5 py-3.5 text-primary font-semibold">Var</td>
+                <td class="px-5 py-3.5 text-primary font-semibold">Var</td>
+                <td class="px-5 py-3.5 text-primary font-semibold">Var</td>
+              </tr>
+              <tr>
+                <td class="px-5 py-3.5 font-medium text-ink">Özel Banyo / WC</td>
+                <td class="px-5 py-3.5 text-primary font-semibold">Var</td>
+                <td class="px-5 py-3.5 text-primary font-semibold">Var</td>
+                <td class="px-5 py-3.5 text-primary font-semibold">Var</td>
+              </tr>
+              <tr>
+                <td class="px-5 py-3.5 font-medium text-ink">Kahvaltı / Yemek</td>
+                <td class="px-5 py-3.5 text-muted">Yok</td>
+                <td class="px-5 py-3.5 text-muted">Yok</td>
+                <td class="px-5 py-3.5 text-muted">Yok</td>
+              </tr>
+              <tr>
+                <td class="px-5 py-3.5 font-medium text-ink">Havuz / Restoran</td>
+                <td class="px-5 py-3.5 text-muted">Yok</td>
+                <td class="px-5 py-3.5 text-muted">Yok</td>
+                <td class="px-5 py-3.5 text-muted">Yok</td>
+              </tr>
+              <tr>
+                <td class="px-5 py-3.5 font-medium text-ink">Fiyat &amp; Rezervasyon</td>
+                <td class="px-5 py-3.5 text-muted" colspan="3">Doğrudan tek hattımızdan teyit edilir: <a href="tel:+905052369674" class="text-primary font-semibold hover:underline">0505 236 96 74</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Single-line Contact Banner -->
+    <section class="py-12 md:py-16 bg-surface">
+      <div class="max-w-6xl mx-auto px-5 flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+        <div>
+          <h2 class="font-heading text-xl sm:text-2xl font-bold text-ink">Müsaitlik öğrenmek için tek hattımızı kullanın</h2>
+          <p class="mt-2 text-sm text-muted max-w-xl">
+            Eski tabela ve duyurularda farklı numaralar görebilirsiniz. Güncel ve geçerli tek iletişim numaramız <strong class="text-ink">0505 236 96 74</strong>’tür.
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-3 shrink-0">
+          <a href="tel:+905052369674" class="px-5 py-3 rounded-md bg-ink text-white text-sm font-semibold hover:opacity-90 transition-opacity">
+            0505 236 96 74
+          </a>
+          <a href="index.html#rezervasyon" class="px-5 py-3 rounded-md bg-primary hover-bg-primary-dark text-white text-sm font-semibold transition-colors">
+            WhatsApp Formu
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-ink text-white border-t border-white/15">
+    <div class="max-w-6xl mx-auto px-5 py-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+      <img src="assets/logos/logo-mono.svg" alt="Gemlik Otel" class="h-10 w-auto" width="212" height="40">
+      <div class="text-xs text-white/75">
+        Demirsubaşı, Gazhane Cd. No: 3, 16600 Gemlik / Bursa · Tek Hat: <a href="tel:+905052369674" class="text-white font-semibold hover:underline">0505 236 96 74</a>
+      </div>
+    </div>
+    <div class="border-t border-white/10">
+      <div class="max-w-6xl mx-auto px-5 py-3 text-[11px] text-white/60 flex flex-col sm:flex-row justify-between gap-2">
+        <span>© 2026 Gemlik Otel</span>
+        <span>Fotoğraflar temsilidir; güncel tesis çekimi sonrası yenilenecektir.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Fixed Bottom Mobile CTA Bar (solid bg-white!) -->
+  <div class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white border-t border-line px-4 py-3 flex items-center gap-3 shadow-elevated">
+    <a href="tel:+905052369674" class="flex-1 inline-flex items-center justify-center gap-2 py-2.5 px-3 rounded-md border border-line bg-white text-ink text-xs font-semibold">
+      <svg class="w-4 h-4 shrink-0 text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
+      </svg>
+      <span>Ara: 0505 236 96 74</span>
+    </a>
+    <a href="https://wa.me/905052369674?text=Merhaba%2C%20Gemlik%20Otel%20odalar%20ve%20m%C3%BCsaitlik%20hakk%C4%B1nda%20bilgi%20alabilir%20miyim%3F" target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-2 py-2.5 px-3 rounded-md bg-primary text-white text-xs font-semibold">
+      <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+      </svg>
+      <span>WhatsApp</span>
+    </a>
+  </div>
+
+  <script>
+    // Mobile drawer
+    const menuBtn = document.getElementById('mobile-menu-btn');
+    const drawer = document.getElementById('mobile-drawer');
+    if (menuBtn && drawer) {
+      menuBtn.addEventListener('click', () => {
+        const isHidden = drawer.classList.contains('hidden');
+        drawer.classList.toggle('hidden');
+        menuBtn.setAttribute('aria-expanded', String(isHidden));
+      });
+    }
+
+    // Room category filter
+    const filterButtons = document.querySelectorAll('.room-filter');
+    const roomItems = document.querySelectorAll('.room-item');
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const filter = btn.dataset.filter;
+        filterButtons.forEach(b => {
+          b.className = 'room-filter px-4 py-2 rounded-md text-xs font-semibold bg-card border border-line text-ink hover-border-primary transition-colors';
+        });
+        btn.className = 'room-filter px-4 py-2 rounded-md text-xs font-semibold bg-primary text-white transition-colors';
+
+        roomItems.forEach(item => {
+          if (filter === 'all' || item.dataset.category === filter) {
+            item.classList.remove('hidden');
+          } else {
+            item.classList.add('hidden');
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>

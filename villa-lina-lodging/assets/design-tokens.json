@@ -1,0 +1,88 @@
+{
+  "$schema": "https://design-tokens.org/schema.json",
+  "meta": {
+    "brand": "Villa Lina Lodging House",
+    "location": "Hisar, Dişbudak Sokak no:12, 16600 Gemlik / Bursa",
+    "version": "1.0.0",
+    "paletteStory": "Forest Botanical Green, Chestnut Timber & Warm Limestone"
+  },
+  "primitive": {
+    "color": {
+      "forest": {
+        "900": "#183024",
+        "800": "#234232",
+        "700": "#2F5541",
+        "100": "#E4EBE6"
+      },
+      "ink": {
+        "950": "#1C2620",
+        "600": "#505952",
+        "400": "#737C75"
+      },
+      "timber": {
+        "700": "#6F461F",
+        "600": "#8B5A2B",
+        "100": "#F1E8DE"
+      },
+      "mustard": {
+        "600": "#B58821",
+        "500": "#C89B2E",
+        "100": "#F6EED9"
+      },
+      "limestone": {
+        "50": "#F5F3EE",
+        "100": "#EAE6DC",
+        "200": "#D6D1C5",
+        "300": "#C4BEB0"
+      },
+      "white": "#FFFFFF",
+      "danger": {
+        "700": "#8C3B2B",
+        "100": "#F4E6E2"
+      }
+    },
+    "fontFamily": {
+      "heading": "'Lora', Georgia, 'Times New Roman', serif",
+      "body": "'DM Sans', system-ui, -apple-system, 'Segoe UI', sans-serif"
+    },
+    "radius": {
+      "sm": "0.375rem",
+      "md": "0.75rem",
+      "lg": "1.125rem",
+      "pill": "9999px"
+    }
+  },
+  "semantic": {
+    "ink": "{primitive.color.ink.950}",
+    "primary": "{primitive.color.forest.800}",
+    "primaryDark": "{primitive.color.forest.900}",
+    "primarySoft": "{primitive.color.forest.100}",
+    "timber": "{primitive.color.timber.600}",
+    "mustard": "{primitive.color.mustard.600}",
+    "background": "{primitive.color.limestone.50}",
+    "surface": "{primitive.color.limestone.100}",
+    "card": "{primitive.color.white}",
+    "mutedForeground": "{primitive.color.ink.600}",
+    "border": "{primitive.color.limestone.200}"
+  },
+  "component": {
+    "buttonPrimary": {
+      "background": "{semantic.primary}",
+      "hoverBackground": "{semantic.primaryDark}",
+      "text": "{primitive.color.white}"
+    },
+    "buttonSecondary": {
+      "background": "{semantic.card}",
+      "border": "{semantic.border}",
+      "text": "{semantic.ink}"
+    },
+    "header": {
+      "background": "{semantic.background}",
+      "height": "4.75rem"
+    },
+    "mobileBottomBar": {
+      "background": "{primitive.color.white}",
+      "borderTop": "{semantic.border}"
+    }
+  }
+}

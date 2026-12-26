@@ -1,0 +1,91 @@
+{
+  "meta": {
+    "brand": "Shero Palace",
+    "location": "Demirsubaşı, Gazino Sk., 16600 Gemlik / Bursa",
+    "theme": "Matte Obsidian, Terracotta Wood & Brushed Silver",
+    "typography": {
+      "heading": "Outfit",
+      "body": "DM Sans"
+    }
+  },
+  "primitive": {
+    "color": {
+      "obsidian": {
+        "950": "#111214",
+        "900": "#191A1C",
+        "800": "#25272B",
+        "700": "#3A3D42"
+      },
+      "terracotta": {
+        "700": "#662F1E",
+        "600": "#7A3925",
+        "500": "#9B4A32",
+        "200": "#E4C9C0",
+        "100": "#F4EAE6"
+      },
+      "silver": {
+        "600": "#4B5563",
+        "500": "#6B7280",
+        "400": "#9CA3AF",
+        "200": "#D8DCE2"
+      },
+      "stone": {
+        "50": "#FFFFFF",
+        "100": "#F6F5F2",
+        "200": "#EBE8E2",
+        "300": "#D9D5CD",
+        "600": "#55524C",
+        "800": "#2B2A27"
+      }
+    },
+    "radius": {
+      "sm": "0.25rem",
+      "md": "0.5rem",
+      "lg": "0.75rem",
+      "xl": "1rem",
+      "full": "9999px"
+    },
+    "font": {
+      "heading": "Outfit, system-ui, -apple-system, sans-serif",
+      "body": "DM Sans, system-ui, -apple-system, sans-serif"
+    }
+  },
+  "semantic": {
+    "ink": "#191A1C",
+    "primary": "#9B4A32",
+    "primaryDark": "#7A3925",
+    "primarySoft": "#F4EAE6",
+    "silver": "#6B7280",
+    "background": "#F6F5F2",
+    "surface": "#EBE8E2",
+    "card": "#FFFFFF",
+    "mutedForeground": "#55524C",
+    "border": "#D9D5CD",
+    "success": "#2A6041",
+    "warning": "#8A5314"
+  },
+  "component": {
+    "header": {
+      "height": "4.5rem",
+      "background": "#FFFFFF",
+      "border": "#D9D5CD"
+    },
+    "button": {
+      "primaryBg": "#9B4A32",
+      "primaryHoverBg": "#7A3925",
+      "primaryFg": "#FFFFFF",
+      "secondaryBg": "#191A1C",
+      "secondaryFg": "#FFFFFF",
+      "radius": "0.5rem"
+    },
+    "card": {
+      "background": "#FFFFFF",
+      "border": "#D9D5CD",
+      "radius": "0.75rem"
+    },
+    "mobileBottomBar": {
+      "background": "#FFFFFF",
+      "border": "#D9D5CD"
+    }
+  }
+}

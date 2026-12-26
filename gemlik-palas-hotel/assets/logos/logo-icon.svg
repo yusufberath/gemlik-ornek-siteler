@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" width="80" height="80" role="img" aria-labelledby="gp-icon-title">
+  <title id="gp-icon-title">Gemlik Palas Hotel Arma</title>
+  <!-- Outer marble-white & crimson heraldic crest echoing the Istiklal Cd. crimson fascia -->
+  <path d="M40 4 L70 14 V38 C70 57 56.5 69.5 40 76 C23.5 69.5 10 57 10 38 V14 Z" fill="#9E1F28" stroke="#7A161E" stroke-width="2"/>
+  <path d="M40 10 L64 18 V37.5 C64 53 53 63.5 40 69 C27 63.5 16 53 16 37.5 V18 Z" fill="none" stroke="#F6F4F0" stroke-width="1.5"/>
+  <!-- Minimalist ornamental key/arch diamond accent at top -->
+  <path d="M40 16 L43.5 19.5 L40 23 L36.5 19.5 Z" fill="#F6F4F0"/>
+  <!-- Classic GP monogram -->
+  <text x="40" y="49" text-anchor="middle" fill="#FFFFFF" font-family="Bitter, Georgia, serif" font-size="25" font-weight="700" letter-spacing="1">GP</text>
+  <!-- Bottom wrought-iron inspired rule -->
+  <line x1="27" y1="56" x2="53" y2="56" stroke="#F6F4F0" stroke-width="1.2"/>
+  <circle cx="40" cy="56" r="1.8" fill="#F6F4F0"/>
+</svg>

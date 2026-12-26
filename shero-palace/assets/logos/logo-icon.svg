@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Shero Palace Architectural Mark">
+  <title>Shero Palace Mark</title>
+  <rect x="2" y="2" width="60" height="60" rx="10" fill="#191A1C"/>
+  <!-- Left terracotta wood architectural wing -->
+  <rect x="11" y="16" width="11" height="36" fill="#9B4A32"/>
+  <line x1="14.5" y1="16" x2="14.5" y2="52" stroke="#7A3925" stroke-width="1.2"/>
+  <line x1="18.5" y1="16" x2="18.5" y2="52" stroke="#7A3925" stroke-width="1.2"/>
+  <!-- Central matte obsidian tower framed in brushed silver -->
+  <rect x="24" y="10" width="16" height="42" fill="#25272B" stroke="#C5CBD3" stroke-width="1.8"/>
+  <!-- Geometric silver architectural S-portal lines -->
+  <path d="M28 19H36M28 25H36M32 34V52" stroke="#E5E7EB" stroke-width="1.6" stroke-linecap="square"/>
+  <rect x="29" y="34" width="6" height="18" fill="none" stroke="#9CA3AF" stroke-width="1.2"/>
+  <!-- Right terracotta wood architectural wing -->
+  <rect x="42" y="16" width="11" height="36" fill="#9B4A32"/>
+  <line x1="45.5" y1="16" x2="45.5" y2="52" stroke="#7A3925" stroke-width="1.2"/>
+  <line x1="49.5" y1="16" x2="49.5" y2="52" stroke="#7A3925" stroke-width="1.2"/>
+  <!-- Baseline plinth -->
+  <line x1="9" y1="53" x2="55" y2="53" stroke="#D1D5DB" stroke-width="1.8"/>
+</svg>

@@ -1,0 +1,62 @@
+{
+  "brand": "Syrus Otel Gemlik",
+  "theme": "Thermal Burgundy, Marble Ivory & Brushed Brass",
+  "version": "1.0.0",
+  "layers": {
+    "primitive": {
+      "burgundy": {
+        "900": "#3A0E16",
+        "800": "#47121B",
+        "700": "#5E1924",
+        "600": "#772432",
+        "100": "#F4E9EB"
+      },
+      "brass": {
+        "700": "#876329",
+        "600": "#A67C37",
+        "400": "#CCA65E",
+        "100": "#F5EEDD"
+      },
+      "neutral": {
+        "ivory50": "#FFFFFF",
+        "ivory100": "#F6F4F0",
+        "ivory200": "#ECE8E0",
+        "ivory300": "#D9D3C8",
+        "stone600": "#555350",
+        "stone700": "#3D3B38",
+        "ink900": "#181A1F"
+      },
+      "status": {
+        "success": "#166534",
+        "warning": "#92400E",
+        "danger": "#991B1B"
+      }
+    },
+    "semantic": {
+      "ink": "{primitive.neutral.ink900}",
+      "primary": "{primitive.burgundy.700}",
+      "primaryDark": "{primitive.burgundy.800}",
+      "brass": "{primitive.brass.600}",
+      "brassLight": "{primitive.brass.400}",
+      "background": "{primitive.neutral.ivory100}",
+      "surface": "{primitive.neutral.ivory200}",
+      "card": "{primitive.neutral.ivory50}",
+      "mutedForeground": "{primitive.neutral.stone600}",
+      "border": "{primitive.neutral.ivory300}"
+    },
+    "component": {
+      "fontHeading": "Libre Baskerville, Georgia, serif",
+      "fontBody": "DM Sans, sans-serif",
+      "containerMax": "1200px",
+      "radiusCard": "8px",
+      "radiusButton": "6px",
+      "mobileCtaBarBg": "#FFFFFF",
+      "slideDeck": {
+        "background": "{semantic.background}",
+        "darkBackground": "{primitive.burgundy.900}",
+        "accent": "{semantic.primary}",
+        "highlight": "{semantic.brass}"
+      }
+    }
+  }
+}

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <title>Facebook Cover Bold Type (820x312) | Coi Pizza Gemlik</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bitter:wght@700;800&family=DM+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../design-tokens.css">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { background: var(--color-background); display: flex; align-items: center; justify-content: center; min-height: 100vh; font-family: var(--typography-font-body); }
+    .banner { width: 820px; height: 312px; overflow: hidden; background: var(--color-ink); color: var(--primitive-flour-50); display: grid; grid-template-columns: 1.25fr 0.75fr; }
+    .left { padding: 34px 36px 32px 50px; display: flex; flex-direction: column; justify-content: space-between; }
+    .left img.mark { width: 42px; height: 42px; border-radius: var(--radius-md); }
+    h1 { font-family: var(--typography-font-heading); font-size: 40px; line-height: 1.05; color: var(--primitive-flour-50); }
+    h1 span { color: var(--color-primary); }
+    .row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .info { font-size: 12px; color: var(--primitive-flour-200); }
+    .cta { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 20px; border-radius: var(--radius-md); background: var(--color-primary); color: var(--color-on-primary); font-size: 12px; font-weight: 700; text-decoration: none; }
+    .right { position: relative; overflow: hidden; }
+    .right img { width: 100%; height: 100%; object-fit: cover; }
+    .right::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, var(--color-ink) 0%, transparent 45%); }
+  </style>
+</head>
+<body>
+  <div class="banner">
+    <div class="left">
+      <img src="../../logos/logo-icon.svg" alt="COi" class="mark">
+      <h1>Coi Pizza<br><span>Gemlik.</span></h1>
+      <div class="row">
+        <span class="info">Kumsal Sk. 47 C · (0224) 512 22 64</span>
+        <a href="../../../menu.html" class="cta">Menüyü gör</a>
+      </div>
+    </div>
+    <div class="right"><img src="../../images/hero-woodfired-pizza.jpg" alt=""></div>
+  </div>
+</body>
+</html>

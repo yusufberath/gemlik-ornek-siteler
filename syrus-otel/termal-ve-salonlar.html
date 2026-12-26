@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="tr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Termal Hamam Seansları ve Düğün / Toplantı Salonları — Syrus Otel Gemlik</title>
+  <meta name="description" content="Syrus Otel 80 kişilik mermer Türk hamamı seans saatleri, 1,45 m kapalı termal havuz rehberi ve 550 kişilik kolonsuz düğün / 80 kişilik toplantı salonu teklif planlayıcısı.">
+  <link rel="icon" href="assets/logos/logo-icon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Libre+Baskerville:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/design-tokens.css">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ink: 'var(--color-ink)',
+            primary: 'var(--color-primary)',
+            'primary-dark': 'var(--color-primary-dark)',
+            'primary-deep': 'var(--color-primary-deep)',
+            'primary-tint': 'var(--color-primary-tint)',
+            brass: 'var(--color-brass)',
+            'brass-dark': 'var(--color-brass-dark)',
+            'brass-light': 'var(--color-brass-light)',
+            'brass-tint': 'var(--color-brass-tint)',
+            background: 'var(--color-background)',
+            surface: 'var(--color-surface)',
+            card: 'var(--color-card)',
+            'muted-foreground': 'var(--color-muted-foreground)',
+            bodycopy: 'var(--color-body)',
+            borderline: 'var(--color-border)'
+          },
+          fontFamily: {
+            heading: ['Libre Baskerville', 'Georgia', 'serif'],
+            sans: ['DM Sans', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body { background-color: var(--color-background); color: var(--color-body); font-family: var(--font-body); }
+    h1, h2, h3, .font-heading { font-family: var(--font-heading); color: var(--color-ink); }
+    a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+      outline: none; box-shadow: var(--focus-ring); border-radius: 4px;
+    }
+    input[type="range"] { accent-color: var(--color-primary); }
+  </style>
+</head>
+<body class="bg-background text-bodycopy pb-20 md:pb-0">
+
+  <!-- Header -->
+  <header class="sticky top-0 z-40 bg-card border-b border-borderline">
+    <div class="max-w-[1200px] mx-auto px-5 h-20 flex items-center justify-between gap-4">
+      <a href="index.html" class="flex items-center shrink-0" aria-label="Syrus Otel Ana Sayfa">
+        <img src="assets/logos/logo-full-horizontal.svg" alt="Syrus Otel — Termal, Hamam, Gemlik" class="h-11 w-auto">
+      </a>
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-ink">
+        <a href="index.html" class="hover:text-primary transition-colors">Ana Sayfa</a>
+        <a href="#hamam" class="text-primary font-semibold">Hamam Seans Rehberi</a>
+        <a href="#planlayici" class="hover:text-primary transition-colors">Salon Planlayıcı</a>
+        <a href="index.html#konum" class="hover:text-primary transition-colors">Ulaşım</a>
+      </nav>
+      <a href="tel:+902245123200" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-md bg-primary hover:bg-primary-dark text-white text-sm font-medium whitespace-nowrap">
+        (0224) 512 32 00
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Page Intro -->
+    <section class="bg-primary-deep text-white py-14 lg:py-20">
+      <div class="max-w-[1200px] mx-auto px-5">
+        <a href="index.html" class="inline-flex items-center gap-1.5 text-sm text-white/80 hover:text-white mb-6">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="15 18 9 12 15 6"/></svg>
+          Ana sayfaya dön
+        </a>
+        <h1 class="font-heading font-bold text-white text-3xl sm:text-4xl leading-snug max-w-2xl">
+          Mermer Türk hamamı seansları ve davet salonları
+        </h1>
+        <p class="mt-4 text-white/85 text-base max-w-2xl leading-relaxed">
+          Günübirlik kullanım ve konaklama misafirlerimiz için güncel hamam saatlerini inceleyin; 550 kişilik kolonsuz balo salonu veya 80 kişilik toplantı salonu için hızlı ön talep oluşturun.
+        </p>
+      </div>
+    </section>
+
+    <!-- Interactive Hamam Session Guide -->
+    <section id="hamam" class="py-16 lg:py-20 bg-card border-b border-borderline">
+      <div class="max-w-[1200px] mx-auto px-5 grid lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+        <div class="lg:col-span-6">
+          <h2 class="font-heading font-bold text-2xl sm:text-3xl text-ink">Hamam ve termal havuz seans rehberi</h2>
+          <p class="mt-3 text-sm sm:text-base text-bodycopy leading-relaxed">
+            80 kişilik mermer Türk hamamı, sıcak göbek taşı ve 1,45 m derinliğindeki kapalı termal havuz üç ayrı zaman diliminde hizmet verir.
+          </p>
+
+          <!-- Current Session Status -->
+          <div id="live-session-status" class="mt-6 px-4 py-3 rounded-md bg-surface text-sm text-ink font-medium"></div>
+
+          <!-- Session Tabs -->
+          <div class="mt-6 grid grid-cols-3 border border-borderline rounded-md overflow-hidden bg-background" role="tablist" aria-label="Hamam seansları">
+            <button type="button" role="tab" data-session="morning" aria-selected="true" class="session-tab py-3 px-2 text-xs sm:text-sm font-semibold bg-primary text-white transition-colors">Sabah Erkek</button>
+            <button type="button" role="tab" data-session="noon" aria-selected="false" class="session-tab py-3 px-2 text-xs sm:text-sm font-semibold text-ink hover:bg-surface transition-colors border-l border-r border-borderline">Öğle Kadın</button>
+            <button type="button" role="tab" data-session="evening" aria-selected="false" class="session-tab py-3 px-2 text-xs sm:text-sm font-semibold text-ink hover:bg-surface transition-colors">Akşam Erkek</button>
+          </div>
+
+          <!-- Selected Session Panel (Clean typographic divider, NO nested card!) -->
+          <div id="session-detail" class="mt-6 pt-6 border-t border-borderline">
+            <div class="flex items-baseline justify-between gap-4">
+              <h3 id="sd-title" class="font-heading font-bold text-xl text-ink">Sabah Erkek Seansı</h3>
+              <span id="sd-hours" class="font-semibold text-primary text-lg tabular-nums">07:00 – 11:00</span>
+            </div>
+            <p id="sd-desc" class="mt-3 text-sm leading-relaxed text-bodycopy">
+              Güne sakin başlamak isteyen konaklayan misafirler ve iş seyahatindeki konuklar için uygundur. Kahvaltı (07:00–10:00) ile birlikte planlanabilir.
+            </p>
+            <dl class="mt-5 divide-y divide-borderline border-t border-b border-borderline text-sm">
+              <div class="py-3 flex justify-between">
+                <dt class="text-muted-foreground">Kapalı Termal Havuz</dt>
+                <dd class="font-medium text-ink">1,45 m derinlik (açık)</dd>
+              </div>
+              <div class="py-3 flex justify-between">
+                <dt class="text-muted-foreground">Konaklayan Misafir</dt>
+                <dd class="font-medium text-ink">Ücretsiz kullanım</dd>
+              </div>
+              <div class="py-3 flex justify-between">
+                <dt class="text-muted-foreground">Göbek Taşı &amp; Kese</dt>
+                <dd class="font-medium text-ink">Hamam içinde mevcut</dd>
+              </div>
+            </dl>
+          </div>
+
+          <p class="mt-6 text-xs text-muted-foreground leading-relaxed">
+            Günübirlik dış misafir giriş koşulları ve kese/masaj randevuları için resepsiyon hattımızı arayabilirsiniz: <a href="tel:+902245123200" class="text-primary font-semibold hover:underline">(0224) 512 32 00</a>
+          </p>
+        </div>
+
+        <div class="lg:col-span-6">
+          <div class="overflow-hidden rounded-lg border border-borderline bg-surface aspect-[16/11]">
+            <img src="assets/images/thermal-hamam.jpg" alt="Syrus Otel mermer Türk hamamı ve 1,45 m kapalı termal havuz temsili görünümü" class="w-full h-full object-cover">
+          </div>
+          <p class="mt-2.5 text-xs text-muted-foreground">Temsili restorasyon görseli. Tesisimizde spor salonu ve engelli erişimi bulunmamaktadır.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Wedding (550) & Meeting (80) Quote Planner -->
+    <section id="planlayici" class="py-16 lg:py-24 bg-background">
+      <div class="max-w-[1200px] mx-auto px-5">
+        <div class="max-w-2xl mb-10">
+          <h2 class="font-heading font-bold text-2xl sm:text-3xl text-ink">Düğün ve toplantı salonu teklif planlayıcısı</h2>
+          <p class="mt-3 text-sm sm:text-base text-bodycopy leading-relaxed">
+            Salon kapasitenizi, tahmini davetli sayınızı ve şehir dışından gelecek konuk oda ihtiyacınızı seçin; resepsiyona gönderilmeye hazır özet mesajı anında oluşturalım.
+          </p>
+        </div>
+
+        <div class="grid lg:grid-cols-12 gap-8 items-start">
+          <!-- Controls -->
+          <div class="lg:col-span-7 bg-card border border-borderline rounded-lg p-6 sm:p-8 space-y-6">
+            <div>
+              <span class="block text-sm font-semibold text-ink mb-2.5">1. Salon Seçimi</span>
+              <div class="grid sm:grid-cols-2 gap-3">
+                <button type="button" data-hall="ballroom" class="hall-btn p-4 rounded-md border-2 border-primary bg-primary-tint text-left transition-colors">
+                  <span class="block font-heading font-bold text-ink text-base">Düğün &amp; Balo Salonu</span>
+                  <span class="block text-xs text-muted-foreground mt-1">Kolonsuz · Maks. 550 kişi</span>
+                </button>
+                <button type="button" data-hall="meeting" class="hall-btn p-4 rounded-md border border-borderline bg-background text-left hover:bg-surface transition-colors">
+                  <span class="block font-heading font-bold text-ink text-base">Toplantı Salonu</span>
+                  <span class="block text-xs text-muted-foreground mt-1">Kurumsal · Maks. 80 kişi</span>
+                </button>
+              </div>
+            </div>
+
+            <div>
+              <label for="ev-type" class="block text-sm font-semibold text-ink mb-2">2. Etkinlik Türü</label>
+              <select id="ev-type" class="w-full px-3.5 py-2.5 rounded-md border border-borderline bg-background text-ink text-sm">
+                <option value="Düğün">Düğün</option>
+                <option value="Nişan / Kına">Nişan / Kına</option>
+                <option value="Gala / Toplu Yemek">Gala / Toplu Yemek</option>
+                <option value="Kurumsal Toplantı / Seminer">Kurumsal Toplantı / Seminer</option>
+                <option value="Bayi Buluşması / Eğitim">Bayi Buluşması / Eğitim</option>
+              </select>
+            </div>
+
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <label for="ev-guests" class="text-sm font-semibold text-ink">3. Tahmini Katılımcı Sayısı</label>
+                <span id="ev-guests-label" class="font-heading font-bold text-primary text-lg tabular-nums">250 kişi</span>
+              </div>
+              <input id="ev-guests" type="range" min="20" max="550" step="10" value="250" class="w-full">
+              <div class="flex justify-between text-xs text-muted-foreground mt-1">
+                <span>20 kişi</span>
+                <span id="ev-max-label">550 kişi</span>
+              </div>
+            </div>
+
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label for="ev-date" class="block text-sm font-semibold text-ink mb-1.5">Planlanan Tarih *</label>
+                <input id="ev-date" type="date" class="w-full px-3.5 py-2.5 rounded-md border border-borderline bg-background text-ink text-sm">
+              </div>
+              <div>
+                <label for="ev-rooms" class="block text-sm font-semibold text-ink mb-1.5">Konaklama Oda İhtiyacı (ops.)</label>
+                <input id="ev-rooms" type="number" min="0" max="40" value="0" class="w-full px-3.5 py-2.5 rounded-md border border-borderline bg-background text-ink text-sm">
+              </div>
+            </div>
+
+            <div>
+              <label for="ev-name" class="block text-sm font-semibold text-ink mb-1.5">İletişim Adı &amp; Telefon *</label>
+              <input id="ev-name" type="text" placeholder="Örn. Zeynep Kaya — 05XX XXX XX XX" class="w-full px-3.5 py-2.5 rounded-md border border-borderline bg-background text-ink text-sm">
+            </div>
+
+            <p id="planner-err" class="hidden text-sm text-primary font-medium" role="alert"></p>
+          </div>
+
+          <!-- Live Summary -->
+          <div class="lg:col-span-5 bg-card border border-borderline rounded-lg p-6 sm:p-8 lg:sticky lg:top-28">
+            <div class="aspect-[16/10] overflow-hidden rounded-md bg-surface mb-5">
+              <img id="summary-img" src="assets/images/wedding-ballroom.jpg" alt="Seçili salon önizlemesi" class="w-full h-full object-cover">
+            </div>
+            <h3 class="font-heading font-bold text-xl text-ink" id="sum-hall">Düğün &amp; Balo Salonu</h3>
+            <dl class="mt-4 divide-y divide-borderline border-t border-b border-borderline text-sm">
+              <div class="py-2.5 flex justify-between"><dt class="text-muted-foreground">Etkinlik</dt><dd class="font-medium text-ink" id="sum-type">Düğün</dd></div>
+              <div class="py-2.5 flex justify-between"><dt class="text-muted-foreground">Katılımcı</dt><dd class="font-medium text-ink tabular-nums" id="sum-guests">250 kişi</dd></div>
+              <div class="py-2.5 flex justify-between"><dt class="text-muted-foreground">Konaklama Talebi</dt><dd class="font-medium text-ink tabular-nums" id="sum-rooms">Yok</dd></div>
+              <div class="py-2.5 flex justify-between"><dt class="text-muted-foreground">Otopark</dt><dd class="font-medium text-ink">Ücretsiz dahil</dd></div>
+            </dl>
+            <p class="mt-4 text-xs text-muted-foreground leading-relaxed">
+              Net teklif, menü/ikram kapsamı ve salon müsaitliği tarih teyidi sonrası otel yönetimi tarafından belirlenir.
+            </p>
+            <div class="mt-5 flex flex-col gap-2.5">
+              <button type="button" id="planner-wa-btn" class="w-full py-3 rounded-md bg-primary hover:bg-primary-dark text-white text-sm font-medium transition-colors">
+                WhatsApp ile Salon Teklifi İste
+              </button>
+              <button type="button" id="planner-mail-btn" class="w-full py-2.5 rounded-md border border-borderline hover:bg-surface text-ink text-sm font-medium transition-colors">
+                E-posta Taslağı Oluştur
+              </button>
+              <a href="tel:+902245123200" class="w-full py-2.5 text-center text-sm font-medium text-primary hover:underline">
+                Hemen Ara: (0224) 512 32 00
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-primary-deep text-white py-10">
+    <div class="max-w-[1200px] mx-auto px-5 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <img src="assets/logos/logo-mono.svg" alt="Syrus Otel Logo" class="h-10 w-auto">
+      <div class="text-xs text-white/75 text-center sm:text-right">
+        Hisar Mah. Yener Sok. No:24, 16600 Gemlik / Bursa · (0224) 512 32 00 · info@syrusotel.com
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mobile Sticky Bottom CTA Bar (Solid bg-white) -->
+  <div class="fixed bottom-0 left-0 right-0 z-30 md:hidden bg-white border-t border-borderline px-4 py-3 flex items-center gap-3">
+    <a href="tel:+902245123200" class="flex-1 py-2.5 rounded-md bg-primary text-white text-center text-sm font-medium">Ara</a>
+    <a href="#planlayici" class="flex-1 py-2.5 rounded-md border border-borderline text-ink text-center text-sm font-medium">WhatsApp</a>
+  </div>
+
+  <script>
+    // Hamam session data & live status
+    const sessions = {
+      morning: {
+        title: 'Sabah Erkek Seansı',
+        hours: '07:00 – 11:00',
+        desc: 'Güne sakin başlamak isteyen konaklayan misafirler ve iş seyahatindeki konuklar için uygundur. Kahvaltı (07:00–10:00) ile birlikte planlanabilir.'
+      },
+      noon: {
+        title: 'Öğle Kadın Seansı',
+        hours: '12:30 – 17:00',
+        desc: 'Kadın misafirlerimize ayrılan öğle zaman dilimidir. Mermer Türk hamamı, sıcak göbek taşı ve 1,45 m kapalı termal havuz tam kapasite hizmet verir.'
+      },
+      evening: {
+        title: 'Akşam Erkek Seansı',
+        hours: '18:00 – 23:00',
+        desc: 'İş çıkışı ve akşam saatlerinde günün yorgunluğunu atmak isteyen erkek misafirler için uzun seans dilimidir. Konaklayanlara ücretsizdir.'
+      }
+    };
+
+    const statusEl = document.getElementById('live-session-status');
+    const nowMin = new Date().getHours() * 60 + new Date().getMinutes();
+    if (nowMin >= 420 && nowMin < 660) statusEl.textContent = 'Şu an açık seans: Sabah Erkek (07:00 – 11:00)';
+    else if (nowMin >= 750 && nowMin < 1020) statusEl.textContent = 'Şu an açık seans: Öğle Kadın (12:30 – 17:00)';
+    else if (nowMin >= 1080 && nowMin < 1380) statusEl.textContent = 'Şu an açık seans: Akşam Erkek (18:00 – 23:00)';
+    else statusEl.textContent = 'Hamam şu an hazırlık / bakım aralığında. Sonraki seans saatlerini aşağıdan inceleyin.';
+
+    document.querySelectorAll('.session-tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const key = btn.dataset.session;
+        document.querySelectorAll('.session-tab').forEach(b => {
+          const active = b.dataset.session === key;
+          b.setAttribute('aria-selected', String(active));
+          b.classList.toggle('bg-primary', active);
+          b.classList.toggle('text-white', active);
+          b.classList.toggle('text-ink', !active);
+        });
+        document.getElementById('sd-title').textContent = sessions[key].title;
+        document.getElementById('sd-hours').textContent = sessions[key].hours;
+        document.getElementById('sd-desc').textContent = sessions[key].desc;
+      });
+    });
+
+    // Interactive Hall Quote Planner
+    let selectedHall = 'ballroom';
+    const hallMeta = {
+      ballroom: { name: 'Düğün & Balo Salonu', max: 550, def: 250, img: 'assets/images/wedding-ballroom.jpg' },
+      meeting: { name: 'Toplantı Salonu', max: 80, def: 50, img: 'assets/images/meeting-hall.jpg' }
+    };
+    const evGuests = document.getElementById('ev-guests');
+    const evType = document.getElementById('ev-type');
+    const evRooms = document.getElementById('ev-rooms');
+    const errEl = document.getElementById('planner-err');
+
+    function updateSummary() {
+      const m = hallMeta[selectedHall];
+      document.getElementById('sum-hall').textContent = m.name;
+      document.getElementById('summary-img').src = m.img;
+      document.getElementById('sum-type').textContent = evType.value;
+      document.getElementById('ev-guests-label').textContent = evGuests.value + ' kişi';
+      document.getElementById('sum-guests').textContent = evGuests.value + ' kişi';
+      const r = parseInt(evRooms.value || '0', 10);
+      document.getElementById('sum-rooms').textContent = r > 0 ? r + ' oda talebi' : 'Yok';
+    }
+
+    document.querySelectorAll('.hall-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        selectedHall = btn.dataset.hall;
+        const m = hallMeta[selectedHall];
+        document.querySelectorAll('.hall-btn').forEach(b => {
+          const active = b.dataset.hall === selectedHall;
+          b.classList.toggle('border-2', active);
+          b.classList.toggle('border-primary', active);
+          b.classList.toggle('bg-primary-tint', active);
+          b.classList.toggle('border', !active);
+          b.classList.toggle('border-borderline', !active);
+          b.classList.toggle('bg-background', !active);
+        });
+        evGuests.max = m.max;
+        evGuests.value = m.def;
+        document.getElementById('ev-max-label').textContent = m.max + ' kişi';
+        if (selectedHall === 'meeting') evType.value = 'Kurumsal Toplantı / Seminer';
+        else evType.value = 'Düğün';
+        updateSummary();
+      });
+    });
+
+    evGuests.addEventListener('input', updateSummary);
+    evType.addEventListener('change', updateSummary);
+    evRooms.addEventListener('input', updateSummary);
+
+    function buildPlannerMsg() {
+      const date = document.getElementById('ev-date').value;
+      const contact = document.getElementById('ev-name').value.trim();
+      if (!date || !contact) {
+        errEl.textContent = 'Lütfen Planlanan Tarih ve İletişim Adı & Telefon alanlarını doldurun.';
+        errEl.classList.remove('hidden');
+        return null;
+      }
+      errEl.classList.add('hidden');
+      const m = hallMeta[selectedHall];
+      const r = parseInt(evRooms.value || '0', 10);
+      return [
+        'Merhaba Syrus Otel, salon teklifi almak istiyorum:',
+        'Salon: ' + m.name,
+        'Etkinlik: ' + evType.value,
+        'Tahmini Katılımcı: ' + evGuests.value + ' kişi',
+        'Tarih: ' + date,
+        'Konaklama Odası: ' + (r > 0 ? r + ' oda' : 'Talep edilmiyor'),
+        'İletişim: ' + contact
+      ].join('\n');
+    }
+
+    document.getElementById('planner-wa-btn').addEventListener('click', () => {
+      const msg = buildPlannerMsg();
+      if (!msg) return;
+      window.open('https://wa.me/902245123200?text=' + encodeURIComponent(msg), '_blank', 'noopener');
+    });
+
+    document.getElementById('planner-mail-btn').addEventListener('click', () => {
+      const msg = buildPlannerMsg();
+      if (!msg) return;
+      window.location.href = 'mailto:info@syrusotel.com?subject=' + encodeURIComponent('Syrus Otel Salon Teklif Talebi') + '&body=' + encodeURIComponent(msg);
+    });
+
+    updateSummary();
+  </script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 68" width="390" height="68" role="img" aria-label="Rema Houses tek renk logo">
+  <g transform="translate(2,2)">
+    <rect x="0" y="0" width="64" height="64" rx="10" fill="none" stroke="#23211E" stroke-width="2.5"/>
+    <rect x="8" y="8" width="48" height="48" rx="5" fill="none" stroke="#23211E" stroke-width="1.5"/>
+    <path d="M21 44V18h11.5c5.2 0 8.5 3.1 8.5 7.9 0 3.7-2 6.4-5.2 7.4L41.6 44h-5.1l-5.3-9.8H25.5V44H21zm4.5-13.7h6.6c2.8 0 4.4-1.5 4.4-4.2 0-2.6-1.6-4-4.4-4h-6.6v8.2z" fill="#23211E"/>
+    <rect x="21" y="47.5" width="20.6" height="2.2" rx="1.1" fill="#23211E"/>
+  </g>
+  <text x="82" y="34" font-family="Sora, ui-sans-serif, system-ui, sans-serif" font-size="25" font-weight="700" letter-spacing="2.2" fill="#23211E">REMA HOUSES</text>
+  <line x1="82" y1="43" x2="118" y2="43" stroke="#23211E" stroke-width="2"/>
+  <text x="128" y="47" font-family="DM Sans, ui-sans-serif, system-ui, sans-serif" font-size="11.5" font-weight="600" letter-spacing="2.6" fill="#23211E">GEMLİK · BURSA</text>
+</svg>

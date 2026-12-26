@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Odalar ve Mutfaklı Suit — Shero Palace Gemlik</title>
+  <meta name="description" content="Shero Palace Standart Oda ve Mutfaklı Suit seçenekleri. Klima, ücretsiz Wi-Fi, bazı odalarda mutfak ve doğrudan WhatsApp yazılı onay talep kartı.">
+  <link rel="icon" type="image/svg+xml" href="assets/logos/logo-icon.svg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="assets/design-tokens.css">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ink: 'var(--color-ink)',
+            primary: 'var(--color-primary)',
+            'primary-dark': 'var(--color-primary-dark)',
+            'primary-soft': 'var(--color-primary-soft)',
+            silver: 'var(--color-silver)',
+            background: 'var(--color-background)',
+            surface: 'var(--color-surface)',
+            card: 'var(--color-card)',
+            'muted-foreground': 'var(--color-muted-foreground)',
+            border: 'var(--color-border)'
+          },
+          fontFamily: {
+            heading: ['Outfit', 'system-ui', 'sans-serif'],
+            sans: ['DM Sans', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-background text-ink font-sans antialiased pb-20 md:pb-0">
+
+  <!-- Header -->
+  <header class="sticky top-0 z-40 bg-white border-b border-border">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4 py-3">
+      <a href="index.html" class="flex items-center shrink-0" aria-label="Shero Palace Ana Sayfa">
+        <img src="assets/logos/logo-full-horizontal.svg" alt="Shero Palace Gemlik 3 Yıldız" class="h-10 sm:h-11 w-auto">
+      </a>
+
+      <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-ink" aria-label="Ana menü">
+        <a href="index.html" class="hover:text-primary transition-colors">Ana Sayfa</a>
+        <a href="odalar.html" class="text-primary font-semibold" aria-current="page">Odalar</a>
+        <a href="index.html#olanaklar" class="hover:text-primary transition-colors">Olanaklar</a>
+        <a href="index.html#seffaflik" class="hover:text-primary transition-colors">Şeffaflık</a>
+        <a href="index.html#yorumlar" class="hover:text-primary transition-colors">Yorumlar</a>
+        <a href="index.html#konum" class="hover:text-primary transition-colors">Konum</a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <a href="#onay-karti" class="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-md bg-primary hover:bg-primary-dark text-white text-sm font-medium transition-colors">
+          WhatsApp Onay
+        </a>
+        <button id="menuBtn" type="button" class="lg:hidden inline-flex items-center justify-center p-2 rounded-md border border-border bg-white text-ink" aria-label="Menüyü aç" aria-expanded="false" aria-controls="mobileDrawer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobileDrawer" class="hidden lg:hidden bg-white border-t border-border px-4 py-4">
+      <nav class="flex flex-col divide-y divide-border text-sm font-medium" aria-label="Mobil menü">
+        <a href="index.html" class="py-3 text-ink hover:text-primary">Ana Sayfa</a>
+        <a href="odalar.html" class="py-3 text-primary font-semibold">Odalar</a>
+        <a href="index.html#olanaklar" class="py-3 text-ink hover:text-primary">Olanaklar</a>
+        <a href="index.html#seffaflik" class="py-3 text-ink hover:text-primary">Şeffaflık</a>
+        <a href="index.html#konum" class="py-3 text-ink hover:text-primary">Konum</a>
+        <a href="#onay-karti" class="py-3 text-primary font-semibold">WhatsApp Onay</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Page Heading -->
+    <section class="bg-ink text-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
+        <nav class="text-xs text-white/70 mb-4" aria-label="Sayfa yolu">
+          <a href="index.html" class="hover:text-white">Ana Sayfa</a>
+          <span class="mx-2">/</span>
+          <span class="text-white">Odalar ve Mutfaklı Suit</span>
+        </nav>
+        <h1 class="font-heading text-3xl sm:text-5xl font-semibold tracking-tight text-white max-w-3xl">
+          Standart oda ve mutfaklı suit seçenekleri
+        </h1>
+        <p class="mt-4 text-base text-white/80 max-w-2xl leading-relaxed">
+          Çevrimiçi rezervasyon platformlarında sabit fiyat listelenmemektedir. Konaklama tarihiniz, oda tipi ve güncel ödeme/kahvaltı koşulu doğrudan WhatsApp üzerinden yazılı olarak paylaşılır.
+        </p>
+
+        <!-- Interactive Filter Buttons -->
+        <div class="mt-8 flex flex-wrap gap-2" role="tablist" aria-label="Oda tipi filtresi">
+          <button type="button" data-filter="all" class="room-filter px-4 py-2 rounded-md text-sm font-medium bg-primary text-white transition-colors" aria-pressed="true">
+            Tümü (2)
+          </button>
+          <button type="button" data-filter="standart" class="room-filter px-4 py-2 rounded-md text-sm font-medium bg-white text-ink hover:bg-surface transition-colors" aria-pressed="false">
+            Standart Oda
+          </button>
+          <button type="button" data-filter="mutfakli" class="room-filter px-4 py-2 rounded-md text-sm font-medium bg-white text-ink hover:bg-surface transition-colors" aria-pressed="false">
+            Mutfaklı Suit Seçeneği
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Rooms Listing + Sticky Confirmation Card -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+
+        <!-- Left: Room Editorial Items -->
+        <div class="lg:col-span-7 space-y-16">
+          <!-- Standart Oda -->
+          <article id="standart" data-category="standart" class="room-item pb-14 border-b border-border">
+            <div class="aspect-[16/10] overflow-hidden rounded-lg bg-surface">
+              <img src="assets/images/suite-lounge.jpg" alt="Standart oda konsept görünümü: koyu ahşap mobilya ve kapitone koltuk" class="w-full h-full object-cover">
+            </div>
+            <div class="mt-6 flex flex-wrap items-baseline justify-between gap-4">
+              <h2 class="font-heading text-3xl font-semibold text-ink">Standart Oda</h2>
+              <span class="text-sm font-medium text-muted-foreground">Fiyat doğrudan teyit edilir</span>
+            </div>
+            <p class="mt-4 text-base text-muted-foreground leading-relaxed">
+              Parlak beyaz seramik zemin, koyu ceviz/espresso ahşap mobilya ve dinlenme koltuğu düzeni ile sade bir şehir konaklaması sunar. Sahil parkı ve çarşı merkezine yakın konumdadır.
+            </p>
+
+            <dl class="mt-6 divide-y divide-border border-t border-b border-border text-sm">
+              <div class="py-3 flex justify-between gap-4">
+                <dt class="text-muted-foreground">İnternet ve iklimlendirme</dt>
+                <dd class="font-medium text-ink text-right">Ücretsiz Wi-Fi · Klimalı</dd>
+              </div>
+              <div class="py-3 flex justify-between gap-4">
+                <dt class="text-muted-foreground">Kahvaltı bilgisi</dt>
+                <dd class="font-medium text-ink text-right">Profilde ücretsiz · teyit önerilir</dd>
+              </div>
+              <div class="py-3 flex justify-between gap-4">
+                <dt class="text-muted-foreground">Ek hizmet</dt>
+                <dd class="font-medium text-ink text-right">Çamaşır yıkama hizmeti</dd>
+              </div>
+              <div class="py-3 flex justify-between gap-4">
+                <dt class="text-muted-foreground">Bulunmayan özellik</dt>
+                <dd class="font-medium text-muted-foreground text-right">Havuz bulunmaz</dd>
+              </div>
+            </dl>
+
+            <div class="mt-6 flex flex-wrap gap-3">
+              <button type="button" onclick="selectRoomForCard('Standart Oda')" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-md bg-ink hover:opacity-90 text-white text-sm font-medium transition-opacity">
+                Bu oda için onay kartına ekle
+              </button>
+            </div>
+          </article>
+
+          <!-- Mutfaklı Suit Seçeneği -->
+          <article id="mutfakli" data-category="mutfakli" class="room-item">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div class="aspect-[4/3] overflow-hidden rounded-lg bg-surface">
+                <img src="assets/images/kitchen-suite.jpg" alt="Mutfaklı suit oda konsept görünümü: kompakt mutfak tezgahı" class="w-full h-full object-cover">
+              </div>
+              <div class="aspect-[4/3] overflow-hidden rounded-lg bg-surface">
+                <img src="assets/images/studio-living.jpg" alt="Mutfaklı suit oturma alanı konsept görünümü" class="w-full h-full object-cover">
+              </div>
+            </div>
+            <div class="mt-6 flex flex-wrap items-baseline justify-between gap-4">
+              <h2 class="font-heading text-3xl font-semibold text-ink">Mutfaklı Suit Seçeneği</h2>
+              <span class="text-sm font-medium text-muted-foreground">Belirli odalarda mevcut</span>
+            </div>
+            <p class="mt-4 text-base text-muted-foreground leading-relaxed">
+              Shero Palace’ın yalnızca belirli odalarında mutfak imkânı bulunur. Daha uzun süreli konaklamalar veya kendi hazırlığını yapmak isteyen misafirlerin rezervasyon öncesi mutfaklı oda müsaitliğini ve ekipman kapsamını yazılı teyit etmesi önerilir.
+            </p>
+
+            <dl class="mt-6 divide-y divide-border border-t border-b border-border text-sm">
+              <div class="py-3 flex justify-between gap-4">
+                <dt class="text-muted-foreground">Mutfak bölümü</dt>
+                <dd class="font-medium text-ink text-right">Var (sınırlı sayıda odada)</dd>
+              </div>
+              <div class="py-3 flex justify-between gap-4">
+                <dt class="text-muted-foreground">İnternet ve iklimlendirme</dt>
+                <dd class="font-medium text-ink text-right">Ücretsiz Wi-Fi · Klimalı</dd>
+              </div>
+              <div class="py-3 flex justify-between gap-4">
+                <dt class="text-muted-foreground">Kahvaltı bilgisi</dt>
+                <dd class="font-medium text-ink text-right">Profilde ücretsiz · teyit önerilir</dd>
+              </div>
+              <div class="py-3 flex justify-between gap-4">
+                <dt class="text-muted-foreground">Çevre sesi notu</dt>
+                <dd class="font-medium text-ink text-right">Sessiz cephe tercihinizi belirtin</dd>
+              </div>
+            </dl>
+
+            <div class="mt-6 flex flex-wrap gap-3">
+              <button type="button" onclick="selectRoomForCard('Mutfaklı Suit Seçeneği')" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-md bg-ink hover:opacity-90 text-white text-sm font-medium transition-opacity">
+                Bu oda için onay kartına ekle
+              </button>
+            </div>
+          </article>
+
+          <p class="text-xs text-muted-foreground pt-4 border-t border-border">
+            Not: Sayfadaki görseller konsept temsilleridir; tesisin güncel oda fotoğraflarıyla yenilenmesi önerilir. Metrekare, oda adedi veya sabit gecelik fiyat bilgisi doğrulanmadığı için paylaşılmamıştır.
+          </p>
+        </div>
+
+        <!-- Right: WhatsApp Written Confirmation Request Card -->
+        <aside id="onay-karti" class="lg:col-span-5 lg:sticky lg:top-24">
+          <div class="bg-card border border-border rounded-lg p-6 sm:p-8">
+            <h2 class="font-heading text-2xl font-semibold text-ink">
+              WhatsApp yazılı onay talep kartı
+            </h2>
+            <p class="mt-2 text-sm text-muted-foreground leading-relaxed">
+              Oda tipinizi ve teyit etmek istediğiniz başlıkları seçin; mesajınız tek dokunuşla WhatsApp’a hazır olarak açılsın.
+            </p>
+
+            <form id="confirmCardForm" class="mt-6 space-y-4" novalidate>
+              <div>
+                <label for="cardRoom" class="block text-sm font-medium text-ink mb-1.5">Seçilen Oda</label>
+                <select id="cardRoom" class="w-full px-3.5 py-2.5 rounded-md border border-border bg-white text-ink text-sm focus:border-primary focus:outline-none">
+                  <option value="Standart Oda">Standart Oda</option>
+                  <option value="Mutfaklı Suit Seçeneği">Mutfaklı Suit Seçeneği</option>
+                </select>
+              </div>
+
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label for="cardIn" class="block text-sm font-medium text-ink mb-1.5">Giriş</label>
+                  <input id="cardIn" type="date" required class="w-full px-3 py-2.5 rounded-md border border-border bg-white text-ink text-sm focus:border-primary focus:outline-none">
+                </div>
+                <div>
+                  <label for="cardOut" class="block text-sm font-medium text-ink mb-1.5">Çıkış</label>
+                  <input id="cardOut" type="date" required class="w-full px-3 py-2.5 rounded-md border border-border bg-white text-ink text-sm focus:border-primary focus:outline-none">
+                </div>
+              </div>
+
+              <div>
+                <label for="cardGuests" class="block text-sm font-medium text-ink mb-1.5">Kişi Sayısı</label>
+                <select id="cardGuests" class="w-full px-3.5 py-2.5 rounded-md border border-border bg-white text-ink text-sm focus:border-primary focus:outline-none">
+                  <option value="1 kişi">1 kişi</option>
+                  <option value="2 kişi" selected>2 kişi</option>
+                  <option value="3 kişi">3 kişi</option>
+                  <option value="4 kişi">4 kişi</option>
+                </select>
+              </div>
+
+              <fieldset class="pt-1">
+                <legend class="text-sm font-medium text-ink mb-2">Yazılı teyit istediğim başlıklar</legend>
+                <div class="space-y-2.5 text-sm text-ink">
+                  <label class="flex items-start gap-2.5 cursor-pointer">
+                    <input type="checkbox" class="confirm-topic mt-1 accent-primary" value="Güncel ödeme yöntemi (nakit / kart / havale)" checked>
+                    <span>Ödeme yöntemi (nakit / kart / havale)</span>
+                  </label>
+                  <label class="flex items-start gap-2.5 cursor-pointer">
+                    <input type="checkbox" class="confirm-topic mt-1 accent-primary" value="Güncel kahvaltı koşulu ve servis saati" checked>
+                    <span>Kahvaltı koşulu ve servis saati</span>
+                  </label>
+                  <label class="flex items-start gap-2.5 cursor-pointer">
+                    <input type="checkbox" class="confirm-topic mt-1 accent-primary" value="İptal ve ön ödeme kuralı" checked>
+                    <span>İptal ve ön ödeme kuralı</span>
+                  </label>
+                  <label class="flex items-start gap-2.5 cursor-pointer">
+                    <input type="checkbox" class="confirm-topic mt-1 accent-primary" value="Daha sessiz / arka cephe oda tercihi">
+                    <span>Sessiz oda tercihi</span>
+                  </label>
+                </div>
+              </fieldset>
+
+              <!-- Live Preview -->
+              <div class="pt-3 border-t border-border">
+                <div class="text-xs font-medium text-muted-foreground mb-1.5">Hazırlanan mesaj önizlemesi</div>
+                <pre id="messagePreview" class="whitespace-pre-wrap text-xs text-ink font-sans bg-background border border-border rounded-md p-3 leading-relaxed"></pre>
+              </div>
+
+              <p id="cardError" class="hidden text-sm font-medium text-primary" role="alert"></p>
+
+              <button type="submit" class="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-md bg-primary hover:bg-primary-dark text-white text-sm font-semibold transition-colors">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M8 10h8M8 14h5m-7 6 1.5-3.5A8 8 0 1 1 12 20a7.96 7.96 0 0 1-4.1-1.1L4 20Z"/>
+                </svg>
+                WhatsApp’ta Gönder
+              </button>
+            </form>
+
+            <div class="mt-4 pt-4 border-t border-border flex items-center justify-between text-xs text-muted-foreground">
+              <span>Doğrudan telefon</span>
+              <a href="tel:+905337912134" class="font-semibold text-ink hover:text-primary tabular-nums">0533 791 21 34</a>
+            </div>
+          </div>
+        </aside>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-ink text-white border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-sm text-white/75">
+      <div class="flex items-center gap-4">
+        <img src="assets/logos/logo-mono.svg" alt="Shero Palace" class="h-8 w-auto">
+        <span>Demirsubaşı, Gazino Sk., 16600 Gemlik / Bursa</span>
+      </div>
+      <div class="flex items-center gap-5">
+        <a href="index.html" class="hover:text-white">Ana Sayfa</a>
+        <a href="tel:+905337912134" class="hover:text-white tabular-nums">+90 533 791 21 34</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mobile Fixed Bottom CTA Bar (Solid bg-white) -->
+  <div class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white border-t border-border px-4 py-2.5 flex items-center gap-3">
+    <a href="tel:+905337912134" class="flex-1 inline-flex items-center justify-center gap-2 py-2.5 rounded-md border border-border bg-white text-ink text-sm font-semibold">
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 0 1 2-2h3.28a1 1 0 0 1 .95.68l1.5 4.49a1 1 0 0 1-.5 1.21l-2.26 1.13a11.04 11.04 0 0 0 5.52 5.52l1.13-2.26a1 1 0 0 1 1.21-.5l4.49 1.5a1 1 0 0 1 .68.95V19a2 2 0 0 1-2 2h-1C9.72 21 3 14.28 3 6V5Z"/>
+      </svg>
+      Ara
+    </a>
+    <a href="#onay-karti" class="flex-1 inline-flex items-center justify-center gap-2 py-2.5 rounded-md bg-primary text-white text-sm font-semibold">
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M8 10h8M8 14h5m-7 6 1.5-3.5A8 8 0 1 1 12 20a7.96 7.96 0 0 1-4.1-1.1L4 20Z"/>
+      </svg>
+      Yazılı Onay
+    </a>
+  </div>
+
+  <script>
+    // Mobile drawer
+    const menuBtn = document.getElementById('menuBtn');
+    const mobileDrawer = document.getElementById('mobileDrawer');
+    if (menuBtn && mobileDrawer) {
+      menuBtn.addEventListener('click', () => {
+        const isOpen = !mobileDrawer.classList.contains('hidden');
+        mobileDrawer.classList.toggle('hidden');
+        menuBtn.setAttribute('aria-expanded', String(!isOpen));
+      });
+    }
+
+    // Room filter tabs
+    const filterButtons = document.querySelectorAll('.room-filter');
+    const roomItems = document.querySelectorAll('.room-item');
+    filterButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.filter;
+        filterButtons.forEach((b) => {
+          const active = b === btn;
+          b.setAttribute('aria-pressed', String(active));
+          b.className = active
+            ? 'room-filter px-4 py-2 rounded-md text-sm font-medium bg-primary text-white transition-colors'
+            : 'room-filter px-4 py-2 rounded-md text-sm font-medium bg-white text-ink hover:bg-surface transition-colors';
+        });
+        roomItems.forEach((item) => {
+          if (target === 'all' || item.dataset.category === target) {
+            item.classList.remove('hidden');
+          } else {
+            item.classList.add('hidden');
+          }
+        });
+      });
+    });
+
+    // Confirmation Card Live Preview & Submit
+    const cardRoom = document.getElementById('cardRoom');
+    const cardIn = document.getElementById('cardIn');
+    const cardOut = document.getElementById('cardOut');
+    const cardGuests = document.getElementById('cardGuests');
+    const messagePreview = document.getElementById('messagePreview');
+    const cardError = document.getElementById('cardError');
+    const topics = document.querySelectorAll('.confirm-topic');
+
+    const today = new Date();
+    const tomorrow = new Date(today.getTime() + 86400000);
+    const fmt = (d) => d.toISOString().split('T')[0];
+    cardIn.value = fmt(today);
+    cardOut.value = fmt(tomorrow);
+    cardIn.min = fmt(today);
+    cardOut.min = fmt(tomorrow);
+
+    function buildMessage() {
+      const checked = Array.from(topics).filter((t) => t.checked).map((t) => '- ' + t.value);
+      const lines = [
+        'Merhaba Shero Palace,',
+        `${cardRoom.value} için müsaitlik ve toplam ücret bilgisi rica ediyorum.`,
+        `Tarih: ${cardIn.value || '[giriş]'} — ${cardOut.value || '[çıkış]'} (${cardGuests.value})`
+      ];
+      if (checked.length > 0) {
+        lines.push('Yazılı olarak teyit etmek istediğim başlıklar:');
+        lines.push(...checked);
+      }
+      return lines.join('\n');
+    }
+
+    function updatePreview() {
+      messagePreview.textContent = buildMessage();
+    }
+
+    [cardRoom, cardIn, cardOut, cardGuests].forEach((el) => el.addEventListener('change', updatePreview));
+    topics.forEach((el) => el.addEventListener('change', updatePreview));
+    updatePreview();
+
+    function selectRoomForCard(roomName) {
+      cardRoom.value = roomName;
+      updatePreview();
+      document.getElementById('onay-karti').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    document.getElementById('confirmCardForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      cardError.classList.add('hidden');
+      if (!cardIn.value || !cardOut.value || cardOut.value <= cardIn.value) {
+        cardError.textContent = 'Lütfen geçerli bir giriş ve çıkış tarihi seçin.';
+        cardError.classList.remove('hidden');
+        return;
+      }
+      const url = `https://wa.me/905337912134?text=${encodeURIComponent(buildMessage())}`;
+      window.open(url, '_blank', 'noopener,noreferrer');
+    });
+  </script>
+</body>
+</html>

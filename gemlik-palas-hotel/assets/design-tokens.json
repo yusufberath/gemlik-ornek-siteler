@@ -1,0 +1,88 @@
+{
+  "brand": "Gemlik Palas Hotel",
+  "location": "Hamidiye, İstiklal Cd. No:13, 16600 Gemlik / Bursa",
+  "paletteConcept": "Palas Crimson, Marble White & Anthracite",
+  "primitive": {
+    "color": {
+      "crimson700": "#7A161E",
+      "crimson600": "#9E1F28",
+      "crimson100": "#F4E6E7",
+      "anthracite900": "#211F20",
+      "anthracite700": "#3D3938",
+      "anthracite500": "#565250",
+      "marble50": "#FFFFFF",
+      "marble100": "#F6F4F0",
+      "marble200": "#ECE8E1",
+      "marble300": "#D9D4CC",
+      "marble400": "#C2BBB0",
+      "whatsapp600": "#15803D",
+      "whatsapp700": "#166534"
+    },
+    "typography": {
+      "headingFont": "Bitter",
+      "bodyFont": "DM Sans",
+      "headingStyle": "normal",
+      "scale": {
+        "xs": "0.75rem",
+        "sm": "0.875rem",
+        "base": "1rem",
+        "lg": "1.125rem",
+        "xl": "1.25rem",
+        "2xl": "1.625rem",
+        "3xl": "2.125rem",
+        "4xl": "2.875rem",
+        "5xl": "3.5rem"
+      }
+    },
+    "radius": {
+      "sm": "0.25rem",
+      "md": "0.5rem",
+      "lg": "0.75rem",
+      "pill": "9999px"
+    },
+    "shadow": {
+      "subtle": "0 2px 10px rgba(33, 31, 32, 0.06)",
+      "card": "0 8px 28px rgba(33, 31, 32, 0.08)"
+    }
+  },
+  "semantic": {
+    "ink": "{primitive.color.anthracite900}",
+    "primary": "{primitive.color.crimson600}",
+    "primaryDark": "{primitive.color.crimson700}",
+    "primarySoft": "{primitive.color.crimson100}",
+    "background": "{primitive.color.marble100}",
+    "surface": "{primitive.color.marble200}",
+    "card": "{primitive.color.marble50}",
+    "mutedForeground": "{primitive.color.anthracite500}",
+    "border": "{primitive.color.marble300}",
+    "borderStrong": "{primitive.color.marble400}",
+    "whatsapp": "{primitive.color.whatsapp600}"
+  },
+  "component": {
+    "header": {
+      "background": "{semantic.card}",
+      "border": "{semantic.border}",
+      "height": "4.75rem"
+    },
+    "buttonPrimary": {
+      "background": "{semantic.primary}",
+      "hoverBackground": "{semantic.primaryDark}",
+      "text": "{primitive.color.marble50}",
+      "radius": "{primitive.radius.md}"
+    },
+    "buttonSecondary": {
+      "background": "transparent",
+      "border": "{semantic.ink}",
+      "text": "{semantic.ink}",
+      "radius": "{primitive.radius.md}"
+    },
+    "mobileCtaBar": {
+      "background": "{primitive.color.marble50}",
+      "borderTop": "{semantic.border}"
+    },
+    "footer": {
+      "background": "{semantic.ink}",
+      "text": "{semantic.background}"
+    }
+  }
+}

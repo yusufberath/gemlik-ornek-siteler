@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Rema Houses logo ikonu">
+  <rect x="2" y="2" width="60" height="60" rx="10" fill="#23211E"/>
+  <rect x="10" y="10" width="44" height="44" rx="5" fill="none" stroke="#B47B38" stroke-width="2"/>
+  <path d="M23 45V19h11.5c5.2 0 8.5 3.1 8.5 7.9 0 3.7-2 6.4-5.2 7.4L43.6 45h-5.1l-5.3-9.8H27.5V45H23zm4.5-13.7h6.6c2.8 0 4.4-1.5 4.4-4.2 0-2.6-1.6-4-4.4-4h-6.6v8.2z" fill="#F4F3EF"/>
+  <rect x="23" y="48.5" width="20.6" height="2.2" rx="1.1" fill="#B47B38"/>
+</svg>

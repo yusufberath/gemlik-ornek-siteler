@@ -1,0 +1,157 @@
+/* Shero Palace — Design System Tokens (3-Layer Architecture)
+ * Palette: Matte Obsidian, Terracotta Wood & Brushed Silver
+ * Typography: Outfit (Heading, upright) + DM Sans (Body)
+ */
+
+:root {
+  /* ========================================
+     LAYER 1: PRIMITIVE TOKENS
+     ======================================== */
+  --primitive-obsidian-950: #111214;
+  --primitive-obsidian-900: #191A1C;
+  --primitive-obsidian-800: #25272B;
+  --primitive-obsidian-700: #3A3D42;
+
+  --primitive-terracotta-700: #662F1E;
+  --primitive-terracotta-600: #7A3925;
+  --primitive-terracotta-500: #9B4A32;
+  --primitive-terracotta-200: #E4C9C0;
+  --primitive-terracotta-100: #F4EAE6;
+
+  --primitive-silver-600: #4B5563;
+  --primitive-silver-500: #6B7280;
+  --primitive-silver-400: #9CA3AF;
+  --primitive-silver-200: #D8DCE2;
+
+  --primitive-stone-50: #FFFFFF;
+  --primitive-stone-100: #F6F5F2;
+  --primitive-stone-200: #EBE8E2;
+  --primitive-stone-300: #D9D5CD;
+  --primitive-stone-600: #55524C;
+  --primitive-stone-800: #2B2A27;
+
+  --primitive-radius-sm: 0.25rem;
+  --primitive-radius-md: 0.5rem;
+  --primitive-radius-lg: 0.75rem;
+  --primitive-radius-xl: 1rem;
+  --primitive-radius-full: 9999px;
+
+  --primitive-space-1: 0.25rem;
+  --primitive-space-2: 0.5rem;
+  --primitive-space-3: 0.75rem;
+  --primitive-space-4: 1rem;
+  --primitive-space-6: 1.5rem;
+  --primitive-space-8: 2rem;
+  --primitive-space-12: 3rem;
+  --primitive-space-16: 4rem;
+  --primitive-space-20: 5rem;
+
+  --primitive-font-heading: 'Outfit', system-ui, -apple-system, sans-serif;
+  --primitive-font-body: 'DM Sans', system-ui, -apple-system, sans-serif;
+
+  /* ========================================
+     LAYER 2: SEMANTIC TOKENS
+     ======================================== */
+  --color-ink: var(--primitive-obsidian-900);
+  --color-primary: var(--primitive-terracotta-500);
+  --color-primary-dark: var(--primitive-terracotta-600);
+  --color-primary-soft: var(--primitive-terracotta-100);
+  --color-silver: var(--primitive-silver-500);
+  --color-silver-light: var(--primitive-silver-400);
+  --color-background: var(--primitive-stone-100);
+  --color-surface: var(--primitive-stone-200);
+  --color-card: var(--primitive-stone-50);
+  --color-muted-foreground: var(--primitive-stone-600);
+  --color-border: var(--primitive-stone-300);
+
+  --color-focus-ring: var(--primitive-terracotta-500);
+  --color-success: #2A6041;
+  --color-success-soft: #E8F1EC;
+  --color-warning: #8A5314;
+  --color-warning-soft: #F7EFE3;
+
+  --font-heading: var(--primitive-font-heading);
+  --font-body: var(--primitive-font-body);
+
+  --shadow-subtle: 0 2px 10px rgba(25, 26, 28, 0.05);
+  --shadow-elevated: 0 14px 36px rgba(25, 26, 28, 0.10);
+  --transition-base: 180ms cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* ========================================
+     LAYER 3: COMPONENT TOKENS
+     ======================================== */
+  --header-height: 4.5rem;
+  --header-bg: var(--color-card);
+  --header-border: var(--color-border);
+
+  --btn-primary-bg: var(--color-primary);
+  --btn-primary-bg-hover: var(--color-primary-dark);
+  --btn-primary-fg: #FFFFFF;
+  --btn-secondary-bg: var(--color-ink);
+  --btn-secondary-bg-hover: var(--primitive-obsidian-800);
+  --btn-secondary-fg: #FFFFFF;
+  --btn-radius: var(--primitive-radius-md);
+
+  --card-bg: var(--color-card);
+  --card-border: var(--color-border);
+  --card-radius: var(--primitive-radius-lg);
+
+  --input-bg: var(--color-card);
+  --input-border: var(--color-border);
+  --input-border-focus: var(--color-primary);
+  --input-radius: var(--primitive-radius-md);
+
+  --mobile-bar-bg: #FFFFFF;
+  --mobile-bar-border: var(--color-border);
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: var(--font-body);
+  color: var(--color-ink);
+  background-color: var(--color-background);
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--color-background);
+  color: var(--color-ink);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, .font-heading {
+  font-family: var(--font-heading);
+  font-style: normal;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: 2px;
+}
+
+details summary {
+  list-style: none;
+  cursor: pointer;
+}
+details summary::-webkit-details-marker {
+  display: none;
+}
+details[open] .faq-chevron {
+  transform: rotate(180deg);
+}
+.faq-chevron {
+  transition: transform var(--transition-base);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

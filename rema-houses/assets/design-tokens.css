@@ -1,0 +1,220 @@
+/* ==========================================================================
+   Rema Houses — 3-Layer Design Token Architecture
+   Layer 1: Primitive Tokens (raw palette, typography, spacing, radii)
+   Layer 2: Semantic Tokens (role-based aliases)
+   Layer 3: Component Tokens (surface, button, input, nav, bar bindings)
+   ========================================================================== */
+
+:root {
+  /* ------------------------------------------------------------------------
+     LAYER 1: PRIMITIVE TOKENS
+     ------------------------------------------------------------------------ */
+  /* Palette: Warm Amber LED & Charcoal Modern Boutique */
+  --primitive-charcoal-950: #181614;
+  --primitive-charcoal-900: #23211E;
+  --primitive-charcoal-800: #33302B;
+  --primitive-stone-600: #5C574F;
+  --primitive-stone-400: #8D867B;
+  --primitive-stone-300: #D8D3C9;
+  --primitive-stone-200: #EAE7E0;
+  --primitive-stone-100: #F4F3EF;
+  --primitive-white: #FFFFFF;
+
+  --primitive-amber-700: #754E20;
+  --primitive-amber-600: #8F6029;
+  --primitive-amber-500: #B47B38;
+  --primitive-amber-400: #CC9552;
+  --primitive-amber-100: #F5ECE0;
+
+  /* Typography */
+  --primitive-font-heading: 'Sora', ui-sans-serif, system-ui, sans-serif;
+  --primitive-font-body: 'DM Sans', ui-sans-serif, system-ui, sans-serif;
+
+  /* Spacing Scale */
+  --primitive-space-1: 0.25rem;
+  --primitive-space-2: 0.5rem;
+  --primitive-space-3: 0.75rem;
+  --primitive-space-4: 1rem;
+  --primitive-space-6: 1.5rem;
+  --primitive-space-8: 2rem;
+  --primitive-space-12: 3rem;
+  --primitive-space-16: 4rem;
+  --primitive-space-24: 6rem;
+
+  /* Border Radii */
+  --primitive-radius-sm: 4px;
+  --primitive-radius-md: 8px;
+  --primitive-radius-lg: 12px;
+  --primitive-radius-xl: 16px;
+  --primitive-radius-full: 9999px;
+
+  /* Elevation Shadows */
+  --primitive-shadow-soft: 0 2px 12px rgba(35, 33, 30, 0.05);
+  --primitive-shadow-elevated: 0 12px 32px rgba(35, 33, 30, 0.09);
+  --primitive-shadow-bar: 0 -4px 20px rgba(35, 33, 30, 0.08);
+
+  /* Motion */
+  --primitive-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --primitive-duration-fast: 160ms;
+  --primitive-duration-base: 260ms;
+
+  /* ------------------------------------------------------------------------
+     LAYER 2: SEMANTIC TOKENS
+     ------------------------------------------------------------------------ */
+  --color-ink: var(--primitive-charcoal-900);
+  --color-ink-strong: var(--primitive-charcoal-950);
+  --color-primary: var(--primitive-amber-500);
+  --color-primary-dark: var(--primitive-amber-600);
+  --color-primary-deep: var(--primitive-amber-700);
+  --color-primary-soft: var(--primitive-amber-100);
+  --color-background: var(--primitive-stone-100);
+  --color-surface: var(--primitive-stone-200);
+  --color-card: var(--primitive-white);
+  --color-muted-foreground: var(--primitive-stone-600);
+  --color-subtle-foreground: var(--primitive-stone-400);
+  --color-border: var(--primitive-stone-300);
+
+  --font-heading: var(--primitive-font-heading);
+  --font-body: var(--primitive-font-body);
+
+  --radius-control: var(--primitive-radius-md);
+  --radius-card: var(--primitive-radius-lg);
+  --radius-media: var(--primitive-radius-lg);
+
+  /* ------------------------------------------------------------------------
+     LAYER 3: COMPONENT TOKENS
+     ------------------------------------------------------------------------ */
+  --nav-bg: var(--color-card);
+  --nav-border: var(--color-border);
+  --nav-height: 76px;
+
+  --btn-primary-bg: var(--color-primary-dark);
+  --btn-primary-bg-hover: var(--color-primary-deep);
+  --btn-primary-fg: var(--primitive-white);
+
+  --btn-secondary-bg: var(--color-ink);
+  --btn-secondary-bg-hover: var(--primitive-charcoal-800);
+  --btn-secondary-fg: var(--primitive-white);
+
+  --btn-outline-border: var(--color-ink);
+  --btn-outline-fg: var(--color-ink);
+  --btn-outline-bg-hover: var(--color-surface);
+
+  --input-bg: var(--color-card);
+  --input-border: var(--color-border);
+  --input-border-focus: var(--color-primary);
+  --input-fg: var(--color-ink);
+
+  --card-bg: var(--color-card);
+  --card-border: var(--color-border);
+  --card-shadow: var(--primitive-shadow-soft);
+
+  --mobile-bar-bg: var(--color-card);
+  --mobile-bar-border: var(--color-border);
+  --mobile-bar-shadow: var(--primitive-shadow-bar);
+
+  --focus-ring-color: var(--color-primary);
+}
+
+/* Base typography & accessibility resets */
+html {
+  scroll-behavior: smooth;
+  background-color: var(--color-background);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background-color: var(--color-background);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  line-height: 1.65;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, .font-heading {
+  font-family: var(--font-heading);
+  font-style: normal;
+  letter-spacing: -0.025em;
+}
+
+/* Crisp keyboard focus ring */
+:where(a, button, input, select, textarea, summary):focus-visible {
+  outline: 2px solid var(--focus-ring-color);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Smooth details/summary disclosure */
+details > summary {
+  list-style: none;
+  cursor: pointer;
+}
+details > summary::-webkit-details-marker {
+  display: none;
+}
+details[open] .faq-chevron {
+  transform: rotate(180deg);
+}
+.faq-chevron {
+  transition: transform var(--primitive-duration-fast) var(--primitive-ease-out);
+}
+
+/* Subtle architectural LED accent line */
+.amber-hairline {
+  width: 48px;
+  height: 2px;
+  background-color: var(--color-primary);
+}
+
+/* Button base transitions */
+.btn-primary {
+  background-color: var(--btn-primary-bg);
+  color: var(--btn-primary-fg);
+  transition: background-color var(--primitive-duration-fast) var(--primitive-ease-out),
+              transform var(--primitive-duration-fast) var(--primitive-ease-out);
+}
+.btn-primary:hover {
+  background-color: var(--btn-primary-bg-hover);
+}
+.btn-primary:active {
+  transform: translateY(1px);
+}
+
+.btn-dark {
+  background-color: var(--btn-secondary-bg);
+  color: var(--btn-secondary-fg);
+  transition: background-color var(--primitive-duration-fast) var(--primitive-ease-out);
+}
+.btn-dark:hover {
+  background-color: var(--btn-secondary-bg-hover);
+}
+
+.btn-outline-ink {
+  border: 1px solid var(--color-border);
+  background-color: var(--color-card);
+  color: var(--color-ink);
+  transition: border-color var(--primitive-duration-fast) var(--primitive-ease-out),
+              background-color var(--primitive-duration-fast) var(--primitive-ease-out);
+}
+.btn-outline-ink:hover {
+  border-color: var(--color-ink);
+  background-color: var(--color-surface);
+}
+
+/* Tabular numerals for ratings, dates, pricing */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  * {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

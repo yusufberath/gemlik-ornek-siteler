@@ -1,0 +1,110 @@
+/* ==========================================================================
+   Coi Pizza Gemlik — Single Source of Truth Design Tokens
+   Derived from the physical Gemlik storefront: matte black fascia,
+   Pomodoro red awnings, exposed terracotta brick, basil green & tiled floor.
+   ========================================================================== */
+
+:root {
+  /* Layer 1: Primitive */
+  --primitive-pomodoro-600: #C8232C;
+  --primitive-pomodoro-700: #9E1B22;
+  --primitive-pomodoro-100: #FBE9EA;
+
+  --primitive-ink-950: #100E0C;
+  --primitive-ink-900: #141210;
+  --primitive-ink-800: #1D1917;
+  --primitive-ink-700: #332D28;
+  --primitive-ink-600: #5C534A;
+  --primitive-ink-400: #A99F94;
+
+  --primitive-brick-600: #9E3A24;
+  --primitive-brick-100: #F6EAE6;
+
+  --primitive-basil-600: #2B6E3F;
+  --primitive-basil-100: #E8F1EB;
+
+  --primitive-flour-0: #FFFFFF;
+  --primitive-flour-50: #F4F4F2;
+  --primitive-flour-100: #E9E9E6;
+  --primitive-flour-200: #D5D5D0;
+  --primitive-flour-300: #BEBEB7;
+
+  --primitive-gold-warm: #D9A441;
+
+  --primitive-gradient-hero: linear-gradient(95deg, rgba(16, 14, 12, 0.90) 0%, rgba(20, 18, 16, 0.72) 48%, rgba(20, 18, 16, 0.24) 100%);
+  --primitive-gradient-dark-card: linear-gradient(180deg, rgba(16, 14, 12, 0.65) 0%, rgba(16, 14, 12, 0.14) 45%, rgba(16, 14, 12, 0.90) 100%);
+
+  /* Typography */
+  --typography-font-heading: 'Bitter', Georgia, 'Times New Roman', serif;
+  --typography-font-body: 'DM Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  /* Geometry & Depth */
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+  --radius-full: 9999px;
+
+  --shadow-sm: 0 2px 8px rgba(20, 18, 16, 0.06);
+  --shadow-md: 0 12px 28px rgba(20, 18, 16, 0.10);
+  --shadow-lg: 0 24px 48px rgba(16, 14, 12, 0.22);
+
+  --duration-fast: 160ms;
+  --duration-normal: 260ms;
+  --duration-slow: 420ms;
+
+  /* Layer 2: Semantic */
+  --color-primary: var(--primitive-pomodoro-600);
+  --color-primary-dark: var(--primitive-pomodoro-700);
+  --color-primary-soft: var(--primitive-pomodoro-100);
+  --color-on-primary: var(--primitive-flour-0);
+
+  --color-ink: var(--primitive-ink-900);
+  --color-bistro: var(--primitive-ink-800);
+  --color-brick: var(--primitive-brick-600);
+  --color-brick-soft: var(--primitive-brick-100);
+  --color-basil: var(--primitive-basil-600);
+  --color-basil-soft: var(--primitive-basil-100);
+  --color-amber: var(--primitive-gold-warm);
+
+  --color-background: var(--primitive-flour-50);
+  --color-surface: var(--primitive-flour-100);
+  --color-card: var(--primitive-flour-0);
+  --color-foreground: var(--primitive-ink-900);
+  --color-muted-foreground: var(--primitive-ink-600);
+  --color-border: var(--primitive-flour-200);
+  --color-border-strong: var(--primitive-flour-300);
+  --color-ring: var(--primitive-pomodoro-600);
+
+  /* Layer 3: Slide Tokens */
+  --slide-bg: var(--primitive-ink-950);
+  --slide-surface: var(--primitive-ink-900);
+  --slide-surface-elevated: var(--primitive-ink-800);
+  --slide-text: var(--primitive-flour-50);
+  --slide-text-muted: var(--primitive-ink-400);
+  --slide-border: var(--primitive-ink-700);
+  --slide-overlay-dark: rgba(16, 14, 12, 0.86);
+  --slide-red-tint: rgba(200, 35, 44, 0.16);
+  --slide-basil-tint: rgba(43, 110, 63, 0.22);
+  --slide-brick-tint: rgba(158, 58, 36, 0.22);
+}
+
+/* Signature Bistro Tile Hairline (honors Coi's black & white patterned floor) */
+.bistro-tile-strip {
+  height: 10px;
+  width: 100%;
+  background-image:
+    linear-gradient(45deg, var(--color-ink) 25%, transparent 25%),
+    linear-gradient(-45deg, var(--color-ink) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, var(--color-ink) 75%),
+    linear-gradient(-45deg, transparent 75%, var(--color-ink) 75%);
+  background-size: 12px 12px;
+  background-position: 0 0, 0 6px, 6px -6px, -6px 0;
+  background-color: var(--color-background);
+  opacity: 0.18;
+}
+
+/* Themed Browser Surfaces (impeccable craft floor) */
+::selection { background: var(--color-primary); color: var(--color-on-primary); }
+html { caret-color: var(--color-primary); scrollbar-color: var(--color-border-strong) var(--color-background); }
+.tabular { font-variant-numeric: tabular-nums; }

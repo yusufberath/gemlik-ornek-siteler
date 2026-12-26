@@ -1,0 +1,58 @@
+{
+  "$schema": "https://design-tokens.org/schema.json",
+  "$description": "Coi Pizza Gemlik — Three-Layer Design Tokens (Primitive -> Semantic -> Component)",
+  "primitive": {
+    "color": {
+      "pomodoro": {
+        "600": { "$value": "#C8232C", "$type": "color" },
+        "700": { "$value": "#9E1B22", "$type": "color" },
+        "100": { "$value": "#FBE9EA", "$type": "color" }
+      },
+      "ink": {
+        "950": { "$value": "#100E0C", "$type": "color" },
+        "900": { "$value": "#141210", "$type": "color" },
+        "800": { "$value": "#1D1917", "$type": "color" },
+        "700": { "$value": "#332D28", "$type": "color" },
+        "600": { "$value": "#5C534A", "$type": "color" },
+        "400": { "$value": "#A99F94", "$type": "color" }
+      },
+      "brick": {
+        "600": { "$value": "#9E3A24", "$type": "color" },
+        "100": { "$value": "#F6EAE6", "$type": "color" }
+      },
+      "basil": {
+        "600": { "$value": "#2B6E3F", "$type": "color" },
+        "100": { "$value": "#E8F1EB", "$type": "color" }
+      },
+      "flour": {
+        "0": { "$value": "#FFFFFF", "$type": "color" },
+        "50": { "$value": "#F4F4F2", "$type": "color" },
+        "100": { "$value": "#E9E9E6", "$type": "color" },
+        "200": { "$value": "#D5D5D0", "$type": "color" },
+        "300": { "$value": "#BEBEB7", "$type": "color" }
+      }
+    },
+    "font": {
+      "heading": { "$value": "'Bitter', Georgia, 'Times New Roman', serif", "$type": "fontFamily" },
+      "body": { "$value": "'DM Sans', system-ui, -apple-system, 'Segoe UI', sans-serif", "$type": "fontFamily" }
+    }
+  },
+  "semantic": {
+    "color": {
+      "primary": { "$value": "{primitive.color.pomodoro.600}", "$type": "color" },
+      "primary-dark": { "$value": "{primitive.color.pomodoro.700}", "$type": "color" },
+      "primary-soft": { "$value": "{primitive.color.pomodoro.100}", "$type": "color" },
+      "ink": { "$value": "{primitive.color.ink.900}", "$type": "color" },
+      "bistro": { "$value": "{primitive.color.ink.800}", "$type": "color" },
+      "brick": { "$value": "{primitive.color.brick.600}", "$type": "color" },
+      "basil": { "$value": "{primitive.color.basil.600}", "$type": "color" },
+      "basil-soft": { "$value": "{primitive.color.basil.100}", "$type": "color" },
+      "background": { "$value": "{primitive.color.flour.50}", "$type": "color" },
+      "surface": { "$value": "{primitive.color.flour.100}", "$type": "color" },
+      "card": { "$value": "{primitive.color.flour.0}", "$type": "color" },
+      "foreground": { "$value": "{primitive.color.ink.900}", "$type": "color" },
+      "muted-foreground": { "$value": "{primitive.color.ink.600}", "$type": "color" },
+      "border": { "$value": "{primitive.color.flour.200}", "$type": "color" }
+    }
+  }
+}

@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="tr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Odalar ve Konaklama Hesaplayıcı — Rema Houses Gemlik</title>
+  <meta name="description" content="Rema Houses Çift Kişilik (Double) ve İki Yataklı (Twin) oda özellikleri, doğrulanmış donanımlar ve 21–22 Oca 2027 Hotels.com referans fiyatıyla tahmini konaklama hesaplayıcı." />
+  <meta name="theme-color" content="#23211E" />
+  <link rel="icon" type="image/svg+xml" href="assets/logos/logo-icon.svg" />
+
+  <!-- Google Fonts: Sora (heading) + DM Sans (body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Sora:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="assets/design-tokens.css" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ink: '#23211E',
+            inkstrong: '#181614',
+            primary: '#B47B38',
+            primarydark: '#8F6029',
+            primarysoft: '#F5ECE0',
+            background: '#F4F3EF',
+            surface: '#EAE7E0',
+            card: '#FFFFFF',
+            muted: '#5C574F',
+            border: '#D8D3C9',
+          },
+          fontFamily: {
+            heading: ['Sora', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+            body: ['DM Sans', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+          },
+        }
+      }
+    };
+  </script>
+</head>
+
+<body class="bg-background text-ink font-body pb-20 md:pb-0">
+  <a href="#icerik" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:bg-ink focus:text-white focus:px-4 focus:py-2 focus:rounded-md">
+    İçeriğe geç
+  </a>
+
+  <!-- Header -->
+  <header class="sticky top-0 z-40 bg-white border-b border-border">
+    <div class="max-w-6xl mx-auto px-5 sm:px-6 h-[74px] flex items-center justify-between gap-4">
+      <a href="index.html" class="flex items-center shrink-0" aria-label="Rema Houses Ana Sayfa">
+        <img src="assets/logos/logo-full-horizontal.svg" alt="Rema Houses Gemlik" class="h-10 sm:h-11 w-auto" width="248" height="44" />
+      </a>
+
+      <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-muted" aria-label="Ana menü">
+        <a href="index.html" class="hover:text-ink transition-colors" data-i18n="navHome">Ana Sayfa</a>
+        <a href="odalar.html" class="text-ink font-semibold" aria-current="page" data-i18n="navRooms">Odalar</a>
+        <a href="#hesaplayici" class="hover:text-ink transition-colors" data-i18n="navEstimator">Gece Hesaplayıcı</a>
+        <a href="index.html#yorumlar" class="hover:text-ink transition-colors" data-i18n="navReviews">Yorumlar</a>
+        <a href="index.html#konum" class="hover:text-ink transition-colors" data-i18n="navLocation">Konum</a>
+      </nav>
+
+      <div class="hidden md:flex items-center gap-3">
+        <div class="inline-flex items-center rounded-md border border-border bg-background p-0.5 text-xs font-semibold" role="group" aria-label="Dil seçimi">
+          <button type="button" id="lang-tr" class="lang-btn px-2.5 py-1 rounded bg-ink text-white transition-colors" data-lang="tr" aria-pressed="true">TR</button>
+          <button type="button" id="lang-en" class="lang-btn px-2.5 py-1 rounded text-muted hover:text-ink transition-colors" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+        <a href="index.html#rezervasyon" class="btn-primary inline-flex items-center gap-2 px-4 py-2.5 rounded-md text-sm font-semibold whitespace-nowrap">
+          <span data-i18n="navCta">Müsaitlik Sor</span>
+        </a>
+      </div>
+
+      <div class="flex md:hidden items-center gap-2">
+        <button type="button" id="lang-toggle-mobile" class="px-2.5 py-1.5 rounded-md border border-border bg-background text-xs font-semibold text-ink" aria-label="Dili değiştir">EN</button>
+        <button type="button" id="menu-open" class="p-2 rounded-md border border-border bg-white text-ink" aria-label="Menüyü aç" aria-expanded="false" aria-controls="mobile-drawer">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"/>
+            <line x1="3" y1="12" x2="21" y2="12"/>
+            <line x1="3" y1="18" x2="21" y2="18"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer -->
+  <div id="mobile-drawer" class="fixed inset-0 z-50 hidden" role="dialog" aria-modal="true" aria-label="Mobil menü">
+    <div id="drawer-backdrop" class="absolute inset-0 bg-black/50"></div>
+    <div class="absolute right-0 top-0 bottom-0 w-72 max-w-full bg-white p-6 flex flex-col justify-between shadow-xl">
+      <div>
+        <div class="flex items-center justify-between pb-5 border-b border-border">
+          <span class="font-heading font-semibold text-ink tracking-wide">REMA HOUSES</span>
+          <button type="button" id="menu-close" class="p-2 -mr-2 rounded-md text-muted hover:text-ink" aria-label="Menüyü kapat">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18"/>
+              <line x1="6" y1="6" x2="18" y2="18"/>
+            </svg>
+          </button>
+        </div>
+        <nav class="mt-6 flex flex-col gap-1 text-base font-medium text-ink" aria-label="Mobil gezinme">
+          <a href="index.html" class="drawer-link py-3 border-b border-border hover:text-primary" data-i18n="navHome">Ana Sayfa</a>
+          <a href="#double" class="drawer-link py-3 border-b border-border hover:text-primary" data-i18n="doubleName">Çift Kişilik Oda (Double)</a>
+          <a href="#twin" class="drawer-link py-3 border-b border-border hover:text-primary" data-i18n="twinName">İki Yataklı Oda (Twin)</a>
+          <a href="#hesaplayici" class="drawer-link py-3 border-b border-border hover:text-primary" data-i18n="navEstimator">Gece Hesaplayıcı</a>
+          <a href="index.html#konum" class="drawer-link py-3 hover:text-primary" data-i18n="navLocation">Konum</a>
+        </nav>
+      </div>
+      <div class="pt-5 border-t border-border">
+        <a href="tel:+905400181506" class="text-sm font-semibold text-ink tabular-nums">0540 018 15 06</a>
+        <p class="text-xs text-muted mt-1">Demirsubaşı, Şht. Mehmetcik Sk. No:1, 16016 Gemlik / Bursa</p>
+      </div>
+    </div>
+  </div>
+
+  <main id="icerik">
+    <!-- Page Header -->
+    <section class="bg-white border-b border-border py-12 md:py-16">
+      <div class="max-w-6xl mx-auto px-5 sm:px-6 space-y-4">
+        <div class="amber-hairline" aria-hidden="true"></div>
+        <h1 class="font-heading text-3xl sm:text-4xl font-bold text-ink" data-i18n="pageTitle">Odalar ve teknik özellikler</h1>
+        <p class="text-muted max-w-2xl leading-relaxed" data-i18n="pageSubtitle">
+          Rema Houses’ta iki ana oda düzeni sunulur: Çift Kişilik (Double) ve İki Yataklı (Twin). Tüm odalar temel temizlik ve konfor ihtiyaçlarına odaklanır; aşağıdaki hesaplayıcıyla referans fiyat üzerinden tahmini toplamınızı görebilirsiniz.
+        </p>
+      </div>
+    </section>
+
+    <!-- Double Room Detail -->
+    <section id="double" class="py-14 md:py-20 bg-background">
+      <div class="max-w-6xl mx-auto px-5 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+        <div class="lg:col-span-6 space-y-4">
+          <div class="rounded-xl overflow-hidden border border-border bg-white">
+            <img src="assets/images/room-double-tv.jpg" alt="Çift kişilik oda düz ekran TV ve geniş yatak" class="w-full h-72 sm:h-80 object-cover" width="1400" height="933" />
+          </div>
+          <div class="grid grid-cols-2 gap-4">
+            <div class="rounded-xl overflow-hidden border border-border bg-white">
+              <img src="assets/images/room-double-wide.jpg" alt="Geniş çift kişilik oda oturma köşesi" class="w-full h-40 object-cover" loading="lazy" width="1400" height="933" />
+            </div>
+            <div class="rounded-xl overflow-hidden border border-border bg-white">
+              <img src="assets/images/bath-shower.jpg" alt="Siyah çerçeveli duşakabinli özel banyo" class="w-full h-40 object-cover" loading="lazy" width="1400" height="933" />
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 space-y-6">
+          <div>
+            <h2 class="font-heading text-2xl sm:text-3xl font-bold text-ink" data-i18n="doubleName">Çift Kişilik Oda (Double)</h2>
+            <p class="mt-2.5 text-muted leading-relaxed" data-i18n="doubleDetailDesc">
+              Çiftler veya tek kişilik konforlu iş konaklaması arayan misafirler için sade ve ferah çift kişilik oda. Merkezi konum sayesinde Gemlik içi tüm noktalara yürüyerek erişim sağlanır.
+            </p>
+          </div>
+
+          <dl class="divide-y divide-border border-y border-border text-sm">
+            <div class="py-3.5 flex justify-between gap-4">
+              <dt class="text-muted" data-i18n="specCap">Kapasite</dt>
+              <dd class="font-semibold text-ink" data-i18n="specCapVal">En fazla 2 konuk</dd>
+            </div>
+            <div class="py-3.5 flex justify-between gap-4">
+              <dt class="text-muted" data-i18n="specBed">Yatak Düzeni</dt>
+              <dd class="font-semibold text-ink" data-i18n="specBedDouble">1 çift kişilik yatak</dd>
+            </div>
+            <div class="py-3.5 flex justify-between gap-4">
+              <dt class="text-muted" data-i18n="specClimate">İklimlendirme</dt>
+              <dd class="font-semibold text-ink" data-i18n="specClimateVal">Split klima ve radyatör ısıtma</dd>
+            </div>
+            <div class="py-3.5 flex justify-between gap-4">
+              <dt class="text-muted" data-i18n="specMedia">Elektronik & İnternet</dt>
+              <dd class="font-semibold text-ink" data-i18n="specMediaVal">Düz ekran TV, ücretsiz Wi-Fi</dd>
+            </div>
+            <div class="py-3.5 flex justify-between gap-4">
+              <dt class="text-muted" data-i18n="specFridge">Oda İçi Soğutucu</dt>
+              <dd class="font-semibold text-ink" data-i18n="specFridgeVal">Mini buzdolabı</dd>
+            </div>
+            <div class="py-3.5 flex justify-between gap-4">
+              <dt class="text-muted" data-i18n="specBath">Banyo</dt>
+              <dd class="font-semibold text-ink" data-i18n="specBathVal">Siyah çerçeveli duşakabin</dd>
+            </div>
+            <div class="py-3.5 flex justify-between gap-4">
+              <dt class="text-muted" data-i18n="specBoard">Konsept</dt>
+              <dd class="font-semibold text-ink" data-i18n="specBoardVal">Yalnızca oda (kahvaltı yok)</dd>
+            </div>
+          </dl>
+
+          <a href="#hesaplayici" data-select-room="Çift Kişilik Oda (Double)" class="select-room-btn btn-primary inline-flex items-center gap-2 px-5 py-3 rounded-md text-sm font-semibold">
+            <span data-i18n="doubleEstBtn">Bu oda için tahmini tutar hesapla</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Twin Room Detail -->
+    <section id="twin" class="py-14 md:py-20 bg-surface border-y border-border">
+      <div class="max-w-6xl mx-auto px-5 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+        <div class="lg:col-span-6 lg:order-2 space-y-4">
+          <div class="rounded-xl overflow-hidden border border-border bg-white">
+            <img src="assets/images/room-twin.jpg" alt="İki ayrı yataklı twin oda ve split klima" class="w-full h-72 sm:h-80 object-cover" loading="lazy" width="1400" height="933" />
+          </div>
+          <div class="grid grid-cols-2 gap-4">
+            <div class="rounded-xl overflow-hidden border border-border bg-white">
+              <img src="assets/images/detail-amber-led.jpg" alt="Sıcak amber LED aydınlatmalı duvar detayı" class="w-full h-40 object-cover object-bottom" loading="lazy" width="1400" height="2489" />
+            </div>
+            <div class="rounded-xl overflow-hidden border border-border bg-white">
+              <img src="assets/images/hero-amber-double.jpg" alt="Sıcak başucu aydınlatması ve temiz nevresim" class="w-full h-40 object-cover" loading="lazy" width="1400" height="933" />
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 lg:order-1 space-y-6">
+          <div>
+            <h2 class="font-heading text-2xl sm:text-3xl font-bold text-ink" data-i18n="twinName">İki Yataklı Oda (Twin)</h2>
+            <p class="mt-2.5 text-muted leading-relaxed" data-i18n="twinDetailDesc">
+              İki ayrı yatak tercih eden arkadaşlar, aile üyeleri veya iş seyahatindeki ekip arkadaşları için ferah yerleşim. Tüm doğrulanmış temel oda donanımları eksiksiz yer alır.
+            </p>
+          </div>
+
+          <dl class="divide-y divide-border border-y border-border text-sm">
+            <div class="py-3.5 flex justify-between gap-4">
+              <dt class="text-muted" data-i18n="specCap">Kapasite</dt>
+              <dd class="font-semibold text-ink" data-i18n="specCapVal">En fazla 2 konuk</dd>
+            </div>
+            <div class="py-3.5 flex justify-between gap-4">
+              <dt class="text-muted" data-i18n="specBed">Yatak Düzeni</dt>
+              <dd class="font-semibold text-ink" data-i18n="specBedTwin">2 ayrı tek kişilik yatak</dd>
+            </div>
+            <div class="py-3.5 flex justify-between gap-4">
+              <dt class="text-muted" data-i18n="specClimate">İklimlendirme</dt>
+              <dd class="font-semibold text-ink" data-i18n="specClimateVal">Split klima ve radyatör ısıtma</dd>
+            </div>
+            <div class="py-3.5 flex justify-between gap-4">
+              <dt class="text-muted" data-i18n="specMedia">Elektronik & İnternet</dt>
+              <dd class="font-semibold text-ink" data-i18n="specMediaVal">Düz ekran TV, ücretsiz Wi-Fi</dd>
+            </div>
+            <div class="py-3.5 flex justify-between gap-4">
+              <dt class="text-muted" data-i18n="specFridge">Oda İçi Soğutucu</dt>
+              <dd class="font-semibold text-ink" data-i18n="specFridgeVal">Mini buzdolabı</dd>
+            </div>
+            <div class="py-3.5 flex justify-between gap-4">
+              <dt class="text-muted" data-i18n="specBath">Banyo</dt>
+              <dd class="font-semibold text-ink" data-i18n="specBathVal">Siyah çerçeveli duşakabin</dd>
+            </div>
+            <div class="py-3.5 flex justify-between gap-4">
+              <dt class="text-muted" data-i18n="specBoard">Konsept</dt>
+              <dd class="font-semibold text-ink" data-i18n="specBoardVal">Yalnızca oda (kahvaltı yok)</dd>
+            </div>
+          </dl>
+
+          <a href="#hesaplayici" data-select-room="İki Yataklı Oda (Twin)" class="select-room-btn btn-primary inline-flex items-center gap-2 px-5 py-3 rounded-md text-sm font-semibold">
+            <span data-i18n="twinEstBtn">Bu oda için tahmini tutar hesapla</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Night Estimator -->
+    <section id="hesaplayici" class="py-16 md:py-24 bg-white">
+      <div class="max-w-6xl mx-auto px-5 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+        <div class="lg:col-span-5 space-y-4">
+          <div class="amber-hairline" aria-hidden="true"></div>
+          <h2 class="font-heading text-2xl sm:text-3xl font-bold text-ink" data-i18n="estTitle">Konaklama süresi hesaplayıcı</h2>
+          <p class="text-sm sm:text-base text-muted leading-relaxed" data-i18n="estIntro">
+            Seçeceğiniz gece sayısına göre aracı platform referans tutarı üzerinden tahmini konaklama toplamını görün ve tek tıkla Rema Houses WhatsApp hattından güncel doğrudan fiyatı teyit edin.
+          </p>
+
+          <div class="pt-4 border-t border-border space-y-2 text-xs text-muted leading-relaxed">
+            <p class="font-semibold text-ink" data-i18n="refHeading">Doğrulanmış referans fiyat notu</p>
+            <p data-i18n="refNote">
+              21–22 Ocak 2027, 2 konuk arama tarihinde Hotels.com ₺1.838, Wego.com ₺1.863 olarak listelenmiştir. Bu hesaplayıcı yalnızca bilgilendirme amaçlıdır; kesin ücret seçtiğiniz tarihlere göre WhatsApp üzerinden teyit edilir.
+            </p>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 lg:border-l lg:border-border lg:pl-10 space-y-6">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <div>
+              <label for="est-room" class="block text-sm font-medium text-ink mb-1.5" data-i18n="lblRoom">Oda Tipi</label>
+              <select id="est-room" class="w-full px-3.5 py-2.5 rounded-md border border-border bg-background text-ink text-sm focus:border-primary">
+                <option value="Çift Kişilik Oda (Double)">Çift Kişilik Oda (Double)</option>
+                <option value="İki Yataklı Oda (Twin)">İki Yataklı Oda (Twin)</option>
+              </select>
+            </div>
+            <div>
+              <label for="est-guests" class="block text-sm font-medium text-ink mb-1.5" data-i18n="lblGuests">Konuk Sayısı</label>
+              <select id="est-guests" class="w-full px-3.5 py-2.5 rounded-md border border-border bg-background text-ink text-sm focus:border-primary">
+                <option value="1">1</option>
+                <option value="2" selected>2</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <div>
+              <label for="est-checkin" class="block text-sm font-medium text-ink mb-1.5" data-i18n="lblCheckin">Giriş Tarihi</label>
+              <input id="est-checkin" type="date" class="w-full px-3.5 py-2.5 rounded-md border border-border bg-background text-ink text-sm focus:border-primary tabular-nums" />
+            </div>
+            <div>
+              <label for="est-nights" class="block text-sm font-medium text-ink mb-1.5" data-i18n="lblNights">Gece Sayısı</label>
+              <div class="flex items-center border border-border rounded-md bg-background overflow-hidden">
+                <button type="button" id="n-minus" class="px-4 py-2.5 text-ink font-semibold hover:bg-surface transition-colors" aria-label="Gece sayısını azalt">−</button>
+                <input id="est-nights" type="number" min="1" max="30" value="2" class="w-full text-center py-2.5 text-sm font-semibold text-ink bg-background border-x border-border tabular-nums focus:outline-none" />
+                <button type="button" id="n-plus" class="px-4 py-2.5 text-ink font-semibold hover:bg-surface transition-colors" aria-label="Gece sayısını artır">+</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Clean typographic summary (no nested bordered card) -->
+          <div class="pt-5 border-t border-border space-y-3">
+            <div class="flex items-center justify-between text-sm text-muted">
+              <span data-i18n="sumRate">Hotels.com referans gecelik (21–22 Oca 2027)</span>
+              <span class="font-semibold text-ink tabular-nums">₺1.838</span>
+            </div>
+            <div class="flex items-center justify-between text-sm text-muted">
+              <span data-i18n="sumWego">Wego.com referans gecelik (21–22 Oca 2027)</span>
+              <span class="font-medium text-muted tabular-nums">₺1.863</span>
+            </div>
+            <div class="flex items-center justify-between text-sm text-muted">
+              <span data-i18n="sumStay">Tahmini konaklama süresi</span>
+              <span id="out-dates" class="font-medium text-ink tabular-nums">2 gece</span>
+            </div>
+            <div class="pt-3 border-t border-border flex items-baseline justify-between gap-4">
+              <span class="font-heading font-semibold text-ink" data-i18n="sumTotal">Referans toplam (tahmini)</span>
+              <span id="out-total" class="font-heading text-3xl font-bold text-primarydark tabular-nums">₺3.676</span>
+            </div>
+          </div>
+
+          <a id="est-wa-link" href="https://wa.me/905400181506" target="_blank" rel="noopener noreferrer" class="btn-primary w-full inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-md text-sm font-semibold">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+            </svg>
+            <span data-i18n="estWaBtn">Seçili tarih için WhatsApp’tan güncel fiyat sor</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Honesty Notice -->
+    <section class="py-10 bg-surface border-t border-border">
+      <div class="max-w-6xl mx-auto px-5 sm:px-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 text-sm text-muted">
+        <p data-i18n="footerHonesty">
+          Görseller oda tipini temsil eden konsept fotoğraflardır. Tesis yalnızca oda konaklama hizmeti verir (kahvaltı, restoran, havuz ve özel otopark bulunmaz).
+        </p>
+        <a href="index.html#sss" class="font-semibold text-ink hover:text-primarydark whitespace-nowrap" data-i18n="faqBackLink">Tüm sorular (SSS) →</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-ink text-white">
+    <div class="max-w-6xl mx-auto px-5 sm:px-6 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/70">
+      <div class="flex items-center gap-3">
+        <img src="assets/logos/logo-icon.svg" alt="Rema Houses ikon" class="w-7 h-7" width="28" height="28" />
+        <span>Rema Houses · Demirsubaşı, Şht. Mehmetcik Sk. No:1, 16016 Gemlik / Bursa</span>
+      </div>
+      <a href="tel:+905400181506" class="text-white font-semibold hover:underline tabular-nums">0540 018 15 06</a>
+    </div>
+  </footer>
+
+  <!-- Sticky Solid White Mobile Bottom Bar -->
+  <div class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white border-t border-border px-4 py-3 flex items-center justify-between gap-3 shadow-lg">
+    <div>
+      <p class="text-[11px] text-muted leading-none" data-i18n="mobEstLabel">Tahmini (ref.)</p>
+      <p id="mob-out-total" class="font-heading font-bold text-ink text-base tabular-nums">₺3.676</p>
+    </div>
+    <a id="mob-wa-link" href="https://wa.me/905400181506" target="_blank" rel="noopener noreferrer" class="btn-primary inline-flex items-center gap-2 px-5 py-2.5 rounded-md text-sm font-semibold">
+      <span data-i18n="mobWaAsk">WhatsApp’tan Sor</span>
+    </a>
+  </div>
+
+  <script>
+    (function () {
+      const REF_PRICE = 1838; // Hotels.com reference 21-22 Jan 2027, 2 guests
+
+      // Mobile drawer
+      const menuOpen = document.getElementById('menu-open');
+      const menuClose = document.getElementById('menu-close');
+      const drawer = document.getElementById('mobile-drawer');
+      const backdrop = document.getElementById('drawer-backdrop');
+      function setDrawer(open) {
+        drawer.classList.toggle('hidden', !open);
+        menuOpen.setAttribute('aria-expanded', String(open));
+        document.body.style.overflow = open ? 'hidden' : '';
+      }
+      menuOpen.addEventListener('click', () => setDrawer(true));
+      menuClose.addEventListener('click', () => setDrawer(false));
+      backdrop.addEventListener('click', () => setDrawer(false));
+      drawer.querySelectorAll('.drawer-link').forEach((a) => a.addEventListener('click', () => setDrawer(false)));
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !drawer.classList.contains('hidden')) setDrawer(false);
+      });
+
+      // Estimator elements
+      const roomEl = document.getElementById('est-room');
+      const guestsEl = document.getElementById('est-guests');
+      const inEl = document.getElementById('est-checkin');
+      const nightsEl = document.getElementById('est-nights');
+      const outDates = document.getElementById('out-dates');
+      const outTotal = document.getElementById('out-total');
+      const mobTotal = document.getElementById('mob-out-total');
+      const waLink = document.getElementById('est-wa-link');
+      const mobWaLink = document.getElementById('mob-wa-link');
+
+      const today = new Date();
+      const tomorrow = new Date(today);
+      tomorrow.setDate(today.getDate() + 1);
+      const fmtIso = (d) => d.toISOString().split('T')[0];
+      inEl.min = fmtIso(today);
+      inEl.value = fmtIso(tomorrow);
+
+      let currentLang = 'tr';
+
+      function formatTL(num) {
+        return '₺' + num.toLocaleString('tr-TR');
+      }
+
+      function updateEstimator() {
+        let nights = parseInt(nightsEl.value, 10);
+        if (isNaN(nights) || nights < 1) nights = 1;
+        if (nights > 30) nights = 30;
+        nightsEl.value = String(nights);
+
+        const total = nights * REF_PRICE;
+        const formatted = formatTL(total);
+        outTotal.textContent = formatted;
+        mobTotal.textContent = formatted;
+
+        const checkinStr = inEl.value || fmtIso(tomorrow);
+        const start = new Date(checkinStr);
+        const end = new Date(start);
+        end.setDate(start.getDate() + nights);
+        const checkoutStr = fmtIso(end);
+
+        outDates.textContent = currentLang === 'en'
+          ? `${nights} ${nights === 1 ? 'night' : 'nights'} (${checkinStr} → ${checkoutStr})`
+          : `${nights} gece (${checkinStr} → ${checkoutStr})`;
+
+        const msg = [
+          'Merhaba Rema Houses,',
+          'Odalar sayfasındaki hesaplayıcı üzerinden güncel fiyat ve müsaitlik sormak istiyorum:',
+          `Oda Tipi: ${roomEl.value}`,
+          `Konuk Sayısı: ${guestsEl.value}`,
+          `Giriş: ${checkinStr}`,
+          `Çıkış: ${checkoutStr} (${nights} gece)`,
+          `Referans tahmini (Hotels.com 21–22 Oca 2027 bazlı): ${formatted}`
+        ].join('\n');
+
+        const url = `https://wa.me/905400181506?text=${encodeURIComponent(msg)}`;
+        waLink.href = url;
+        mobWaLink.href = url;
+      }
+
+      document.getElementById('n-minus').addEventListener('click', () => {
+        nightsEl.value = String(Math.max(1, (parseInt(nightsEl.value, 10) || 1) - 1));
+        updateEstimator();
+      });
+      document.getElementById('n-plus').addEventListener('click', () => {
+        nightsEl.value = String(Math.min(30, (parseInt(nightsEl.value, 10) || 1) + 1));
+        updateEstimator();
+      });
+      [roomEl, guestsEl, inEl, nightsEl].forEach((el) => el.addEventListener('change', updateEstimator));
+      nightsEl.addEventListener('input', updateEstimator);
+
+      document.querySelectorAll('.select-room-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          roomEl.value = btn.dataset.selectRoom;
+          updateEstimator();
+        });
+      });
+
+      // Language Switcher
+      const i18nEn = {
+        navHome: 'Home',
+        navRooms: 'Rooms',
+        navEstimator: 'Stay Estimator',
+        navReviews: 'Reviews',
+        navLocation: 'Location',
+        navCta: 'Check Availability',
+        pageTitle: 'Rooms & technical details',
+        pageSubtitle: 'Rema Houses offers two straightforward layouts: Double and Twin rooms. Both focus on spotless cleanliness and verified essential amenities. Use the estimator below to preview a reference total.',
+        doubleName: 'Double Room',
+        twinName: 'Twin Room',
+        doubleDetailDesc: 'Calm, spacious layout for couples or solo business travellers. Central location provides easy walking access across Gemlik.',
+        twinDetailDesc: 'Spacious two-single-bed layout for friends, family members or colleagues travelling together, equipped with every confirmed essential.',
+        specCap: 'Capacity',
+        specCapVal: 'Up to 2 guests',
+        specBed: 'Bed Setup',
+        specBedDouble: '1 double bed',
+        specBedTwin: '2 single beds',
+        specClimate: 'Climate Control',
+        specClimateVal: 'Split AC and radiator heating',
+        specMedia: 'Electronics & Wi-Fi',
+        specMediaVal: 'Flat-screen TV, free Wi-Fi',
+        specFridge: 'In-room Cooler',
+        specFridgeVal: 'Mini fridge',
+        specBath: 'Bathroom',
+        specBathVal: 'Black-framed glass shower cabin',
+        specBoard: 'Board Type',
+        specBoardVal: 'Room only (no breakfast)',
+        doubleEstBtn: 'Estimate stay for this room',
+        twinEstBtn: 'Estimate stay for this room',
+        estTitle: 'Stay duration estimator',
+        estIntro: 'Preview an indicative total based on the published OTA reference rate, then message Rema Houses directly on WhatsApp for your exact current rate.',
+        refHeading: 'Verified reference price note',
+        refNote: 'For 21–22 Jan 2027, 2 guests, Hotels.com lists ₺1,838 and Wego.com lists ₺1,863. This tool is indicative only; exact pricing is confirmed directly via WhatsApp for your dates.',
+        lblRoom: 'Room Type',
+        lblGuests: 'Guests',
+        lblCheckin: 'Check-in Date',
+        lblNights: 'Nights',
+        sumRate: 'Hotels.com ref. nightly (21–22 Jan 2027)',
+        sumWego: 'Wego.com ref. nightly (21–22 Jan 2027)',
+        sumStay: 'Estimated duration',
+        sumTotal: 'Reference total (indicative)',
+        estWaBtn: 'Ask current rate on WhatsApp for selected dates',
+        footerHonesty: 'Images are representative concept photos. Room-only stay (no breakfast, restaurant, pool or private parking on site).',
+        faqBackLink: 'All questions (FAQ) →',
+        mobEstLabel: 'Indicative (ref.)',
+        mobWaAsk: 'Ask on WhatsApp',
+      };
+
+      const defaults = {};
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        defaults[el.dataset.i18n] = el.textContent;
+      });
+
+      function applyLang(lang) {
+        currentLang = lang;
+        document.documentElement.lang = lang;
+        document.querySelectorAll('[data-i18n]').forEach((el) => {
+          const k = el.dataset.i18n;
+          el.textContent = lang === 'en' && i18nEn[k] ? i18nEn[k] : defaults[k];
+        });
+        document.querySelectorAll('.lang-btn').forEach((btn) => {
+          const active = btn.dataset.lang === lang;
+          btn.setAttribute('aria-pressed', String(active));
+          btn.classList.toggle('bg-ink', active);
+          btn.classList.toggle('text-white', active);
+          btn.classList.toggle('text-muted', !active);
+        });
+        const mobBtn = document.getElementById('lang-toggle-mobile');
+        if (mobBtn) mobBtn.textContent = lang === 'tr' ? 'EN' : 'TR';
+        updateEstimator();
+      }
+
+      document.querySelectorAll('.lang-btn').forEach((btn) => btn.addEventListener('click', () => applyLang(btn.dataset.lang)));
+      document.getElementById('lang-toggle-mobile').addEventListener('click', () => applyLang(currentLang === 'tr' ? 'en' : 'tr'));
+
+      updateEstimator();
+    })();
+  </script>
+</body>
+</html>

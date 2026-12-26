@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 430 96" role="img" aria-labelledby="coi-mono-title">
+  <title id="coi-mono-title">COi Pizza Gemlik Monokrom Logo</title>
+  <g transform="translate(4, 4)">
+    <rect x="0" y="0" width="88" height="88" rx="12" fill="none" stroke="#F7F3EC" stroke-width="2.2"/>
+    <text x="12" y="49" fill="#F7F3EC" font-family="'DM Sans', system-ui, sans-serif" font-size="31" font-weight="800" letter-spacing="-1">CO</text>
+    <g transform="translate(65, 49) rotate(11)">
+      <rect x="-4" y="-21" width="8" height="21" rx="1.5" fill="#F7F3EC"/>
+      <line x1="-4.5" y1="-13.5" x2="4.5" y2="-13.5" stroke="#141210" stroke-width="1.5"/>
+      <line x1="-4.5" y1="-7" x2="4.5" y2="-7" stroke="#141210" stroke-width="1.5"/>
+      <circle cx="0" cy="-27" r="4.4" fill="#C8232C"/>
+    </g>
+    <path d="M22 65c4.6-3.6 10-4.5 17.5-3.6 4.6.9 8.2 0 11.8-2.7.9 1.8 3.6 2.7 5.5.9-.9 2.7-2.7 4.5-5.5 5.4-2.7 1.8-4.5 3.6-5.4 5.4h-3.6l.9-4.5H30.5l-1.8 4.5h-3.6l1.8-5.4-2.7-1.8-1.8 1.8-.9-2.7c1.8-1.8 3.6-1.8 5.4-.9Z" fill="#C8232C"/>
+  </g>
+  <line x1="112" y1="22" x2="112" y2="74" stroke="#443E38" stroke-width="1.5"/>
+  <text x="130" y="47" fill="#F4F4F2" font-family="'Bitter', Georgia, serif" font-size="28" font-weight="700" letter-spacing="0.3">Pizza · Pitta</text>
+  <text x="131" y="69" fill="#D5CCBE" font-family="'DM Sans', system-ui, sans-serif" font-size="13.5" font-weight="700" letter-spacing="1.6">MAKARNA · A LA CARTE · GEMLİK</text>
+</svg>

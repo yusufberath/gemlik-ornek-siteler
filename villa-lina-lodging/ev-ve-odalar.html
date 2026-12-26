@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="tr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ev ve Odalar · Konaklama Planlayıcısı | Villa Lina Lodging House</title>
+  <meta name="description" content="Villa Lina Lodging House’ta iş seyahati, uzun konaklama ve evcil hayvanlı aile ziyaretleri için planlayıcı, mutfak ekipmanı kontrol listesi ve bahçe kuralları.">
+  <meta name="theme-color" content="#234232">
+
+  <!-- Assigned Google Fonts: Lora + DM Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Lora:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS Play CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ink: 'var(--color-ink)',
+            primary: 'var(--color-primary)',
+            'primary-dark': 'var(--color-primary-dark)',
+            'primary-soft': 'var(--color-primary-soft)',
+            timber: 'var(--color-timber)',
+            'timber-soft': 'var(--color-timber-soft)',
+            mustard: 'var(--color-mustard)',
+            'mustard-soft': 'var(--color-mustard-soft)',
+            background: 'var(--color-background)',
+            surface: 'var(--color-surface)',
+            card: 'var(--color-card)',
+            muted: 'var(--color-muted-foreground)',
+            border: 'var(--color-border)',
+            danger: 'var(--color-danger)',
+            'danger-soft': 'var(--color-danger-soft)'
+          },
+          fontFamily: {
+            heading: ['Lora', 'Georgia', 'serif'],
+            sans: ['DM Sans', 'system-ui', 'sans-serif']
+          },
+          maxWidth: {
+            container: '76rem'
+          }
+        }
+      }
+    };
+  </script>
+
+  <link rel="stylesheet" href="assets/design-tokens.css">
+  <link rel="icon" type="image/svg+xml" href="assets/logos/logo-icon.svg">
+</head>
+<body class="bg-background text-ink font-sans pb-20 md:pb-0">
+
+  <!-- Header -->
+  <header class="sticky top-0 z-40 bg-background border-b border-border">
+    <div class="max-w-container mx-auto px-5 sm:px-8 h-[4.75rem] flex items-center justify-between gap-4">
+      <a href="index.html" class="flex items-center shrink-0" aria-label="Villa Lina Lodging House Ana Sayfa">
+        <img src="assets/logos/logo-full-horizontal.svg" alt="Villa Lina Lodging House · Gemlik" class="h-11 sm:h-12 w-auto">
+      </a>
+
+      <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-ink" aria-label="Ana menü">
+        <a href="index.html" class="hover:text-primary transition-colors">Ana Sayfa</a>
+        <a href="#planlayici" class="hover:text-primary transition-colors">Konaklama Planlayıcısı</a>
+        <a href="#mutfak-standardi" class="hover:text-primary transition-colors">Mutfak Kontrol Listesi</a>
+        <a href="#kurallar" class="hover:text-primary transition-colors">Bahçe ve Ev Kuralları</a>
+      </nav>
+
+      <div class="hidden md:flex items-center gap-3">
+        <a href="index.html#talep" class="inline-flex items-center gap-2 bg-primary hover:bg-primary-dark text-white text-sm font-medium px-4 py-2.5 rounded-full transition-colors">
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+          </svg>
+          <span>Tarih Sor</span>
+        </a>
+      </div>
+
+      <button type="button" id="mobileMenuBtn" class="lg:hidden p-2 rounded-md border border-border bg-card text-ink" aria-expanded="false" aria-controls="mobileDrawer" aria-label="Menüyü aç">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/>
+        </svg>
+      </button>
+    </div>
+
+    <div id="mobileDrawer" class="hidden lg:hidden border-t border-border bg-card">
+      <nav class="px-5 py-4 flex flex-col gap-1 text-base font-medium text-ink" aria-label="Mobil menü">
+        <a href="index.html" class="py-2.5 border-b border-border">Ana Sayfa</a>
+        <a href="#planlayici" class="py-2.5 border-b border-border">Konaklama Planlayıcısı</a>
+        <a href="#mutfak-standardi" class="py-2.5 border-b border-border">Mutfak Kontrol Listesi</a>
+        <a href="#kurallar" class="py-2.5 border-b border-border">Bahçe ve Ev Kuralları</a>
+        <a href="index.html#talep" class="py-2.5 text-primary">WhatsApp ile Tarih Sor</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Page Intro (upright Lora, no eyebrow, no italic) -->
+    <section class="bg-background pt-12 pb-14 sm:pt-16 sm:pb-20 border-b border-border">
+      <div class="max-w-container mx-auto px-5 sm:px-8">
+        <nav class="text-xs text-muted mb-6 flex items-center gap-2" aria-label="İçerik yolu">
+          <a href="index.html" class="hover:text-primary underline underline-offset-4">Ana Sayfa</a>
+          <span>/</span>
+          <span class="text-ink">Ev ve Odalar</span>
+        </nav>
+
+        <div class="grid lg:grid-cols-12 gap-10 items-center">
+          <div class="lg:col-span-7 space-y-5">
+            <h1 class="font-heading text-4xl sm:text-5xl font-medium text-ink leading-[1.13]">
+              Ev düzeni, oda rehberi ve konaklama planlayıcısı.
+            </h1>
+            <p class="text-base sm:text-lg text-muted leading-relaxed max-w-2xl">
+              İş seyahati, uzun süreli konaklama veya evcil dostunuzla yapacağınız Gemlik ziyareti için Villa Lina Lodging House’un neleri sunduğunu — ve önceden bilmeniz gereken açık sınırları — tek ekranda planlayın.
+            </p>
+            <div class="flex flex-wrap gap-3 text-xs font-medium text-ink pt-1">
+              <span class="bg-primary-soft text-primary px-3.5 py-1.5 rounded-full">Tüm odalarda mutfak</span>
+              <span class="bg-primary-soft text-primary px-3.5 py-1.5 rounded-full">Ücretsiz park alanı</span>
+              <span class="bg-primary-soft text-primary px-3.5 py-1.5 rounded-full">Evcil hayvan kabul edilir</span>
+              <span class="bg-primary-soft text-primary px-3.5 py-1.5 rounded-full">Engelli erişimine uygun</span>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5">
+            <div class="overflow-hidden rounded-2xl border border-border bg-surface">
+              <img src="assets/images/bedroom-rattan.jpg" alt="Hasır başlıklı yatak ve sakin yeşil duvarlı oda" class="w-full aspect-[4/3] object-cover" width="1400" height="2100">
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Stay Planner -->
+    <section id="planlayici" class="bg-surface py-16 sm:py-24 border-b border-border">
+      <div class="max-w-container mx-auto px-5 sm:px-8">
+        <div class="max-w-2xl mb-10 space-y-3">
+          <h2 class="font-heading text-3xl sm:text-4xl font-medium text-ink">
+            Konaklama tipinize göre planınızı hazırlayın.
+          </h2>
+          <p class="text-base text-muted leading-relaxed">
+            Aşağıdan ziyaret amacınızı ve gece sayısını seçin; size uygun ev imkanlarını, hatırlatmaları ve doğrudan Batuhan Bey’e gönderilecek WhatsApp mesajını oluşturalım.
+          </p>
+        </div>
+
+        <!-- Tabs -->
+        <div class="flex flex-wrap gap-2 pb-6 border-b border-border" role="tablist" aria-label="Konaklama profili">
+          <button type="button" role="tab" aria-selected="true" data-profile="business" class="profile-tab px-5 py-2.5 rounded-full text-sm font-medium bg-primary text-white transition-colors">
+            İş Seyahati
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-profile="extended" class="profile-tab px-5 py-2.5 rounded-full text-sm font-medium bg-card border border-border text-ink hover:border-ink transition-colors">
+            Uzun Konaklama
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-profile="pet" class="profile-tab px-5 py-2.5 rounded-full text-sm font-medium bg-card border border-border text-ink hover:border-ink transition-colors">
+            Evcil Hayvanlı Aile
+          </button>
+        </div>
+
+        <div class="grid lg:grid-cols-12 gap-10 pt-8 items-start">
+          <!-- Left: Dynamic guidance (clean typographic dividers, NO nested boxes) -->
+          <div class="lg:col-span-7 space-y-6">
+            <div>
+              <h3 id="profileHeading" class="font-heading text-2xl sm:text-3xl font-medium text-ink"></h3>
+              <p id="profileDesc" class="text-base text-muted leading-relaxed mt-2"></p>
+            </div>
+
+            <div class="divide-y divide-border border-t border-b border-border">
+              <div class="py-4">
+                <div class="text-xs font-semibold uppercase tracking-wider text-primary mb-2">Öne Çıkan Teyitli İmkanlar</div>
+                <ul id="profileHighlights" class="space-y-2 text-sm text-ink"></ul>
+              </div>
+              <div class="py-4">
+                <div class="text-xs font-semibold uppercase tracking-wider text-timber mb-2">Planlarken Unutmayın (Açık Bilgi)</div>
+                <ul id="profileReminders" class="space-y-2 text-sm text-muted"></ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Interactive Duration & WhatsApp Draft Builder -->
+          <div class="lg:col-span-5">
+            <div class="bg-card border border-border rounded-2xl p-6 sm:p-7 space-y-5">
+              <h3 class="font-heading text-xl font-medium text-ink">Hızlı WhatsApp Özeti</h3>
+
+              <div>
+                <div class="flex items-center justify-between text-sm mb-2">
+                  <label for="nightRange" class="font-medium text-ink">Planlanan Süre</label>
+                  <span id="nightValue" class="font-semibold text-primary">3 gece</span>
+                </div>
+                <input id="nightRange" type="range" min="1" max="30" value="3" class="w-full accent-primary cursor-pointer">
+                <div class="flex justify-between text-xs text-muted mt-1">
+                  <span>1 gece</span>
+                  <span>1 hafta</span>
+                  <span>30 gece</span>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-2 gap-4">
+                <div>
+                  <label for="plannerGuests" class="block text-sm font-medium text-ink mb-1.5">Kişi Sayısı</label>
+                  <select id="plannerGuests" class="w-full px-3 py-2 rounded-lg border border-border bg-background text-ink text-sm">
+                    <option value="1">1 kişi</option>
+                    <option value="2" selected>2 kişi</option>
+                    <option value="3">3 kişi</option>
+                    <option value="4">4 kişi</option>
+                    <option value="5+">5+ kişi</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="plannerDate" class="block text-sm font-medium text-ink mb-1.5">Tahmini Giriş</label>
+                  <input id="plannerDate" type="date" class="w-full px-3 py-2 rounded-lg border border-border bg-background text-ink text-sm">
+                </div>
+              </div>
+
+              <div class="pt-3 border-t border-border space-y-2">
+                <div class="text-xs text-muted">Oluşturulan mesaj taslağı:</div>
+                <p id="messagePreview" class="text-xs text-ink leading-relaxed bg-background p-3 rounded-lg whitespace-pre-line"></p>
+              </div>
+
+              <a id="plannerWaBtn" href="#" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2 bg-primary hover:bg-primary-dark text-white font-medium text-sm py-3 px-5 rounded-full transition-colors">
+                <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+                </svg>
+                <span>Bu Planı WhatsApp’ta Gönder</span>
+              </a>
+
+              <p class="text-xs text-muted leading-relaxed">
+                Güncel fiyatlar sabit değildir; seçtiğiniz tarihe ve kalış süresine göre doğrudan Batuhan Bey tarafından paylaşılır.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Kitchen Equipment Checklist & Care Routine (Addressing the 1★ review gracefully) -->
+    <section id="mutfak-standardi" class="bg-background py-16 sm:py-24 border-b border-border">
+      <div class="max-w-container mx-auto px-5 sm:px-8">
+        <div class="grid lg:grid-cols-12 gap-12 items-start">
+          <div class="lg:col-span-5 space-y-5">
+            <h2 class="font-heading text-3xl sm:text-4xl font-medium text-ink leading-tight">
+              Giriş öncesi mutfak ekipmanı kontrol listesi.
+            </h2>
+            <p class="text-base text-muted leading-relaxed">
+              Tüm odalarımızda mutfak yer alıyor. Geçmişte bir misafirimizin paylaştığı mutfak eşyaları ve bulaşık makinesi geri bildirimini ciddiyetle ele alarak giriş öncesi düzenli bir kontrol ve bakım standardı uyguluyoruz.
+            </p>
+            <div class="overflow-hidden rounded-2xl border border-border bg-surface">
+              <img src="assets/images/kitchen-bright.jpg" alt="Temiz ve aydınlık mutfak tezgahı" class="w-full aspect-[4/3] object-cover" loading="lazy" width="1400" height="839">
+            </div>
+          </div>
+
+          <div class="lg:col-span-7">
+            <div class="divide-y divide-border border-t border-b border-border">
+              <div class="py-5 flex items-start gap-4">
+                <span class="mt-0.5 w-7 h-7 rounded-full bg-primary-soft text-primary flex items-center justify-center shrink-0">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                </span>
+                <div>
+                  <h3 class="font-medium text-ink">Temel mutfak gereçleri sayımı</h3>
+                  <p class="text-sm text-muted mt-1 leading-relaxed">Tabak, bardak, çatal-bıçak, tencere ve tava takımları her girişten önce eksiklik ve yıpranma açısından gözden geçirilir.</p>
+                </div>
+              </div>
+
+              <div class="py-5 flex items-start gap-4">
+                <span class="mt-0.5 w-7 h-7 rounded-full bg-primary-soft text-primary flex items-center justify-center shrink-0">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                </span>
+                <div>
+                  <h3 class="font-medium text-ink">Beyaz eşya &amp; bulaşık makinesi çalışma testi</h3>
+                  <p class="text-sm text-muted mt-1 leading-relaxed">Birimdeki bulaşık makinesi ve ocak gibi donanımların çalışır durumda olduğu kontrol edilir; arıza varsa konaklama öncesinde bilgilendirme yapılır.</p>
+                </div>
+              </div>
+
+              <div class="py-5 flex items-start gap-4">
+                <span class="mt-0.5 w-7 h-7 rounded-full bg-primary-soft text-primary flex items-center justify-center shrink-0">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                </span>
+                <div>
+                  <h3 class="font-medium text-ink">Hijyen ve yüzey temizliği kontrolü</h3>
+                  <p class="text-sm text-muted mt-1 leading-relaxed">Mutfak tezgahı, evye, dolap içleri, banyo ve uyku alanları giriş saati 14:00 öncesinde yeniden havalandırılıp temizlenir.</p>
+                </div>
+              </div>
+
+              <div class="py-5 flex items-start gap-4">
+                <span class="mt-0.5 w-7 h-7 rounded-full bg-primary-soft text-primary flex items-center justify-center shrink-0">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                </span>
+                <div>
+                  <h3 class="font-medium text-ink">Anlık çözüm hattı</h3>
+                  <p class="text-sm text-muted mt-1 leading-relaxed">Konaklamanız sırasında eksik ya da çalışmayan bir eşya fark ederseniz doğrudan Batuhan Bey’e (0542 428 10 57) iletebilirsiniz.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- House, Garden & Pet Rules -->
+    <section id="kurallar" class="bg-surface py-16 sm:py-24">
+      <div class="max-w-container mx-auto px-5 sm:px-8">
+        <div class="grid lg:grid-cols-12 gap-12 items-start">
+          <div class="lg:col-span-7 space-y-8">
+            <div class="space-y-3">
+              <h2 class="font-heading text-3xl sm:text-4xl font-medium text-ink leading-tight">
+                Mutfak, bahçe ve evcil hayvan kuralları.
+              </h2>
+              <p class="text-base text-muted leading-relaxed">
+                Mahalle içinde, sakin ve rahat bir konaklama deneyimi için temel kurallarımızı özetledik.
+              </p>
+            </div>
+
+            <div class="grid sm:grid-cols-2 gap-x-10 gap-y-6">
+              <div class="pt-4 border-t border-border space-y-1.5">
+                <h3 class="font-heading text-lg font-medium text-ink">Giriş ve Çıkış</h3>
+                <p class="text-sm text-muted leading-relaxed">Giriş saati <strong>14:00</strong>, çıkış saati <strong>12:00</strong>. Farklı saat taleplerini en az bir gün önceden iletebilirsiniz.</p>
+              </div>
+
+              <div class="pt-4 border-t border-border space-y-1.5">
+                <h3 class="font-heading text-lg font-medium text-ink">Bahçe ve Avlu</h3>
+                <p class="text-sm text-muted leading-relaxed">Meyve ağaçlı avlu ortak dinlenme alanıdır. Mahalle düzenine özen gösterilerek keyifle kullanılabilir.</p>
+              </div>
+
+              <div class="pt-4 border-t border-border space-y-1.5">
+                <h3 class="font-heading text-lg font-medium text-ink">Evcil Hayvan Politikası</h3>
+                <p class="text-sm text-muted leading-relaxed">Evcil hayvan kabul edilir. Dostunuzun cinsi, sayısı ve bahçe kullanımı hakkında giriş öncesinde kısa bilgi paylaşmanızı rica ederiz.</p>
+              </div>
+
+              <div class="pt-4 border-t border-border space-y-1.5">
+                <h3 class="font-heading text-lg font-medium text-ink">Sigara Politikası</h3>
+                <p class="text-sm text-muted leading-relaxed">İşletmemiz “sigara içilmez” tesisi değildir. Koku hassasiyetiniz varsa rezervasyon öncesi Batuhan Bey ile teyitleşiniz.</p>
+              </div>
+
+              <div class="pt-4 border-t border-border space-y-1.5">
+                <h3 class="font-heading text-lg font-medium text-ink">Klima &amp; Kahvaltı Notu</h3>
+                <p class="text-sm text-muted leading-relaxed">Tesisimizde klima, kahvaltı servisi, havuz, spor salonu ve havaalanı transferi bulunmamaktadır.</p>
+              </div>
+
+              <div class="pt-4 border-t border-border space-y-1.5">
+                <h3 class="font-heading text-lg font-medium text-ink">Park &amp; Erişim</h3>
+                <p class="text-sm text-muted leading-relaxed">Ücretsiz park alanı ve engellilere uygun erişim imkanı tüm misafirlerimiz için mevcuttur.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 grid gap-5">
+            <figure class="overflow-hidden rounded-2xl border border-border bg-card">
+              <img src="assets/images/pet-friendly.jpg" alt="Evde koltukta dinlenen köpek" class="w-full aspect-[16/10] object-cover" loading="lazy" width="1400" height="933">
+            </figure>
+            <figure class="overflow-hidden rounded-2xl border border-border bg-card">
+              <img src="assets/images/olive-courtyard.jpg" alt="Meyve ağaçlı bahçe ve oturma alanı" class="w-full aspect-[16/10] object-cover" loading="lazy" width="1400" height="2100">
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-primary-dark text-white">
+    <div class="max-w-container mx-auto px-5 sm:px-8 py-12 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+      <div class="flex items-center gap-3">
+        <img src="assets/logos/logo-icon.svg" alt="Villa Lina Lodging House" class="w-10 h-10 rounded-full">
+        <div>
+          <div class="font-heading text-lg">VILLA LINA LODGING HOUSE</div>
+          <div class="text-xs text-white/75">Hisar, Dişbudak Sokak no:12, 16600 Gemlik / Bursa</div>
+        </div>
+      </div>
+      <div class="flex flex-wrap items-center gap-5 text-sm text-white/85">
+        <a href="index.html" class="hover:text-white underline underline-offset-4">Ana Sayfa</a>
+        <a href="tel:+905424281057" class="hover:text-white underline underline-offset-4">0542 428 10 57</a>
+        <a href="https://maps.app.goo.gl/9jp6w7ErvYudmcyw9" target="_blank" rel="noopener noreferrer" class="hover:text-white underline underline-offset-4">Google Haritalar</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Fixed bottom mobile CTA bar (SOLID bg-white) -->
+  <div class="fixed bottom-0 inset-x-0 z-40 md:hidden bg-white border-t border-border px-4 py-2.5 flex items-center gap-3">
+    <a href="tel:+905424281057" class="flex-1 inline-flex items-center justify-center gap-2 border border-border bg-white text-ink font-medium text-sm py-2.5 rounded-full">
+      <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+      </svg>
+      <span>Ara</span>
+    </a>
+    <a href="https://wa.me/905424281057?text=Merhaba%20Batuhan%20Bey%2C%20Villa%20Lina%20Lodging%20House%20hakk%C4%B1nda%20bilgi%20alabilir%20miyim%3F" target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-2 bg-primary text-white font-medium text-sm py-2.5 rounded-full">
+      <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+      </svg>
+      <span>WhatsApp</span>
+    </a>
+  </div>
+
+  <script>
+    (function () {
+      // Mobile drawer
+      const menuBtn = document.getElementById('mobileMenuBtn');
+      const drawer = document.getElementById('mobileDrawer');
+      if (menuBtn && drawer) {
+        menuBtn.addEventListener('click', () => {
+          const isOpen = !drawer.classList.contains('hidden');
+          drawer.classList.toggle('hidden');
+          menuBtn.setAttribute('aria-expanded', String(!isOpen));
+        });
+      }
+
+      const profiles = {
+        business: {
+          label: 'İş seyahati',
+          heading: 'Gemlik iş seyahatleri için düzenli ve merkezi üs.',
+          desc: 'Misafir yorumlarımızda özellikle iş seyahati yapanların merkezi konumu, sakin bahçeyi ve Batuhan Bey’in ilgisini öne çıkardığını görüyoruz.',
+          highlights: [
+            'Ücretsiz Wi-Fi ile akşamları e-posta ve uzaktan çalışma imkanı',
+            'Ücretsiz park alanı sayesinde araçla doğrudan tesise varış',
+            'Tüm odalarda mutfak ve çamaşır yıkama hizmeti ile esnek tempo'
+          ],
+          reminders: [
+            'Kahvaltı servisi sunulmaz; kendi kahvaltınızı mutfakta hazırlayabilirsiniz.',
+            'Odada klima bulunmamaktadır; sıcak yaz günleri için bunu dikkate alınız.',
+            'Havaalanı transferi yoktur.'
+          ]
+        },
+        extended: {
+          label: 'Uzun süreli konaklama',
+          heading: 'Haftalık ve çok günlük konaklamalar için ev düzeni.',
+          desc: 'Otel odası yerine mutfaklı ve bahçeli bir yaşam alanı arayanlar için çamaşır yıkama desteği ve ücretsiz otopark önemli kolaylık sağlar.',
+          highlights: [
+            'Tüm birimlerde mutfak — dışarıda yeme zorunluluğu olmadan günlük düzen',
+            'Çamaşır yıkama hizmeti ile bavul yükünü azaltma',
+            'Giriş öncesi mutfak ekipmanı ve beyaz eşya kontrol listesi'
+          ],
+          reminders: [
+            'Havuz ve spor salonu bulunmamaktadır.',
+            'Uzun konaklamalar için özel fiyat koşullarını doğrudan WhatsApp üzerinden teyit edebilirsiniz.',
+            'Sigara içilebilen tesistir; koku hassasiyetiniz varsa önceden belirtiniz.'
+          ]
+        },
+        pet: {
+          label: 'Evcil hayvanlı aile konaklaması',
+          heading: 'Evcil dostlarınızla aynı çatı altında, bahçeli konaklama.',
+          desc: 'Gemlik’te evcil hayvan kabul eden ve aynı zamanda engellilere uygun erişim ile ücretsiz park alanı sunan nadir 4,8 puanlı konaklama evlerinden biridir.',
+          highlights: [
+            'Evcil hayvan kabul edilir (kedi veya köpek için giriş öncesi kısa bilgi yeterlidir)',
+            'Engellilere uygun erişim ve ücretsiz park alanı',
+            'Meyve ağaçlı bahçede açık hava molası'
+          ],
+          reminders: [
+            'Kahvaltı servisi ve havuz bulunmamaktadır.',
+            'Odada klima yoktur; özellikle yaz tatili planlarken göz önünde bulundurunuz.',
+            'Evcil dostunuzun cinsi ve sayısını WhatsApp mesajına eklemeniz hazırlık için yardımcı olur.'
+          ]
+        }
+      };
+
+      let activeProfile = 'business';
+      const tabs = document.querySelectorAll('.profile-tab');
+      const headingEl = document.getElementById('profileHeading');
+      const descEl = document.getElementById('profileDesc');
+      const hlEl = document.getElementById('profileHighlights');
+      const remEl = document.getElementById('profileReminders');
+      const nightRange = document.getElementById('nightRange');
+      const nightValue = document.getElementById('nightValue');
+      const guestsEl = document.getElementById('plannerGuests');
+      const dateEl = document.getElementById('plannerDate');
+      const previewEl = document.getElementById('messagePreview');
+      const waBtn = document.getElementById('plannerWaBtn');
+
+      const tomorrow = new Date();
+      tomorrow.setDate(tomorrow.getDate() + 1);
+      dateEl.value = tomorrow.toISOString().split('T')[0];
+
+      function renderProfile() {
+        const p = profiles[activeProfile];
+        headingEl.textContent = p.heading;
+        descEl.textContent = p.desc;
+        hlEl.innerHTML = p.highlights.map(item =>
+          `<li class="flex items-start gap-2.5"><svg class="w-4 h-4 text-primary shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>${item}</span></li>`
+        ).join('');
+        remEl.innerHTML = p.reminders.map(item =>
+          `<li class="flex items-start gap-2.5"><svg class="w-4 h-4 text-timber shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg><span>${item}</span></li>`
+        ).join('');
+
+        tabs.forEach(btn => {
+          const isAct = btn.getAttribute('data-profile') === activeProfile;
+          btn.setAttribute('aria-selected', String(isAct));
+          btn.className = isAct
+            ? 'profile-tab px-5 py-2.5 rounded-full text-sm font-medium bg-primary text-white transition-colors'
+            : 'profile-tab px-5 py-2.5 rounded-full text-sm font-medium bg-card border border-border text-ink hover:border-ink transition-colors';
+        });
+        updatePreview();
+      }
+
+      function updatePreview() {
+        const p = profiles[activeProfile];
+        const nights = nightRange.value;
+        nightValue.textContent = `${nights} gece`;
+        const guests = guestsEl.value;
+        const startDate = dateEl.value || 'Belirtilmedi';
+
+        const extraLine = activeProfile === 'pet'
+          ? '\nEvcil hayvanımızla birlikte konaklayacağız.'
+          : (activeProfile === 'extended' ? '\nUzun süreli konaklama için uygun fiyat bilgisi alabilir miyim?' : '');
+
+        const text = `Merhaba Batuhan Bey,\nVilla Lina Lodging House için ${p.label} planlıyorum.\nTahmini giriş (14:00): ${startDate}\nSüre: ${nights} gece · ${guests} kişi${extraLine}\nMüsaitlik ve güncel fiyat bilgisi paylaşabilir misiniz?`;
+        previewEl.textContent = text;
+        waBtn.href = `https://wa.me/905424281057?text=${encodeURIComponent(text)}`;
+      }
+
+      tabs.forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeProfile = btn.getAttribute('data-profile');
+          renderProfile();
+        });
+      });
+      nightRange.addEventListener('input', updatePreview);
+      guestsEl.addEventListener('change', updatePreview);
+      dateEl.addEventListener('change', updatePreview);
+
+      renderProfile();
+    })();
+  </script>
+</body>
+</html>

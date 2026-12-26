@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Teknik Analiz &amp; Teklif Sunumu — Coi Pizza Gemlik</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bitter:wght@600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../design-tokens.css">
+  <link rel="stylesheet" href="../../css/slide-animations.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { background: var(--slide-bg); color: var(--slide-text); font-family: var(--typography-font-body); overflow: hidden; min-height: 100vh; }
+    .progress-bar { position: fixed; top: 0; left: 0; height: 4px; background: var(--color-primary); transition: width var(--duration-slow) ease; z-index: 1000; }
+    .slide-deck { position: relative; width: 100vw; height: 100vh; overflow: hidden; }
+    @media (min-width: 769px) { .slide-deck { max-width: calc(100vh * 16 / 9); max-height: calc(100vw * 9 / 16); margin: auto; position: absolute; inset: 0; } }
+    .slide { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 48px 60px 84px; opacity: 0; visibility: hidden; transition: opacity var(--duration-slow) ease; background: var(--slide-bg); overflow: hidden; }
+    .slide.active { opacity: 1; visibility: visible; }
+    .bg-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.25; }
+    .bg-ov { position: absolute; inset: 0; background: var(--slide-overlay-dark); }
+    .content { position: relative; z-index: 2; width: 100%; max-width: 1120px; display: flex; flex-direction: column; align-items: center; gap: 20px; }
+
+    h1, h2, h3 { font-family: var(--typography-font-heading); color: var(--slide-text); }
+    .hero-title { font-size: clamp(36px, 5.2vw, 64px); line-height: 1.04; color: var(--slide-text); }
+    .hero-title span { color: var(--color-primary); }
+    .heading { font-size: clamp(28px, 3.6vw, 44px); line-height: 1.1; }
+    .lead { font-size: clamp(14px, 1.4vw, 18px); line-height: 1.55; color: var(--slide-text-muted); max-width: 760px; }
+
+    .grid-2 { width: 100%; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; text-align: left; align-items: stretch; }
+    .grid-3 { width: 100%; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; text-align: left; }
+    .panel { background: var(--slide-surface); border: 1px solid var(--slide-border); border-radius: var(--radius-xl); padding: 22px; display: flex; flex-direction: column; gap: 10px; }
+    .panel-red { background: var(--slide-red-tint); border: 1px solid var(--color-primary); }
+    .panel-basil { background: var(--slide-basil-tint); border: 1px solid var(--color-basil); }
+    .panel-highlight { background: var(--slide-surface-elevated); border: 2px solid var(--color-primary); transform: scale(1.03); }
+
+    .stat { font-family: var(--typography-font-heading); font-size: clamp(34px, 4vw, 52px); font-weight: 700; color: var(--color-primary); line-height: 1; }
+    .price { font-family: var(--typography-font-heading); font-size: clamp(28px, 3vw, 40px); font-weight: 700; color: var(--slide-text); }
+    .list { list-style: none; display: flex; flex-direction: column; gap: 7px; font-size: 13.5px; color: var(--slide-text); line-height: 1.45; }
+    .list li::before { content: "• "; color: var(--color-primary); font-weight: 700; }
+    .small { font-size: 12.5px; color: var(--slide-text-muted); line-height: 1.45; }
+    .chart-box { width: 100%; height: clamp(220px, 36vh, 300px); background: var(--slide-surface); border: 1px solid var(--slide-border); border-radius: var(--radius-xl); padding: 14px; }
+    .shot { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: var(--radius-lg); border: 1px solid var(--slide-border); }
+    .logo-mark { width: 68px; height: 68px; border-radius: var(--radius-lg); }
+
+    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 4px; }
+    .cta { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 0 26px; border-radius: var(--radius-md); background: var(--color-primary); color: var(--color-on-primary); font-size: 14px; font-weight: 700; text-decoration: none; }
+    .cta-ghost { background: var(--slide-surface-elevated); color: var(--slide-text); border: 1px solid var(--slide-border); }
+
+    .nav-controls { position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 14px; z-index: 1000; background: var(--slide-surface); border: 1px solid var(--slide-border); padding: 7px 16px; border-radius: var(--radius-full); }
+    .nav-btn { width: 36px; height: 36px; border-radius: var(--radius-full); border: 1px solid var(--slide-border); background: var(--slide-surface-elevated); color: var(--slide-text); font-size: 15px; cursor: pointer; }
+    .nav-btn:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 2px; }
+    .counter { font-size: 12.5px; font-weight: 700; color: var(--slide-text-muted); min-width: 56px; text-align: center; }
+    .corner { position: fixed; top: 14px; right: 22px; z-index: 900; font-size: 12px; font-weight: 700; color: var(--slide-text); text-decoration: none; padding: 6px 14px; border-radius: var(--radius-full); border: 1px solid var(--slide-border); background: var(--slide-surface); }
+
+    @media (max-width: 768px) {
+      .slide { padding: 54px 18px 80px; overflow-y: auto; justify-content: flex-start; }
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+      .panel-highlight { transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="progress-bar" id="progressBar"></div>
+  <a href="../../../index.html" class="corner">Canlı demoyu aç</a>
+
+  <div class="slide-deck">
+    <!-- 1 -->
+    <section class="slide active" aria-label="Kapak">
+      <img src="../../images/hero-woodfired-pizza.jpg" alt="" class="bg-photo">
+      <div class="bg-ov"></div>
+      <div class="content animate-fade-up">
+        <img src="../../logos/logo-icon.svg" alt="COi" class="logo-mark">
+        <h1 class="hero-title">coi.com.tr boş açılıyor.<br><span>Gemlik’e yakışan dönüşüm.</span></h1>
+        <p class="lead">Coi Pizza Gemlik için teknik denetim, Restaurant/Menu/FAQPage JSON-LD şemaları, dükkân mimarisine uyumlu yeni site ve QR menü teklifi.</p>
+        <div class="cta-row">
+          <a href="../../../index.html" class="cta">Yeni site demosunu gör</a>
+          <a href="../../../menu.html" class="cta cta-ghost">QR menü</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2 -->
+    <section class="slide" aria-label="Teknik Denetim">
+      <div class="content">
+        <h2 class="heading">Mevcut coi.com.tr denetim özeti</h2>
+        <div class="grid-3 animate-stagger">
+          <div class="panel panel-red"><p class="stat">0 B</p><h3>Boş beyaz ekran</h3><p class="small">Apache sunucusu <strong>HTTP 200 OK</strong> ile <strong>Content-Length: 0</strong> boş HTML dönüyor (Google açısından Soft 404).</p></div>
+          <div class="panel panel-red"><p class="stat">0</p><h3>JSON-LD / Şema</h3><p class="small">Restaurant, Menu, FAQPage, title, meta description, canonical ve Open Graph etiketlerinin tamamı eksik.</p></div>
+          <div class="panel"><p class="stat">HTTP</p><h3>SSL yönlendirmesi yok</h3><p class="small">Google Haritalar linki <strong>http://www.coi.com.tr/</strong> — HTTPS’e otomatik 301 yönlendirmesi yapılmıyor.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3 -->
+    <section class="slide" aria-label="Google Yorum Analizi">
+      <div class="content">
+        <h2 class="heading">277 Google yorumunun anlattığı fırsat</h2>
+        <div class="grid-2 animate-stagger">
+          <div class="chart-box"><canvas id="ratingChart" aria-label="Google yorum dağılımı grafiği"></canvas></div>
+          <div class="panel panel-basil">
+            <p class="stat">4,5 / 5</p>
+            <p class="small"><strong>204 adet 5★, 46 adet 4★</strong> — %90,2 memnuniyet oranı.</p>
+            <ul class="list">
+              <li>Misafirler çıtır hamuru ve kaliteli malzemeyi çok övüyor.</li>
+              <li>Ancak fiyat (~580 TL) ve değer gerekçesi dijitalde anlatılmadığı için <em>“mekân hoş ama boş”</em> algısı oluşabiliyor.</li>
+              <li>Google galerisine alakasız işletme fotoğrafları karışmış.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4 -->
+    <section class="slide" aria-label="Şema ve QR Menü Etkisi">
+      <div class="content">
+        <h2 class="heading">Yeni sitede kurulan teknik katman</h2>
+        <div class="grid-3 animate-stagger">
+          <div class="panel"><h3>Restaurant Schema</h3><p class="small">Doğru adres, koordinat (40.4280, 29.1552), Pzt–Cum 11:00–22:00 / Cmt–Paz 11:30–22:00 saatleri ve erişilebilirlik bilgileri.</p></div>
+          <div class="panel"><h3>Menu &amp; Vejetaryen</h3><p class="small">Pizza, Pitta (100 gr), Makarna ve Vejetaryen seçenekleri arama motorlarına yapısal veriyle tanımlı.</p></div>
+          <div class="panel"><h3>FAQPage &amp; Open Graph</h3><p class="small">Sık sorulan sorular zengin sonuç şemasıyla ve WhatsApp/Instagram paylaşım kartlarıyla tam uyumlu.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5 -->
+    <section class="slide" aria-label="Canlı Demo">
+      <div class="content">
+        <h2 class="heading">Dükkânın mimarisine uyumlu yeni vitrin</h2>
+        <div class="grid-2 animate-stagger">
+          <div class="grid-2">
+            <img src="../../images/bistro-interior.jpg" alt="Karo zemin ve tuğla duvar atmosferi" class="shot">
+            <img src="../../images/fettuccine-alfredo.jpg" alt="Fettuccine Alfredo" class="shot">
+          </div>
+          <div class="panel">
+            <h3>Fiziksel kimlikten dijital dile</h3>
+            <ul class="list">
+              <li>Bistro siyahı, Pomodoro kırmızısı, tuğla ve fesleğen yeşili</li>
+              <li>Pisa-i eğimli COi logosu ve kırmızı boğa işareti</li>
+              <li>Siyah-beyaz desenli karo zemin dokulu geçiş şeridi</li>
+              <li>Bitter + DM Sans karakterli İtalyan bistro tipografi</li>
+            </ul>
+            <div class="cta-row"><a href="../../../index.html" class="cta">Web sitesini aç</a><a href="../../../cip-showcase.html" class="cta cta-ghost">CIP dosyası</a></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6 -->
+    <section class="slide" aria-label="Domain Stratejisi">
+      <div class="content">
+        <h2 class="heading">Alan adı için iki net yol</h2>
+        <div class="grid-2 animate-stagger">
+          <div class="panel panel-basil">
+            <h3>Seçenek A · coi.com.tr’yi canlandır</h3>
+            <ul class="list">
+              <li>Eğer alan adı ve sunucu erişimi elinizdeyse mevcut <strong>coi.com.tr</strong> yeniden yayına alınır.</li>
+              <li>Zorunlu 301 HTTP → HTTPS yönlendirmesi ve HSTS eklenir.</li>
+              <li>Tabeladaki URL doğrudan çalışan siteye bağlanır.</li>
+            </ul>
+          </div>
+          <div class="panel">
+            <h3>Seçenek B · coipizzagemlik.com.tr</h3>
+            <ul class="list">
+              <li>Merkez alan adına erişim yoksa Gemlik şubesine özel temiz domain açılır.</li>
+              <li>Google Haritalar’daki ölü <em>http://www.coi.com.tr/</em> linki yeni canlı siteyle güncellenir.</li>
+              <li>Marka ve şube kontrolü tamamen Gemlik’te kalır.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7 -->
+    <section class="slide" aria-label="Projeksiyon">
+      <div class="content">
+        <h2 class="heading">6 aylık yerel görünürlük ve etkileşim projeksiyonu</h2>
+        <div class="grid-2 animate-stagger">
+          <div class="chart-box"><canvas id="roiChart" aria-label="6 aylık etkileşim projeksiyonu"></canvas></div>
+          <div class="panel">
+            <h3>Örnek etki değerlendirmesi</h3>
+            <p class="small">Boş beyaz ekran yerine çalışan hızlı site, <strong>Restaurant + Menu</strong> şemaları ve şeffaf QR menü sayesinde Google aramalarından gelen telefon ve yol tarifi tıklamalarında istikrarlı artış beklenir.</p>
+            <p class="small"><em>* Grafik değerleri benzer yerel restoranlara dayalı örnek tahmindir.</em></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8 -->
+    <section class="slide" aria-label="Fiyat Paketleri">
+      <div class="content">
+        <h2 class="heading">Şeffaf fiyat teklifi paketleri</h2>
+        <div class="grid-3 animate-stagger">
+          <div class="panel">
+            <h3>Başlangıç Canlandırma</h3>
+            <p class="price">₺11.500</p>
+            <ul class="list">
+              <li>Yeni responsive bistro web sitesi</li>
+              <li>HTTP → HTTPS + temel SEO &amp; OG</li>
+              <li>Restaurant JSON-LD şema kurulumu</li>
+              <li>Teslim: 4–5 iş günü</li>
+            </ul>
+          </div>
+          <div class="panel panel-highlight">
+            <h3>Bistro Pro + QR Menü (Önerilen)</h3>
+            <p class="price">₺16.900</p>
+            <ul class="list">
+              <li>Başlangıç paketindeki her şey</li>
+              <li>Menu &amp; FAQPage şema entegrasyonu</li>
+              <li>Aramalı mobil QR Dijital Menü</li>
+              <li>Baskıya hazır masa QR kartı</li>
+              <li>30 gün ücretsiz fiyat güncelleme</li>
+            </ul>
+          </div>
+          <div class="panel">
+            <h3>Tam Marka &amp; Profil</h3>
+            <p class="price">₺24.500</p>
+            <ul class="list">
+              <li>Bistro Pro’daki her şey</li>
+              <li>COi logo &amp; CIP (kutu, yağlı kağıt, QR)</li>
+              <li>4 format sosyal medya banner seti</li>
+              <li>Google Maps galeri temizliği &amp; SEO</li>
+              <li>60 gün ücretsiz destek</li>
+            </ul>
+          </div>
+        </div>
+        <p class="small">Yıllık domain + hosting + SSL ~₺1.400–₺2.200 olup işletme adına tescil edilir. Sipariş başına komisyon yoktur.</p>
+      </div>
+    </section>
+
+    <!-- 9 -->
+    <section class="slide" aria-label="Google Profil Temizliği">
+      <div class="content">
+        <h2 class="heading">Ekstra kazanım: Google profil hijyeni</h2>
+        <div class="grid-3 animate-stagger">
+          <div class="panel"><h3>Galeri temizliği</h3><p class="small">“Pizza Ros’s / Yemeksepeti” ve “Başak Estetik” gibi alakasız görsellerin kaldırılması için bildirim desteği.</p></div>
+          <div class="panel"><h3>Instagram bağlantısı</h3><p class="small">Şu an profilde boş olan sosyal medya alanına aktif Instagram hesabının bağlanması.</p></div>
+          <div class="panel"><h3>Yorum yanıt disiplini</h3><p class="small">Eski sert yanıt tonunun yerine güncel yorumlara kısa, çözüm odaklı ve yapıcı yanıt şablonları.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10 -->
+    <section class="slide" aria-label="Sonraki Adım">
+      <img src="../../images/oven-craft.jpg" alt="" class="bg-photo">
+      <div class="bg-ov"></div>
+      <div class="content animate-fade-up">
+        <img src="../../logos/logo-icon.svg" alt="COi" class="logo-mark">
+        <h2 class="hero-title">5–7 iş gününde <span>canlıya alalım.</span></h2>
+        <p class="lead">Güncel fiyat listenizi ve domain erişim durumunuzu paylaşmanız yeterli; hazır demoyu Kumsal Sokak’a yakışır şekilde yayına alalım.</p>
+        <div class="cta-row">
+          <a href="../../../index.html" class="cta">Ana site demosu</a>
+          <a href="../../../menu.html" class="cta cta-ghost">QR menü</a>
+          <a href="../../banners/coi-lansman/banners-showcase.html" class="cta cta-ghost">Banner seti</a>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <nav class="nav-controls" aria-label="Slayt kontrolleri">
+    <button class="nav-btn" type="button" id="prevBtn" aria-label="Önceki slayt">←</button>
+    <span class="counter"><span id="cur">1</span> / <span id="tot">10</span></span>
+    <button class="nav-btn" type="button" id="nextBtn" aria-label="Sonraki slayt">→</button>
+  </nav>
+
+  <script>
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    let cur = 1;
+    const tot = slides.length;
+    document.getElementById('tot').textContent = tot;
+    function show(n) {
+      cur = Math.max(1, Math.min(tot, n));
+      slides.forEach((s, i) => s.classList.toggle('active', i === cur - 1));
+      document.getElementById('cur').textContent = cur;
+      document.getElementById('progressBar').style.width = (cur / tot * 100) + '%';
+    }
+    document.getElementById('prevBtn').addEventListener('click', () => show(cur - 1));
+    document.getElementById('nextBtn').addEventListener('click', () => show(cur + 1));
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || (e.key === ' ' && e.target.tagName !== 'A' && e.target.tagName !== 'BUTTON')) { e.preventDefault(); show(cur + 1); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); show(cur - 1); }
+    });
+    const initS = parseInt(new URLSearchParams(window.location.search).get('slide'), 10) || 1;
+    show(initS);
+
+    const css = getComputedStyle(document.documentElement);
+    const cRed = css.getPropertyValue('--color-primary').trim();
+    const cBrick = css.getPropertyValue('--color-brick').trim();
+    const cBasil = css.getPropertyValue('--color-basil').trim();
+    const cAmber = css.getPropertyValue('--color-amber').trim();
+    const cText = css.getPropertyValue('--slide-text').trim();
+    const cMuted = css.getPropertyValue('--slide-text-muted').trim();
+    const cBorder = css.getPropertyValue('--slide-border').trim();
+
+    new Chart(document.getElementById('ratingChart'), {
+      type: 'bar',
+      data: {
+        labels: ['5★', '4★', '3★', '2★', '1★'],
+        datasets: [{ data: [204, 46, 11, 4, 12], backgroundColor: [cBasil, cAmber, cBrick, cBrick, cRed], borderRadius: 8 }]
+      },
+      options: {
+        responsive: true, maintainAspectRatio: false,
+        plugins: { legend: { display: false }, title: { display: true, text: 'Google Haritalar Yorum Dağılımı (277)', color: cText, font: { size: 13, weight: 'bold' } } },
+        scales: { x: { grid: { display: false }, ticks: { color: cMuted } }, y: { grid: { color: cBorder }, ticks: { color: cMuted }, beginAtZero: true } }
+      }
+    });
+
+    new Chart(document.getElementById('roiChart'), {
+      type: 'line',
+      data: {
+        labels: ['1. Ay', '2. Ay', '3. Ay', '4. Ay', '5. Ay', '6. Ay'],
+        datasets: [
+          { label: 'QR Menü & Site Ziyareti', data: [190, 320, 455, 590, 725, 860], borderColor: cRed, backgroundColor: cRed, borderWidth: 3, tension: 0.35 },
+          { label: 'Telefon / Yol Tarifi Tıklaması', data: [58, 86, 120, 155, 190, 228], borderColor: cBasil, backgroundColor: cBasil, borderWidth: 3, tension: 0.35 }
+        ]
+      },
+      options: {
+        responsive: true, maintainAspectRatio: false,
+        plugins: { legend: { labels: { color: cText, font: { size: 11 } } }, title: { display: true, text: 'Örnek 6 Aylık Etkileşim Projeksiyonu', color: cText, font: { size: 13, weight: 'bold' } } },
+        scales: { x: { grid: { color: cBorder }, ticks: { color: cMuted } }, y: { grid: { color: cBorder }, ticks: { color: cMuted }, beginAtZero: true } }
+      }
+    });
+  </script>
+</body>
+</html>

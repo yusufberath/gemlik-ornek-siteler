@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <title>Instagram Post Photo-Based (1080x1080) | Coi Pizza Gemlik</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bitter:wght@600;700;800&family=DM+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../design-tokens.css">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { background: var(--color-ink); display: flex; align-items: center; justify-content: center; min-height: 100vh; font-family: var(--typography-font-body); }
+    .banner { position: relative; width: 1080px; height: 1080px; overflow: hidden; background: var(--color-ink); }
+    .bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .ov { position: absolute; inset: 0; background: var(--primitive-gradient-dark-card); }
+    .safe { position: relative; z-index: 2; width: 100%; height: 100%; padding: 86px; display: flex; flex-direction: column; justify-content: space-between; }
+    .top { display: flex; align-items: center; justify-content: space-between; }
+    .top img { width: 88px; height: 88px; border-radius: var(--radius-lg); }
+    .meta-top { font-size: 20px; font-weight: 700; color: var(--primitive-flour-50); }
+    h1 { font-family: var(--typography-font-heading); font-size: 82px; line-height: 1.03; color: var(--primitive-flour-50); margin-bottom: 24px; }
+    h1 span { color: var(--color-primary); }
+    .row { display: flex; align-items: center; justify-content: space-between; }
+    .addr { font-size: 22px; color: var(--primitive-flour-100); }
+    .cta { display: inline-flex; align-items: center; justify-content: center; min-height: 66px; padding: 0 38px; border-radius: var(--radius-md); background: var(--color-primary); color: var(--color-on-primary); font-size: 22px; font-weight: 700; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="banner">
+    <img src="../../images/oven-craft.jpg" alt="" class="bg">
+    <div class="ov"></div>
+    <div class="safe">
+      <div class="top"><img src="../../logos/logo-icon.svg" alt="COi"><span class="meta-top">Gemlik · Kumsal Sk.</span></div>
+      <div>
+        <h1>Fırından <span>sıcak sıcak.</span></h1>
+        <div class="row">
+          <span class="addr">Her gün 22:00’ye kadar</span>
+          <a href="../../../menu.html" class="cta">QR Menü</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 470 84" width="470" height="84" role="img" aria-labelledby="gp-mono-title">
+  <title id="gp-mono-title">Gemlik Palas Hotel Monochrome Logo</title>
+  <!-- Monochrome Crest for light/dark print & stamps -->
+  <g transform="translate(6, 4)">
+    <path d="M36 2 L64 11 V33 C64 50 51.5 61.5 36 68 C20.5 61.5 8 50 8 33 V11 Z" fill="#211F20"/>
+    <path d="M36 7.5 L58.5 14.8 V32.5 C58.5 46.5 48.2 56.2 36 61.5 C23.8 56.2 13.5 46.5 13.5 32.5 V14.8 Z" fill="none" stroke="#FFFFFF" stroke-width="1.3"/>
+    <path d="M36 13 L39 16 L36 19 L33 16 Z" fill="#FFFFFF"/>
+    <text x="36" y="43.5" text-anchor="middle" fill="#FFFFFF" font-family="Bitter, Georgia, serif" font-size="22" font-weight="700" letter-spacing="1">GP</text>
+    <line x1="24" y1="49.5" x2="48" y2="49.5" stroke="#FFFFFF" stroke-width="1.1"/>
+  </g>
+  <line x1="90" y1="16" x2="90" y2="68" stroke="#211F20" stroke-width="1.2" opacity="0.35"/>
+  <text x="108" y="43" fill="#211F20" font-family="Bitter, Georgia, serif" font-size="25" font-weight="700" letter-spacing="1.4">GEMLİK PALAS HOTEL</text>
+  <text x="109" y="63" fill="#565250" font-family="DM Sans, Arial, sans-serif" font-size="11.5" font-weight="600" letter-spacing="3">İSTİKLAL CD. · MERKEZ</text>
+</svg>

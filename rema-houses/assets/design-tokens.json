@@ -1,0 +1,102 @@
+{
+  "$schema": "https://design-tokens.github.io/community-group/format/",
+  "brand": "Rema Houses",
+  "location": "Gemlik, Bursa",
+  "paletteConcept": "Warm Amber LED & Charcoal Modern Boutique",
+  "primitive": {
+    "color": {
+      "charcoal950": "#181614",
+      "charcoal900": "#23211E",
+      "charcoal800": "#33302B",
+      "stone600": "#5C574F",
+      "stone400": "#8D867B",
+      "stone300": "#D8D3C9",
+      "stone200": "#EAE7E0",
+      "stone100": "#F4F3EF",
+      "white": "#FFFFFF",
+      "amber700": "#754E20",
+      "amber600": "#8F6029",
+      "amber500": "#B47B38",
+      "amber400": "#CC9552",
+      "amber100": "#F5ECE0"
+    },
+    "fontFamily": {
+      "heading": "'Sora', ui-sans-serif, system-ui, sans-serif",
+      "body": "'DM Sans', ui-sans-serif, system-ui, sans-serif"
+    },
+    "spacing": {
+      "1": "0.25rem",
+      "2": "0.5rem",
+      "3": "0.75rem",
+      "4": "1rem",
+      "6": "1.5rem",
+      "8": "2rem",
+      "12": "3rem",
+      "16": "4rem",
+      "24": "6rem"
+    },
+    "radius": {
+      "sm": "4px",
+      "md": "8px",
+      "lg": "12px",
+      "xl": "16px",
+      "full": "9999px"
+    },
+    "shadow": {
+      "soft": "0 2px 12px rgba(35, 33, 30, 0.05)",
+      "elevated": "0 12px 32px rgba(35, 33, 30, 0.09)",
+      "bar": "0 -4px 20px rgba(35, 33, 30, 0.08)"
+    }
+  },
+  "semantic": {
+    "color": {
+      "ink": "{primitive.color.charcoal900}",
+      "inkStrong": "{primitive.color.charcoal950}",
+      "primary": "{primitive.color.amber500}",
+      "primaryDark": "{primitive.color.amber600}",
+      "primaryDeep": "{primitive.color.amber700}",
+      "primarySoft": "{primitive.color.amber100}",
+      "background": "{primitive.color.stone100}",
+      "surface": "{primitive.color.stone200}",
+      "card": "{primitive.color.white}",
+      "mutedForeground": "{primitive.color.stone600}",
+      "subtleForeground": "{primitive.color.stone400}",
+      "border": "{primitive.color.stone300}"
+    },
+    "typography": {
+      "headingFont": "{primitive.fontFamily.heading}",
+      "bodyFont": "{primitive.fontFamily.body}",
+      "heroStyle": "upright"
+    }
+  },
+  "component": {
+    "buttonPrimary": {
+      "background": "{semantic.color.primaryDark}",
+      "backgroundHover": "{semantic.color.primaryDeep}",
+      "foreground": "{primitive.color.white}",
+      "radius": "{primitive.radius.md}"
+    },
+    "buttonDark": {
+      "background": "{semantic.color.ink}",
+      "backgroundHover": "{primitive.color.charcoal800}",
+      "foreground": "{primitive.color.white}",
+      "radius": "{primitive.radius.md}"
+    },
+    "card": {
+      "background": "{semantic.color.card}",
+      "border": "{semantic.color.border}",
+      "radius": "{primitive.radius.lg}",
+      "shadow": "{primitive.shadow.soft}"
+    },
+    "mobileBottomBar": {
+      "background": "{primitive.color.white}",
+      "borderTop": "{semantic.color.border}",
+      "shadow": "{primitive.shadow.bar}"
+    },
+    "focusRing": {
+      "color": "{semantic.color.primary}",
+      "width": "2px",
+      "offset": "2px"
+    }
+  }
+}

@@ -1,0 +1,193 @@
+/* Gemlik Otel — 3-Layer Design Token Architecture
+ * Layer 1: Primitives (raw palette, type, spacing, radii)
+ * Layer 2: Semantic tokens (role-based mapping)
+ * Layer 3: Component tokens (header, card, button, badge, input)
+ */
+
+:root {
+  /* Layer 1 — Primitives */
+  --palette-navy-900: #142A42;
+  --palette-blue-700: #18446B;
+  --palette-blue-600: #225D8F;
+  --palette-blue-100: #DCE7F2;
+  --palette-slate-50: #F5F6F8;
+  --palette-slate-100: #E9EDF2;
+  --palette-slate-200: #D4DCE6;
+  --palette-slate-500: #506072;
+  --palette-white: #FFFFFF;
+  --palette-emerald-700: #1E6B4B;
+  --palette-emerald-50: #EAF4EF;
+  --palette-amber-700: #8A530E;
+  --palette-amber-50: #FCF4E6;
+
+  --font-display: 'Manrope', system-ui, -apple-system, sans-serif;
+  --font-body: 'DM Sans', system-ui, -apple-system, sans-serif;
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+  --space-24: 6rem;
+
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-full: 9999px;
+
+  --shadow-subtle: 0 1px 2px rgba(20, 42, 66, 0.05);
+  --shadow-card: 0 10px 28px rgba(20, 42, 66, 0.07);
+  --shadow-elevated: 0 18px 40px rgba(20, 42, 66, 0.12);
+
+  /* Layer 2 — Semantic Tokens */
+  --color-ink: var(--palette-navy-900);
+  --color-primary: var(--palette-blue-600);
+  --color-primary-dark: var(--palette-blue-700);
+  --color-primary-tint: var(--palette-blue-100);
+  --color-background: var(--palette-slate-50);
+  --color-surface: var(--palette-slate-100);
+  --color-card: var(--palette-white);
+  --color-muted-foreground: var(--palette-slate-500);
+  --color-border: var(--palette-slate-200);
+  --color-success: var(--palette-emerald-700);
+  --color-success-bg: var(--palette-emerald-50);
+  --color-warning: var(--palette-amber-700);
+  --color-warning-bg: var(--palette-amber-50);
+
+  /* Layer 3 — Component Tokens */
+  --header-height: 4.75rem;
+  --btn-radius: var(--radius-md);
+  --card-radius: var(--radius-lg);
+  --input-radius: var(--radius-md);
+  --input-border: var(--color-border);
+  --input-focus: var(--color-primary);
+  --container-max: 75rem;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: var(--font-body);
+  background-color: var(--color-background);
+  color: var(--color-ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, .font-heading {
+  font-family: var(--font-display);
+  font-style: normal;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* Custom utility bindings without CSS-var Tailwind opacity modifiers */
+.bg-ink { background-color: var(--color-ink); color: #FFFFFF; }
+.bg-primary { background-color: var(--color-primary); color: #FFFFFF; }
+.bg-primary-dark { background-color: var(--color-primary-dark); color: #FFFFFF; }
+.bg-primary-tint { background-color: var(--color-primary-tint); color: var(--color-ink); }
+.bg-background { background-color: var(--color-background); color: var(--color-ink); }
+.bg-surface { background-color: var(--color-surface); color: var(--color-ink); }
+.bg-card { background-color: var(--color-card); color: var(--color-ink); }
+.bg-success-soft { background-color: var(--color-success-bg); color: var(--color-success); }
+.bg-warning-soft { background-color: var(--color-warning-bg); color: var(--color-warning); }
+
+.text-ink { color: var(--color-ink); }
+.text-primary { color: var(--color-primary); }
+.text-primary-dark { color: var(--color-primary-dark); }
+.text-muted { color: var(--color-muted-foreground); }
+.text-success { color: var(--color-success); }
+.text-warning { color: var(--color-warning); }
+
+.border-line { border-color: var(--color-border); }
+.border-primary { border-color: var(--color-primary); }
+
+/* Static layout/padding parity for Tailwind Play CDN classes (zero visual delta, keeps layout intact offline) */
+.mx-auto { margin-left: auto; margin-right: auto; }
+.max-w-6xl { max-width: 72rem; }
+.max-w-3xl { max-width: 48rem; }
+.px-5 { padding-left: 1.25rem; padding-right: 1.25rem; }
+.py-12 { padding-top: 3rem; padding-bottom: 3rem; }
+.py-14 { padding-top: 3.5rem; padding-bottom: 3.5rem; }
+.py-16 { padding-top: 4rem; padding-bottom: 4rem; }
+.py-20 { padding-top: 5rem; padding-bottom: 5rem; }
+.p-6 { padding: 1.5rem; }
+.p-7 { padding: 1.75rem; }
+@media (min-width: 768px) {
+  .md\:py-16 { padding-top: 4rem; padding-bottom: 4rem; }
+  .md\:py-20 { padding-top: 5rem; padding-bottom: 5rem; }
+  .md\:py-24 { padding-top: 6rem; padding-bottom: 6rem; }
+  .md\:py-28 { padding-top: 7rem; padding-bottom: 7rem; }
+  .md\:p-8 { padding: 2rem; }
+  .md\:p-9 { padding: 2.25rem; }
+}
+@media (min-width: 1024px) {
+  .lg\:py-32 { padding-top: 8rem; padding-bottom: 8rem; }
+}
+
+.hover-bg-primary-dark:hover { background-color: var(--color-primary-dark); color: #FFFFFF; }
+.hover-bg-surface:hover { background-color: var(--color-surface); }
+.hover-text-primary:hover { color: var(--color-primary); }
+.hover-border-primary:hover { border-color: var(--color-primary); }
+
+.shadow-card { box-shadow: var(--shadow-card); }
+.shadow-elevated { box-shadow: var(--shadow-elevated); }
+
+/* Clean <details> FAQ marker reset */
+details summary::-webkit-details-marker {
+  display: none;
+}
+details summary {
+  list-style: none;
+}
+details[open] .faq-plus {
+  transform: rotate(45deg);
+}
+.faq-plus {
+  transition: transform 0.2s ease;
+}
+
+/* Smooth reveal motion */
+.fade-up {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.55s ease, transform 0.55s ease;
+}
+.fade-up.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+@media (prefers-reduced-motion: reduce) {
+  .fade-up {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Overlay helpers with safe rgba */
+.hero-scrim {
+  background: linear-gradient(90deg, rgba(20, 42, 66, 0.88) 0%, rgba(20, 42, 66, 0.68) 48%, rgba(20, 42, 66, 0.28) 100%);
+}
+.header-solid {
+  background-color: #FFFFFF;
+  border-bottom: 1px solid #D4DCE6;
+}
+.card-hover {
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+.card-hover:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-elevated);
+  border-color: #A8BDD4;
+}

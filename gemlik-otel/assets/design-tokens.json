@@ -1,0 +1,71 @@
+{
+  "brand": "Gemlik Otel",
+  "location": "Demirsubaşı, Gazhane Cd. No: 3, 16600 Gemlik / Bursa",
+  "theme": "Clean Maritime Navy & Classic Gemlik Blue Refresh",
+  "primitive": {
+    "color": {
+      "navy-900": "#142A42",
+      "blue-700": "#18446B",
+      "blue-600": "#225D8F",
+      "blue-100": "#DCE7F2",
+      "slate-50": "#F5F6F8",
+      "slate-100": "#E9EDF2",
+      "slate-200": "#D4DCE6",
+      "slate-500": "#506072",
+      "white": "#FFFFFF",
+      "emerald-700": "#1E6B4B",
+      "emerald-50": "#EAF4EF",
+      "amber-700": "#8A530E",
+      "amber-50": "#FCF4E6"
+    },
+    "fontFamily": {
+      "display": "Manrope",
+      "body": "DM Sans"
+    },
+    "radius": {
+      "sm": "4px",
+      "md": "8px",
+      "lg": "12px",
+      "full": "9999px"
+    },
+    "spacing": {
+      "base": "4px",
+      "sectionDesktop": "88px",
+      "sectionMobile": "56px",
+      "containerMax": "1200px"
+    }
+  },
+  "semantic": {
+    "ink": "{primitive.color.navy-900}",
+    "primary": "{primitive.color.blue-600}",
+    "primaryDark": "{primitive.color.blue-700}",
+    "primaryTint": "{primitive.color.blue-100}",
+    "background": "{primitive.color.slate-50}",
+    "surface": "{primitive.color.slate-100}",
+    "card": "{primitive.color.white}",
+    "mutedForeground": "{primitive.color.slate-500}",
+    "border": "{primitive.color.slate-200}"
+  },
+  "component": {
+    "header": {
+      "background": "{semantic.card}",
+      "borderBottom": "{semantic.border}",
+      "height": "76px"
+    },
+    "buttonPrimary": {
+      "background": "{semantic.primary}",
+      "hoverBackground": "{semantic.primaryDark}",
+      "text": "{primitive.color.white}",
+      "radius": "{primitive.radius.md}"
+    },
+    "card": {
+      "background": "{semantic.card}",
+      "border": "{semantic.border}",
+      "radius": "{primitive.radius.lg}"
+    },
+    "mobileCtaBar": {
+      "background": "{primitive.color.white}",
+      "borderTop": "{semantic.border}"
+    }
+  }
+}

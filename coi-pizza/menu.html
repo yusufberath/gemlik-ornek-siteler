@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QR Dijital Menü | Coi Pizza Gemlik</title>
+  <meta name="description" content="Coi Pizza Gemlik mobil uyumlu dijital menü: taş fırın pizza, 100 gr pitta, makarna, a la carte ve vejetaryen seçenekler.">
+  <link rel="icon" type="image/svg+xml" href="assets/logos/logo-icon.svg">
+  <link href="https://fonts.googleapis.com/css2?family=Bitter:wght@600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/design-tokens.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: { primary: 'var(--color-primary)', 'primary-dark': 'var(--color-primary-dark)', ink: 'var(--color-ink)', basil: 'var(--color-basil)', 'basil-soft': 'var(--color-basil-soft)', background: 'var(--color-background)', surface: 'var(--color-surface)', card: 'var(--color-card)', foreground: 'var(--color-foreground)', 'muted-foreground': 'var(--color-muted-foreground)', border: 'var(--color-border)', 'border-strong': 'var(--color-border-strong)' },
+          fontFamily: { heading: ['Bitter', 'Georgia', 'serif'], body: ['DM Sans', 'system-ui', 'sans-serif'] }
+        }
+      }
+    };
+  </script>
+  <style>
+    body { background: var(--color-background); color: var(--color-foreground); font-family: var(--typography-font-body); }
+    h1, h2 { font-family: var(--typography-font-heading); }
+    a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid var(--color-ring); outline-offset: 2px; }
+  </style>
+</head>
+<body class="pb-24 overflow-x-hidden">
+  <header class="bg-ink text-background px-4 py-4">
+    <div class="max-w-3xl mx-auto flex items-center justify-between gap-3">
+      <a href="index.html" class="flex items-center gap-3 min-w-0">
+        <img src="assets/logos/logo-icon.svg" alt="COi" class="w-10 h-10 rounded-lg shrink-0">
+        <div class="leading-tight min-w-0">
+          <span class="block font-heading text-lg font-bold truncate">Coi Pizza Gemlik</span>
+          <span class="block text-xs text-white/75">QR Dijital Menü</span>
+        </div>
+      </a>
+      <a href="index.html" class="shrink-0 inline-flex items-center min-h-[40px] px-3 rounded-lg bg-white/10 text-white text-xs font-semibold hover:bg-white/20">Ana Sayfa</a>
+    </div>
+  </header>
+
+  <div class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-border px-4 py-3">
+    <div class="max-w-3xl mx-auto space-y-3">
+      <div class="relative">
+        <label for="mSearch" class="sr-only">Menüde ara</label>
+        <svg class="w-4 h-4 text-muted-foreground absolute left-3.5 top-1/2 -translate-y-1/2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+        <input id="mSearch" type="search" placeholder="Pizza, pitta, alfredo, vejetaryen..." class="w-full min-h-[44px] pl-10 pr-4 rounded-lg border border-border-strong bg-card text-sm">
+      </div>
+      <div role="tablist" aria-label="Kategori filtresi" class="flex gap-2 overflow-x-auto pb-1">
+        <button type="button" data-f="all" class="pill shrink-0 min-h-[38px] px-4 rounded-lg text-xs font-semibold bg-ink text-background">Tümü</button>
+        <button type="button" data-f="pizza" class="pill shrink-0 min-h-[38px] px-4 rounded-lg text-xs font-semibold bg-card border border-border-strong text-ink">Pizza</button>
+        <button type="button" data-f="pitta" class="pill shrink-0 min-h-[38px] px-4 rounded-lg text-xs font-semibold bg-card border border-border-strong text-ink">Pitta</button>
+        <button type="button" data-f="makarna" class="pill shrink-0 min-h-[38px] px-4 rounded-lg text-xs font-semibold bg-card border border-border-strong text-ink">Makarna</button>
+        <button type="button" data-f="alacarte" class="pill shrink-0 min-h-[38px] px-4 rounded-lg text-xs font-semibold bg-card border border-border-strong text-ink">A La Carte</button>
+        <button type="button" data-f="veg" class="pill shrink-0 min-h-[38px] px-4 rounded-lg text-xs font-semibold bg-card border border-border-strong text-basil">Vejetaryen</button>
+      </div>
+    </div>
+  </div>
+
+  <main class="max-w-3xl mx-auto px-4 py-6 space-y-5">
+    <p class="text-xs sm:text-sm text-muted-foreground border-b border-border pb-3">
+      <strong class="text-ink">Demo fiyat notu:</strong> Bu görünüm dijital menü yerleşimini gösterir. Resmi fiyatlar işletme onayıyla eklenir.
+    </p>
+    <p id="cnt" aria-live="polite" class="text-xs font-semibold text-muted-foreground tabular">11 ürün</p>
+
+    <div id="list" class="divide-y divide-border border-y border-border">
+      <article data-c="pizza" data-s="the original pizza ince hamur mozzarella" class="item py-4 flex justify-between gap-4"><div><h2 class="text-xl font-semibold">The Original Pizza</h2><p class="text-sm text-muted-foreground mt-1">İnce çıtır hamur, domates sos, mozzarella ve seçme malzemeler.</p></div><span class="text-sm font-semibold text-primary tabular shrink-0">Demo</span></article>
+      <article data-c="pizza veg" data-s="margherita feslegen domates mozzarella vejetaryen" class="item py-4 flex justify-between gap-4"><div><h2 class="text-xl font-semibold">Margherita <span class="text-xs font-body text-basil font-semibold ml-1">Vejetaryen</span></h2><p class="text-sm text-muted-foreground mt-1">Pomodoro sos, mozzarella, zeytinyağı ve taze fesleğen.</p></div><span class="text-sm font-semibold text-primary tabular shrink-0">Demo</span></article>
+      <article data-c="pizza veg" data-s="vejetaryen pizza mantar zeytin roka biber" class="item py-4 flex justify-between gap-4"><div><h2 class="text-xl font-semibold">Vejetaryen Pizza <span class="text-xs font-body text-basil font-semibold ml-1">Vejetaryen</span></h2><p class="text-sm text-muted-foreground mt-1">Mantar, siyah zeytin, biber, kırmızı soğan, mısır ve taze roka.</p></div><span class="text-sm font-semibold text-primary tabular shrink-0">Demo</span></article>
+      <article data-c="pizza" data-s="kiymali sucuklu karisik pizza" class="item py-4 flex justify-between gap-4"><div><h2 class="text-xl font-semibold">Kıymalı &amp; Sucuklu Karışık</h2><p class="text-sm text-muted-foreground mt-1">Sucuk, kıyma, sebze ve taş fırın hamuru.</p></div><span class="text-sm font-semibold text-primary tabular shrink-0">Demo</span></article>
+      <article data-c="pitta" data-s="roast beef pitta 100 gr et sandvic patates" class="item py-4 flex justify-between gap-4"><div><h2 class="text-xl font-semibold">Roast Beef Pitta (100 gr)</h2><p class="text-sm text-muted-foreground mt-1">Standart 100 gr roast beef, yeşillik ve kızarmış patates ile.</p></div><span class="text-sm font-semibold text-primary tabular shrink-0">Demo</span></article>
+      <article data-c="pitta" data-s="izgara tavuk pitta" class="item py-4 flex justify-between gap-4"><div><h2 class="text-xl font-semibold">Izgara Tavuk Pitta</h2><p class="text-sm text-muted-foreground mt-1">Marine tavuk, çıtır sebzeler ve sıcak pitta ekmeği.</p></div><span class="text-sm font-semibold text-primary tabular shrink-0">Demo</span></article>
+      <article data-c="pitta veg" data-s="hellimli sebze pitta vejetaryen" class="item py-4 flex justify-between gap-4"><div><h2 class="text-xl font-semibold">Hellimli Sebze Pitta <span class="text-xs font-body text-basil font-semibold ml-1">Vejetaryen</span></h2><p class="text-sm text-muted-foreground mt-1">Izgara hellim, mevsim yeşillikleri ve zeytinyağı-limon sos.</p></div><span class="text-sm font-semibold text-primary tabular shrink-0">Demo</span></article>
+      <article data-c="makarna" data-s="fettuccine alfredo kremali tavuk mantar" class="item py-4 flex justify-between gap-4"><div><h2 class="text-xl font-semibold">Fettuccine Alfredo</h2><p class="text-sm text-muted-foreground mt-1">Krema sos, mantar, ızgara tavuk dilimleri ve peynir.</p></div><span class="text-sm font-semibold text-primary tabular shrink-0">Demo</span></article>
+      <article data-c="makarna" data-s="penne bolognese kiymali domates" class="item py-4 flex justify-between gap-4"><div><h2 class="text-xl font-semibold">Penne Bolognese</h2><p class="text-sm text-muted-foreground mt-1">Ağır ateşte pişmiş kıymalı domates sos ve kekik.</p></div><span class="text-sm font-semibold text-primary tabular shrink-0">Demo</span></article>
+      <article data-c="alacarte" data-s="coi combo tabagi baslangic atistirmalik" class="item py-4 flex justify-between gap-4"><div><h2 class="text-xl font-semibold">Coi Combo Tabağı</h2><p class="text-sm text-muted-foreground mt-1">Paylaşımlık sıcak başlangıç ve dip sos seçkisi.</p></div><span class="text-sm font-semibold text-primary tabular shrink-0">Demo</span></article>
+      <article data-c="alacarte veg" data-s="izgara hellimli salata vejetaryen" class="item py-4 flex justify-between gap-4"><div><h2 class="text-xl font-semibold">Izgara Hellimli Salata <span class="text-xs font-body text-basil font-semibold ml-1">Vejetaryen</span></h2><p class="text-sm text-muted-foreground mt-1">Yeşillikler, çeri domates, zeytin, mısır ve ızgara hellim.</p></div><span class="text-sm font-semibold text-primary tabular shrink-0">Demo</span></article>
+    </div>
+    <p id="empty" class="hidden text-center py-8 text-sm text-muted-foreground">Aramanızla eşleşen ürün bulunamadı.</p>
+  </main>
+
+  <div class="fixed bottom-0 inset-x-0 z-50 bg-white border-t border-border px-4 py-3">
+    <div class="max-w-3xl mx-auto flex gap-3">
+      <a href="tel:+902245122264" class="flex-1 inline-flex items-center justify-center min-h-[44px] rounded-lg bg-primary text-white text-sm font-semibold tabular">Ara: 512 22 64</a>
+      <a href="index.html" class="flex-1 inline-flex items-center justify-center min-h-[44px] rounded-lg border border-border-strong bg-background text-ink text-sm font-semibold">Ana Sayfa</a>
+    </div>
+  </div>
+
+  <script>
+    const pills = Array.from(document.querySelectorAll('.pill'));
+    const items = Array.from(document.querySelectorAll('.item'));
+    const inp = document.getElementById('mSearch');
+    const cnt = document.getElementById('cnt');
+    const emp = document.getElementById('empty');
+    let f = 'all';
+    const norm = s => s.toLowerCase().replace(/ı/g,'i').replace(/ğ/g,'g').replace(/ü/g,'u').replace(/ş/g,'s').replace(/ö/g,'o').replace(/ç/g,'c');
+    function run() {
+      const q = norm(inp.value.trim());
+      let n = 0;
+      items.forEach(it => {
+        const ok = (f === 'all' || it.dataset.c.split(' ').includes(f)) && (!q || norm(it.dataset.s + ' ' + it.textContent).includes(q));
+        it.classList.toggle('hidden', !ok);
+        if (ok) n++;
+      });
+      cnt.textContent = `${n} ürün`;
+      emp.classList.toggle('hidden', n > 0);
+    }
+    pills.forEach(p => p.addEventListener('click', () => {
+      f = p.dataset.f;
+      pills.forEach(x => {
+        const a = x === p;
+        x.classList.toggle('bg-ink', a); x.classList.toggle('text-background', a);
+        x.classList.toggle('bg-card', !a); x.classList.toggle('border', !a); x.classList.toggle('border-border-strong', !a);
+      });
+      run();
+    }));
+    inp.addEventListener('input', run);
+  </script>
+</body>
+</html>

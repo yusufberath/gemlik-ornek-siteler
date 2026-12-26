@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Syrus Otel Logo">
+  <rect x="2" y="2" width="60" height="60" rx="10" fill="#5E1924"/>
+  <polygon points="32,9 48.2,15.8 55,32 48.2,48.2 32,55 15.8,48.2 9,32 15.8,15.8" fill="none" stroke="#CCA65E" stroke-width="1.6"/>
+  <path d="M20 44V30c0-7.2 5.4-13 12-13s12 5.8 12 13v14" fill="none" stroke="#F6F4F0" stroke-width="1.8" stroke-linecap="round"/>
+  <path d="M25.5 44V31.5c0-4 2.9-7.2 6.5-7.2s6.5 3.2 6.5 7.2V44" fill="none" stroke="#CCA65E" stroke-width="1.4"/>
+  <path d="M21 44h22" stroke="#CCA65E" stroke-width="1.8" stroke-linecap="round"/>
+  <circle cx="32" cy="14" r="1.6" fill="#CCA65E"/>
+  <circle cx="32" cy="34.5" r="2.2" fill="#F6F4F0"/>
+</svg>

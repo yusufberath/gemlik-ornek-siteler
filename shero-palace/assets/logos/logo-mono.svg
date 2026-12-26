@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 64" width="380" height="64" role="img" aria-label="Shero Palace Monochrome Logo">
+  <title>Shero Palace Monochrome Logo</title>
+  <g transform="translate(0,0)">
+    <rect x="2" y="6" width="52" height="52" rx="9" fill="none" stroke="#FFFFFF" stroke-width="1.8"/>
+    <rect x="10" y="18" width="9" height="30" fill="none" stroke="#D1D5DB" stroke-width="1.4"/>
+    <line x1="14.5" y1="18" x2="14.5" y2="48" stroke="#9CA3AF" stroke-width="1"/>
+    <rect x="21" y="13" width="14" height="35" fill="none" stroke="#FFFFFF" stroke-width="1.6"/>
+    <path d="M24.5 21H31.5M24.5 26H31.5" stroke="#FFFFFF" stroke-width="1.3"/>
+    <rect x="25.5" y="33" width="5" height="15" fill="none" stroke="#D1D5DB" stroke-width="1.1"/>
+    <rect x="37" y="18" width="9" height="30" fill="none" stroke="#D1D5DB" stroke-width="1.4"/>
+    <line x1="41.5" y1="18" x2="41.5" y2="48" stroke="#9CA3AF" stroke-width="1"/>
+    <line x1="8" y1="49" x2="48" y2="49" stroke="#FFFFFF" stroke-width="1.5"/>
+  </g>
+  <text x="68" y="33" font-family="Outfit, 'Segoe UI', Arial, sans-serif" font-size="24" font-weight="600" letter-spacing="3.2" fill="#FFFFFF">SHERO PALACE</text>
+  <line x1="68" y1="40" x2="196" y2="40" stroke="#9CA3AF" stroke-width="1.4"/>
+  <text x="68" y="54" font-family="DM Sans, 'Segoe UI', Arial, sans-serif" font-size="11.5" font-weight="500" letter-spacing="2.6" fill="#D1D5DB">GEMLİK · 3 YILDIZ</text>
+</svg>
