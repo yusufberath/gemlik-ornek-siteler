@@ -1,0 +1,32 @@
+{
+  "$schema": "https://design-tokens.github.io/community-group/format/",
+  "brand": "Duru Bungalov Bursa (Duru Deluxe Bungalov)",
+  "parentBrand": "Duru Wood",
+  "palette": {
+    "obsidian": "#121618",
+    "charcoal": "#1A1F22",
+    "charcoalSoft": "#252C30",
+    "ink": "#1C2124",
+    "muted": "#5B6368",
+    "amber": "#B87638",
+    "amberDark": "#9B5F27",
+    "amberGlow": "#E5BA85",
+    "amberSoft": "#F6ECDF",
+    "background": "#F7F3EC",
+    "surface": "#EFE9DF",
+    "card": "#FFFFFF",
+    "border": "#DDD4C6",
+    "olive": "#3A4E3A",
+    "oliveSoft": "#EBF0EA",
+    "pool": "#257384",
+    "poolSoft": "#E4F2F5"
+  },
+  "typography": {
+    "heading": "Cormorant Garamond",
+    "body": "Plus Jakarta Sans",
+    "weights": {
+      "heading": [500, 600, 700],
+      "body": [400, 500, 600, 700]
+    }
+  }
+}

@@ -1,0 +1,136 @@
+/* ==========================================================================
+   Duru Bungalov Bursa (Duru Deluxe Bungalov) — 3-Layer Design Tokens
+   Extracted strictly from real bungalow materials:
+   - Anthracite standing-seam roof & black aluminum glass facade
+   - Honey-amber timber cladding & warm evening uplighting
+   - Natural stacked travertine stone & crisp linen bedding
+   - Orhangazi olive groves & heated pool dusk teal
+   ========================================================================== */
+
+:root {
+  /* Layer 1: Primitives */
+  --primitive-obsidian: #121618;
+  --primitive-charcoal: #1A1F22;
+  --primitive-charcoal-soft: #252C30;
+  --primitive-slate: #3A4247;
+  --primitive-stone-ink: #1C2124;
+  --primitive-stone-muted: #5B6368;
+
+  --primitive-amber-glow: #E5BA85;
+  --primitive-amber-main: #B87638;
+  --primitive-amber-dark: #9B5F27;
+  --primitive-amber-soft: #F6ECDF;
+
+  --primitive-linen: #F7F3EC;
+  --primitive-travertine: #EFE9DF;
+  --primitive-white: #FFFFFF;
+  --primitive-sand-border: #DDD4C6;
+
+  --primitive-olive: #3A4E3A;
+  --primitive-olive-soft: #EBF0EA;
+
+  --primitive-pool: #257384;
+  --primitive-pool-soft: #E4F2F5;
+
+  /* Layer 2: Semantic Tokens */
+  --color-obsidian: var(--primitive-obsidian);
+  --color-charcoal: var(--primitive-charcoal);
+  --color-charcoal-soft: var(--primitive-charcoal-soft);
+  --color-ink: var(--primitive-stone-ink);
+  --color-muted-foreground: var(--primitive-stone-muted);
+
+  --color-primary: var(--primitive-amber-main);
+  --color-primary-dark: var(--primitive-amber-dark);
+  --color-primary-glow: var(--primitive-amber-glow);
+  --color-primary-soft: var(--primitive-amber-soft);
+
+  --color-background: var(--primitive-linen);
+  --color-surface: var(--primitive-travertine);
+  --color-card: var(--primitive-white);
+  --color-border: var(--primitive-sand-border);
+
+  --color-olive: var(--primitive-olive);
+  --color-olive-soft: var(--primitive-olive-soft);
+  --color-pool: var(--primitive-pool);
+  --color-pool-soft: var(--primitive-pool-soft);
+
+  /* Typography */
+  --font-heading: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+
+  /* Radii & Shadows */
+  --radius-card: 0.75rem;
+  --radius-pill: 9999px;
+  --shadow-editorial: 0 22px 50px -24px rgba(18, 22, 24, 0.28);
+  --shadow-card: 0 10px 30px -18px rgba(18, 22, 24, 0.16);
+}
+
+/* Base editorial polish */
+html {
+  background-color: var(--color-background);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+  max-width: 100%;
+}
+
+body {
+  background-color: var(--color-background);
+  color: var(--color-ink);
+  overflow-x: clip;
+  max-width: 100%;
+}
+
+.font-heading {
+  font-family: var(--font-heading);
+}
+
+/* Architectural hairline divider */
+.rule-amber {
+  height: 1px;
+  background: linear-gradient(90deg, rgba(184, 118, 56, 0.75), rgba(184, 118, 56, 0.15) 70%, transparent);
+}
+
+/* Subtle masonry/editorial image zoom */
+.gallery-card img {
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), filter 0.4s ease;
+  will-change: transform;
+}
+
+.gallery-card:hover img {
+  transform: scale(1.045);
+}
+
+/* Keyboard focus ring */
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* Lightbox transitions */
+.lightbox-backdrop {
+  background: rgba(12, 15, 17, 0.96);
+  backdrop-filter: blur(8px);
+}
+
+/* Hide scrollbars on horizontal filmstrip */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .gallery-card img,
+  * {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

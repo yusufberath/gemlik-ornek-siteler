@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Duru Bungalov Bursa A-Frame Icon">
+  <title>Duru Bungalov Bursa</title>
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="#1A1F22"/>
+  <rect x="4" y="4" width="56" height="56" rx="12" fill="none" stroke="#B87638" stroke-opacity="0.45" stroke-width="1"/>
+  <!-- Outer A-frame roofline -->
+  <path d="M32 13L50 47H14L32 13Z" fill="none" stroke="#E5BA85" stroke-width="2.4" stroke-linejoin="round"/>
+  <!-- Inner timber beam -->
+  <path d="M21 47L32 26L43 47" fill="none" stroke="#B87638" stroke-width="1.6" stroke-linejoin="round"/>
+  <!-- Signature circular loft window -->
+  <circle cx="32" cy="30.5" r="4.2" fill="#E5BA85"/>
+  <circle cx="32" cy="30.5" r="2.2" fill="#1A1F22"/>
+  <!-- Warm timber deck & pool water reflection line -->
+  <line x1="11" y1="47" x2="53" y2="47" stroke="#E5BA85" stroke-width="2" stroke-linecap="round"/>
+  <line x1="18" y1="51.5" x2="46" y2="51.5" stroke="#257384" stroke-width="1.8" stroke-linecap="round"/>
+</svg>
