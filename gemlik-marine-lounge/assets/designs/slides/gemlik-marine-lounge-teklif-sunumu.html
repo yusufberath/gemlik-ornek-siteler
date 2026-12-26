@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Önce / Sonra Teklif Sunumu — Gemlik Marine Lounge</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../design-tokens.css">
+  <link rel="stylesheet" href="../../css/slide-animations.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: var(--slide-bg);
+      color: var(--slide-text);
+      font-family: var(--typography-font-body);
+      overflow: hidden;
+      min-height: 100vh;
+    }
+    .progress-bar { position: fixed; top: 0; left: 0; height: 4px; background: var(--primitive-gradient-amber); transition: width var(--duration-slow) ease; z-index: 1000; }
+    .slide-deck { position: relative; width: 100vw; height: 100vh; overflow: hidden; }
+    @media (min-width: 769px) {
+      .slide-deck { max-width: calc(100vh * 16 / 9); max-height: calc(100vw * 9 / 16); margin: auto; position: absolute; inset: 0; }
+    }
+    .slide {
+      position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center;
+      padding: 46px 60px 84px; opacity: 0; visibility: hidden; transition: opacity var(--duration-slow) ease;
+      background: var(--slide-bg); overflow: hidden;
+    }
+    .slide.active { opacity: 1; visibility: visible; }
+    .bg-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.28; }
+    .bg-overlay { position: absolute; inset: 0; background: var(--slide-overlay-dark); }
+    .content { position: relative; z-index: 2; width: 100%; max-width: 1140px; display: flex; flex-direction: column; align-items: center; gap: 18px; }
+
+    .eyebrow { font-size: 11px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--color-amber-light); padding: 6px 14px; border-radius: var(--radius-full); border: 1px solid var(--slide-border); background: var(--slide-surface); }
+    h1, h2, h3 { font-family: var(--typography-font-heading); color: var(--slide-text); }
+    .hero-title { font-size: clamp(38px, 5.4vw, 68px); line-height: 1.04; background: var(--primitive-gradient-primary); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .heading { font-size: clamp(28px, 3.8vw, 46px); line-height: 1.1; }
+    .lead { font-size: clamp(14px, 1.4vw, 18px); line-height: 1.55; color: var(--slide-text-muted); max-width: 780px; }
+
+    .grid-2 { width: 100%; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; align-items: stretch; text-align: left; }
+    .grid-3 { width: 100%; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; text-align: left; }
+    .grid-4 { width: 100%; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; text-align: left; }
+
+    .panel { background: var(--slide-surface); border: 1px solid var(--slide-border); border-radius: var(--radius-xl); padding: 20px; display: flex; flex-direction: column; gap: 10px; }
+    .panel-highlight { background: var(--slide-surface-elevated); border: 2px solid var(--color-amber); transform: scale(1.03); }
+    .panel-danger { background: var(--slide-danger-tint); border: 1px solid var(--color-danger); }
+    .panel-amber { background: var(--slide-amber-tint); border: 1px solid var(--color-amber); }
+    .panel-sea { background: var(--slide-sea-tint); border: 1px solid var(--color-sea); }
+
+    .stat-num { font-family: var(--typography-font-heading); font-size: clamp(32px, 3.5vw, 48px); font-weight: 700; color: var(--color-amber); line-height: 1; }
+    .price-num { font-family: var(--typography-font-heading); font-size: clamp(28px, 3vw, 40px); font-weight: 700; color: var(--slide-text); }
+    .badge-pop { align-self: flex-start; padding: 4px 10px; border-radius: var(--radius-full); background: var(--color-amber); color: var(--color-primary-dark); font-size: 10px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; }
+    .badge-old { align-self: flex-start; padding: 4px 10px; border-radius: var(--radius-full); background: var(--color-danger); color: var(--color-on-primary); font-size: 10px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; }
+    .badge-new { align-self: flex-start; padding: 4px 10px; border-radius: var(--radius-full); background: var(--color-success); color: var(--color-on-primary); font-size: 10px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; }
+
+    .shot { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: var(--radius-lg); border: 1px solid var(--slide-border); }
+    .shot-muted { opacity: 0.85; filter: saturate(0.75); }
+    .chart-box { width: 100%; height: clamp(220px, 36vh, 300px); background: var(--slide-surface); border: 1px solid var(--slide-border); border-radius: var(--radius-xl); padding: 14px; }
+
+    .list { list-style: none; display: flex; flex-direction: column; gap: 7px; font-size: 13.5px; color: var(--slide-text); line-height: 1.45; }
+    .list li::before { content: "• "; color: var(--color-amber); font-weight: 700; }
+    .accent-label { font-size: 11px; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase; color: var(--color-amber-light); }
+    .small { font-size: 12.5px; color: var(--slide-text-muted); line-height: 1.45; }
+    .logo-mark { width: 72px; height: 72px; border-radius: var(--radius-full); }
+
+    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 6px; }
+    .cta { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 0 26px; border-radius: var(--radius-md); background: var(--color-amber); color: var(--color-primary-dark); font-size: 14px; font-weight: 800; text-decoration: none; }
+    .cta-ghost { background: var(--slide-surface-elevated); color: var(--slide-text); border: 1px solid var(--slide-border); }
+
+    .nav-controls { position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 14px; z-index: 1000; background: var(--slide-surface); border: 1px solid var(--slide-border); padding: 7px 16px; border-radius: var(--radius-full); }
+    .nav-btn { width: 36px; height: 36px; border-radius: var(--radius-full); border: 1px solid var(--slide-border); background: var(--slide-surface-elevated); color: var(--slide-text); font-size: 15px; cursor: pointer; }
+    .nav-btn:hover { border-color: var(--color-amber); color: var(--color-amber); }
+    .nav-btn:focus-visible { outline: 2px solid var(--color-amber); outline-offset: 2px; }
+    .counter { font-size: 12.5px; font-weight: 700; color: var(--slide-text-muted); min-width: 56px; text-align: center; }
+
+    .brand-corner { position: fixed; top: 16px; left: 22px; z-index: 900; font-size: 11px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--slide-text-muted); }
+    .home-corner { position: fixed; top: 12px; right: 22px; z-index: 900; font-size: 12px; font-weight: 700; color: var(--slide-text); text-decoration: none; padding: 6px 14px; border-radius: var(--radius-full); border: 1px solid var(--slide-border); background: var(--slide-surface); }
+
+    @media (max-width: 768px) {
+      .slide { padding: 54px 18px 80px; overflow-y: auto; justify-content: flex-start; }
+      .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+      .panel-highlight { transform: none; }
+      .brand-corner { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="progress-bar" id="progressBar"></div>
+  <div class="brand-corner">Gemlik Marine Lounge · Yeniden Tasarım Teklifi</div>
+  <a href="../../../index.html" class="home-corner">Canlı Demoyu Aç</a>
+
+  <div class="slide-deck">
+    <!-- Slide 1: Cover -->
+    <section class="slide active" aria-label="Kapak">
+      <img src="../../images/hero-marine-terrace.jpg" alt="" class="bg-photo">
+      <div class="bg-overlay"></div>
+      <div class="content animate-fade-up">
+        <img src="../../logos/logo-icon.svg" alt="Marine Lounge" class="logo-mark">
+        <span class="eyebrow">Dijital Dönüşüm &amp; Yeniden Tasarım Teklifi</span>
+        <h1 class="hero-title">Sahilin En İyi Konumuna<br>Yakışan Dijital Vitrin</h1>
+        <p class="lead">Gemlik Marine Lounge için mevcut <strong>eatbu.com</strong> sitesinin teknik analizi, canlı yeni tasarım demosu, tek kaynaklı QR menü ve fiyat teklifi.</p>
+        <div class="cta-row">
+          <a href="../../../index.html" class="cta">Yeni Web Demosu</a>
+          <a href="../../../menu.html" class="cta cta-ghost">Tek Kaynak QR Menü</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 2: Eatbu Audit -->
+    <section class="slide" aria-label="Mevcut Site Denetimi">
+      <div class="content">
+        <span class="eyebrow">02 · Mevcut Site Denetimi (eatbu.com)</span>
+        <h2 class="heading">Şu Anki Sitede Tespit Edilen 6 Kritik Eksik</h2>
+        <div class="grid-3 animate-stagger">
+          <div class="panel panel-danger"><span class="accent-label">01 · Hatalı Saat</span><h3>14:00 – 20:00 Yazıyor</h3><p class="small">Gerçekte <strong>08:00–00:00</strong> açıksınız. Sabah kahvaltısı ve akşam lounge müşterisi kapalı sanıyor.</p></div>
+          <div class="panel panel-danger"><span class="accent-label">02 · Bozuk Çeviri</span><h3>"nn" Kod Artıkları</h3><p class="small">Otomatik çeviri metinlerinde ham <em>"nn"</em> karakterleri, <em>"kafene uğrayın"</em> ve <em>"Türk yakınımdaki mutfak"</em> başlığı var.</p></div>
+          <div class="panel panel-danger"><span class="accent-label">03 · Yanlış Adres</span><h3>Posta Kodu 016100</h3><p class="small">Gemlik <strong>16600</strong> yerine hatalı posta kodu ve tıklama engelli gri dünya haritası görünüyor.</p></div>
+          <div class="panel"><span class="accent-label">04 · Menü Yok</span><h3>Sıfır Fiyat Şeffaflığı</h3><p class="small">Google yorumlarındaki çift menü algısına rağmen sitede tek bir menü öğesi veya QR linki yok.</p></div>
+          <div class="panel"><span class="accent-label">05 · İletişim Yok</span><h3>Telefon &amp; WhatsApp Eksik</h3><p class="small">Özel kutlama teklifi verilmesine rağmen <strong>0536 306 70 80</strong> numarası sitede hiç yer almıyor.</p></div>
+          <div class="panel"><span class="accent-label">06 · Marka Kaybı</span><h3>Stok Kahve Fotoğrafı</h3><p class="small">Deniz manzaranız, pergola atmosferiniz ve ışıklı çapa logonuz sitede hiç görünmüyor.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 3: REAL Before / After -->
+    <section class="slide" aria-label="Önce ve Sonra Karşılaştırması">
+      <div class="content">
+        <span class="eyebrow">03 · Önce / Sonra Karşılaştırması</span>
+        <h2 class="heading">Aynı İşletme, Tamamen Farklı İlk İzlenim</h2>
+        <div class="grid-2 animate-stagger">
+          <div class="panel panel-danger">
+            <span class="badge-old">Önce · Mevcut Eatbu Sitesi</span>
+            <img src="../../images/old-site-before.png" alt="Mevcut gemlik-marine-lounge.eatbu.com ekran görüntüsü" class="shot shot-muted">
+            <ul class="list">
+              <li>Stok kahve görseli, çapa logosu ve çağrı butonu yok</li>
+              <li>Yanlış saatler (14:00–20:00) ve bozuk çeviri metni</li>
+              <li>QR menü, WhatsApp ve rezervasyon yolu yok</li>
+            </ul>
+          </div>
+          <div class="panel panel-sea">
+            <span class="badge-new">Sonra · Hazırlanan Yeni Tasarım</span>
+            <img src="../../images/hero-marine-terrace.jpg" alt="Yeni Gemlik Marine Lounge sahil pergola tasarımı" class="shot">
+            <ul class="list">
+              <li>Denize sıfır pergola atmosferi &amp; Marmara laciverti kimlik</li>
+              <li>Doğru saatler (08:00–00:00) &amp; tek tıkla QR menü + rezervasyon</li>
+              <li>Dürüst otopark rehberi &amp; 4/4 tekerlekli sandalye erişimi</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 4: Google Reviews Analysis (Chart.js #1) -->
+    <section class="slide" aria-label="Google Yorum Analizi">
+      <div class="content">
+        <span class="eyebrow">04 · Google Haritalar Veri Analizi</span>
+        <h2 class="heading">419 Yorumun Gücü ve Güven Fırsatı</h2>
+        <div class="grid-2 animate-stagger">
+          <div class="chart-box">
+            <canvas id="ratingChart" aria-label="419 Google yorumu yıldız dağılımı grafiği"></canvas>
+          </div>
+          <div class="panel panel-amber">
+            <p class="stat-num">3,9 / 5</p>
+            <p class="small"><strong>240 adet 5★</strong> — Konum, deniz manzarası, waffle ve çocuk parkına yakınlık çok seviliyor.</p>
+            <ul class="list">
+              <li><strong>66 adet 1★</strong> yorumun büyük kısmı: çift menü / kampanya fiyat farkı, servis gecikmesi ve park yeri zorluğu.</li>
+              <li><strong>Çözümümüz:</strong> Tek kaynaklı şeffaf QR menü + açık otopark rehberi + nazik yanıt şablonları.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 5: Cost of Inaction -->
+    <section class="slide" aria-label="Hareketsizliğin Maliyeti">
+      <div class="content">
+        <span class="eyebrow">05 · Fırsat Maliyeti</span>
+        <h2 class="heading">Her Gün Kaçan Misafir Akışı</h2>
+        <div class="grid-3 animate-stagger">
+          <div class="panel panel-danger"><h3>Kayıp Sabah Kahvaltısı</h3><p class="small">Sitede 14:00 açılış gören aileler hafta sonu serpme kahvaltı için başka sahil mekânlarına yöneliyor.</p></div>
+          <div class="panel panel-amber"><h3>Kayıp Özel Kutlamalar</h3><p class="small">Doğum günü ve grup rezervasyonu için WhatsApp veya form olmayınca talep hızla soğuyor.</p></div>
+          <div class="panel"><h3>Düşük Güven Algısı</h3><p class="small">Bozuk çevirili ücretsiz alt alan adı, denize sıfır kaliteli bir lounge imajına zarar veriyor.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 6: Solution Architecture -->
+    <section class="slide" aria-label="Çözüm Mimarisi">
+      <div class="content">
+        <span class="eyebrow">06 · Yeni 4 Sütunlu Çözüm</span>
+        <h2 class="heading">Estetik, Şeffaf ve Satış Odaklı Altyapı</h2>
+        <div class="grid-4 animate-stagger">
+          <div class="panel panel-sea"><span class="accent-label">01</span><h3>Özel Web Sitesi</h3><p class="small">Sabah, gündüz ve akşam deneyim sekmeleriyle 08:00–00:00 tam atmosfer anlatımı.</p></div>
+          <div class="panel panel-amber"><span class="accent-label">02</span><h3>Tek Kaynak QR Menü</h3><p class="small">Standart ürünler ve avantajlı kombineler aynı listede; çift menü algısına son.</p></div>
+          <div class="panel"><span class="accent-label">03</span><h3>WhatsApp Rezervasyon</h3><p class="small">Doğum günü ve aile sofraları için tek tıkla hazır mesaj üreten rezervasyon formu.</p></div>
+          <div class="panel"><span class="accent-label">04</span><h3>Ulaşım &amp; 4/4 Erişim</h3><p class="small">Dürüst otopark yönlendirmesi, tekerlekli sandalye rozetleri ve canlı Google Harita.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 7: Live Demo Showcase -->
+    <section class="slide" aria-label="Canlı Demo Dosyaları">
+      <div class="content">
+        <span class="eyebrow">07 · Hazır Canlı Demo</span>
+        <h2 class="heading">Tasarım Şu An İncelemeye Hazır</h2>
+        <div class="grid-2 animate-stagger">
+          <div class="grid-2">
+            <img src="../../images/serpme-kahvalti.jpg" alt="Serpme kahvaltı" class="shot">
+            <img src="../../images/signature-waffle-coffee.jpg" alt="Waffle ve kahve" class="shot">
+          </div>
+          <div class="panel">
+            <h3>Teslim Edilecek Hazır Modüller</h3>
+            <ul class="list">
+              <li><strong>Ana Web Sitesi:</strong> Mobil &amp; masaüstü tam uyumlu tasarım.</li>
+              <li><strong>QR Menü + Stand:</strong> Arama filtreli menü ve masa kartı önizlemesi.</li>
+              <li><strong>CIP &amp; Banner Seti:</strong> 4 sosyal medya boyutu, kartvizit, bardak &amp; tabela uyumu.</li>
+              <li><strong>Bonus:</strong> 3 profesyonel Google yorum yanıt şablonu.</li>
+            </ul>
+            <div class="cta-row">
+              <a href="../../../index.html" class="cta">Web Demosunu Aç</a>
+              <a href="../../../cip-showcase.html" class="cta cta-ghost">CIP Dosyası</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 8: Projection (Chart.js #2) -->
+    <section class="slide" aria-label="6 Aylık Projeksiyon">
+      <div class="content">
+        <span class="eyebrow">08 · Örnek Etki Projeksiyonu</span>
+        <h2 class="heading">Doğru Saatler + QR Menü + WhatsApp Etkisi</h2>
+        <div class="grid-2 animate-stagger">
+          <div class="chart-box">
+            <canvas id="roiChart" aria-label="6 aylık dijital etkileşim projeksiyonu"></canvas>
+          </div>
+          <div class="panel panel-amber">
+            <span class="accent-label">Örnek Hesaplama</span>
+            <h3>Kısa Sürede Kendini Amorti Eder</h3>
+            <p class="small">Sabah kahvaltısı ve özel kutlamalardan gelen ayda yalnızca <strong>10–12 ekstra masa</strong>, tek seferlik yenileme yatırımını birkaç ay içinde fazlasıyla karşılar.</p>
+            <p class="small"><em>* Grafik değerleri benzer yerel işletme dönüşüm senaryolarına dayalı örnek projeksiyondur.</em></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 9: Pricing -->
+    <section class="slide" aria-label="Fiyat Teklifi Paketleri">
+      <div class="content">
+        <span class="eyebrow">09 · Şeffaf Fiyat Teklifi</span>
+        <h2 class="heading">Gemlik Marine Lounge İçin 3 Esnek Paket</h2>
+        <div class="grid-3 animate-stagger">
+          <div class="panel">
+            <span class="accent-label">SAHİL VİTRİN</span>
+            <p class="price-num">₺11.500</p>
+            <ul class="list">
+              <li>Özel tasarım yeni web sitesi</li>
+              <li>Doğru saatler (08:00–00:00) &amp; harita</li>
+              <li>4/4 erişim &amp; otopark rehberi</li>
+              <li>Teslim: 4–5 iş günü</li>
+            </ul>
+          </div>
+          <div class="panel panel-highlight">
+            <span class="badge-pop">Önerilen Paket</span>
+            <span class="accent-label">MARINE PRO + QR MENÜ</span>
+            <p class="price-num">₺16.900</p>
+            <ul class="list">
+              <li>Sahil Vitrin’deki tüm özellikler</li>
+              <li>Tek kaynak şeffaf mobil QR menü</li>
+              <li>Baskıya hazır Masa QR Standı</li>
+              <li>WhatsApp rezervasyon &amp; kutlama formu</li>
+              <li>30 gün ücretsiz fiyat güncelleme desteği</li>
+            </ul>
+          </div>
+          <div class="panel">
+            <span class="accent-label">TAM MARKA &amp; DÖNÜŞÜM</span>
+            <p class="price-num">₺24.500</p>
+            <ul class="list">
+              <li>Marine Pro’daki tüm özellikler</li>
+              <li>Çapa logo varyantları &amp; CIP mockupları</li>
+              <li>4 format sosyal medya banner seti</li>
+              <li>Google İşletme Profili optimizasyonu</li>
+              <li>60 gün ücretsiz destek</li>
+            </ul>
+          </div>
+        </div>
+        <p class="small">Yıllık alan adı (.com.tr/.com) + hosting + SSL ortalama ₺1.400–₺2.200 olup işletme adına tescil edilir. Komisyon yoktur.</p>
+      </div>
+    </section>
+
+    <!-- Slide 10: Transition & FAQ -->
+    <section class="slide" aria-label="Geçiş Planı ve SSS">
+      <div class="content">
+        <span class="eyebrow">10 · Sorunsuz Geçiş &amp; SSS</span>
+        <h2 class="heading">eatbu.com’dan 5–7 İş Gününde Kesintisiz Geçiş</h2>
+        <div class="grid-2 animate-stagger">
+          <div class="panel">
+            <span class="accent-label">Çalışma Takvimi &amp; Ödeme</span>
+            <ul class="list">
+              <li><strong>1. Gün:</strong> Paket seçimi, güncel fiyat listesi ve varsa özel fotoğrafların alınması.</li>
+              <li><strong>2–5. Gün:</strong> Resmi fiyatlar ve metinlerin tek kaynaklı QR menüye işlenmesi.</li>
+              <li><strong>6–7. Gün:</strong> Alan adı bağlantısı, Google profil güncellemesi ve canlı yayın.</li>
+              <li><strong>Ödeme:</strong> %50 başlangıç, %50 onay sonrası teslimde.</li>
+            </ul>
+          </div>
+          <div class="panel">
+            <span class="accent-label">Sık Sorulanlar</span>
+            <ul class="list">
+              <li><strong>"İleride vale eklersek?"</strong> — Otopark kartına tek satırla <em>"Vale Hizmeti Mevcut"</em> rozeti anında eklenir.</li>
+              <li><strong>"Fiyat değişirse?"</strong> — Yeni listeyi WhatsApp’tan paylaşmanız yeterli, aynı gün güncellenir.</li>
+              <li><strong>"Yorum yanıtları?"</strong> — Hazırlanan 3 diplomatik yanıt şablonu hediye olarak dahildir.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 11: CTA -->
+    <section class="slide" aria-label="Sonraki Adım">
+      <img src="../../images/evening-lounge-ambiance.jpg" alt="" class="bg-photo">
+      <div class="bg-overlay"></div>
+      <div class="content animate-fade-up">
+        <img src="../../logos/logo-icon.svg" alt="Marine Lounge" class="logo-mark">
+        <span class="eyebrow">11 · Sonraki Adım</span>
+        <h2 class="hero-title">Bir Kahve Eşliğinde Yayına Alalım</h2>
+        <p class="lead">Hazır demoyu beğendiyseniz güncel fiyat listenizi ekleyelim, <strong>eatbu.com</strong> yerine kendi profesyonel alan adınızla 1 hafta içinde yayına geçelim.</p>
+        <div class="cta-row">
+          <a href="../../../index.html" class="cta">Ana Web Sitesi Demosu</a>
+          <a href="../../../menu.html" class="cta cta-ghost">QR Menü Demosu</a>
+          <a href="../../banners/marine-lansman/banners-showcase.html" class="cta cta-ghost">Banner Seti</a>
+        </div>
+        <p class="small">Gemlik Marine Lounge · Demirsubaşı, İskele Cd. No:15, 16600 Gemlik/Bursa · 0536 306 70 80</p>
+      </div>
+    </section>
+  </div>
+
+  <nav class="nav-controls" aria-label="Slayt kontrolleri">
+    <button class="nav-btn" type="button" id="prevBtn" aria-label="Önceki slayt">←</button>
+    <span class="counter"><span id="current">1</span> / <span id="total">11</span></span>
+    <button class="nav-btn" type="button" id="nextBtn" aria-label="Sonraki slayt">→</button>
+  </nav>
+
+  <script>
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    let current = 1;
+    const total = slides.length;
+    document.getElementById('total').textContent = total;
+    function show(n) {
+      current = Math.max(1, Math.min(total, n));
+      slides.forEach((s, i) => s.classList.toggle('active', i === current - 1));
+      document.getElementById('current').textContent = current;
+      document.getElementById('progressBar').style.width = (current / total * 100) + '%';
+    }
+    document.getElementById('prevBtn').addEventListener('click', () => show(current - 1));
+    document.getElementById('nextBtn').addEventListener('click', () => show(current + 1));
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || (e.key === ' ' && e.target.tagName !== 'A' && e.target.tagName !== 'BUTTON')) { e.preventDefault(); show(current + 1); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); show(current - 1); }
+    });
+    const initialSlide = parseInt(new URLSearchParams(window.location.search).get('slide'), 10) || 1;
+    show(initialSlide);
+
+    const css = getComputedStyle(document.documentElement);
+    const cAmber = css.getPropertyValue('--color-amber').trim();
+    const cAmberLight = css.getPropertyValue('--color-amber-light').trim();
+    const cSea = css.getPropertyValue('--color-sea').trim();
+    const cSuccess = css.getPropertyValue('--color-success').trim();
+    const cDanger = css.getPropertyValue('--color-danger').trim();
+    const cText = css.getPropertyValue('--slide-text').trim();
+    const cMuted = css.getPropertyValue('--slide-text-muted').trim();
+    const cBorder = css.getPropertyValue('--slide-border').trim();
+
+    new Chart(document.getElementById('ratingChart'), {
+      type: 'bar',
+      data: {
+        labels: ['5★', '4★', '3★', '2★', '1★'],
+        datasets: [{
+          data: [240, 63, 32, 18, 66],
+          backgroundColor: [cSuccess, cSea, cAmber, cAmberLight, cDanger],
+          borderRadius: 8
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { display: false },
+          title: { display: true, text: 'Google Haritalar Yorum Dağılımı (419 Yorum)', color: cText, font: { size: 13, weight: 'bold' } }
+        },
+        scales: {
+          x: { grid: { display: false }, ticks: { color: cMuted } },
+          y: { grid: { color: cBorder }, ticks: { color: cMuted }, beginAtZero: true }
+        }
+      }
+    });
+
+    new Chart(document.getElementById('roiChart'), {
+      type: 'line',
+      data: {
+        labels: ['1. Ay', '2. Ay', '3. Ay', '4. Ay', '5. Ay', '6. Ay'],
+        datasets: [
+          { label: 'QR Menü & Site Ziyareti', data: [240, 410, 580, 740, 910, 1080], borderColor: cAmber, backgroundColor: cAmberLight, borderWidth: 3, tension: 0.35 },
+          { label: 'WhatsApp / Yol Tarifi Tıklaması', data: [75, 118, 162, 205, 250, 295], borderColor: cSea, backgroundColor: cSea, borderWidth: 3, tension: 0.35 }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { labels: { color: cText, font: { size: 11 } } },
+          title: { display: true, text: 'Örnek 6 Aylık Dijital Etkileşim Projeksiyonu', color: cText, font: { size: 13, weight: 'bold' } }
+        },
+        scales: {
+          x: { grid: { color: cBorder }, ticks: { color: cMuted } },
+          y: { grid: { color: cBorder }, ticks: { color: cMuted }, beginAtZero: true }
+        }
+      }
+    });
+  </script>
+</body>
+</html>

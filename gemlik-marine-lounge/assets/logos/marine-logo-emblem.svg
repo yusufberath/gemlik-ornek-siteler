@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-labelledby="gml-crest-title">
+  <title id="gml-crest-title">Gemlik Marine Lounge — Nautical Compass &amp; Anchor Crest</title>
+  <rect width="400" height="400" fill="#FFFFFF"/>
+
+  <!-- Outer fine compass bezel -->
+  <circle cx="200" cy="200" r="168" fill="#0F2942" stroke="#C48329" stroke-width="5"/>
+  <circle cx="200" cy="200" r="154" fill="none" stroke="#E2A84B" stroke-width="1.8" stroke-dasharray="2 8"/>
+  <circle cx="200" cy="200" r="142" fill="#0A1D30" stroke="#C48329" stroke-width="2.2"/>
+
+  <!-- Cardinal compass ticks -->
+  <g stroke="#E2A84B" stroke-linecap="round">
+    <line x1="200" y1="42" x2="200" y2="62" stroke-width="3"/>
+    <line x1="200" y1="338" x2="200" y2="358" stroke-width="3"/>
+    <line x1="42" y1="200" x2="62" y2="200" stroke-width="3"/>
+    <line x1="338" y1="200" x2="358" y2="200" stroke-width="3"/>
+  </g>
+  <!-- Diagonal compass diamonds -->
+  <g fill="#C48329">
+    <polygon points="200,52 204,58 200,64 196,58"/>
+    <polygon points="88,88 94,91 91,97 85,94"/>
+    <polygon points="312,88 315,94 309,97 306,91"/>
+    <polygon points="88,312 85,306 91,303 94,309"/>
+    <polygon points="312,312 306,309 309,303 315,306"/>
+  </g>
+
+  <!-- Subtle compass star behind anchor -->
+  <g fill="#1A3B5B" opacity="0.65">
+    <polygon points="200,82 212,188 200,200 188,188"/>
+    <polygon points="200,318 212,212 200,200 188,212"/>
+    <polygon points="82,200 188,188 200,200 188,212"/>
+    <polygon points="318,200 212,188 200,200 212,212"/>
+  </g>
+
+  <!-- Geometric Maritime Anchor -->
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Top shackle ring -->
+    <circle cx="200" cy="112" r="16" stroke="#E2A84B" stroke-width="6.5"/>
+    <circle cx="200" cy="112" r="6" fill="#0A1D30" stroke="#F8F6F1" stroke-width="2"/>
+    <!-- Vertical shaft -->
+    <line x1="200" y1="128" x2="200" y2="262" stroke="#F8F6F1" stroke-width="9"/>
+    <!-- Crossbar stock -->
+    <line x1="152" y1="158" x2="248" y2="158" stroke="#E2A84B" stroke-width="7"/>
+    <circle cx="150" cy="158" r="5" fill="#E2A84B"/>
+    <circle cx="250" cy="158" r="5" fill="#E2A84B"/>
+    <!-- Curved anchor arms -->
+    <path d="M126 218 C132 260, 162 280, 200 280 C238 280, 268 260, 274 218" stroke="#F8F6F1" stroke-width="9"/>
+    <!-- Fluke tips -->
+    <polygon points="116,222 128,198 142,220" fill="#E2A84B" stroke="#E2A84B" stroke-width="2"/>
+    <polygon points="258,220 272,198 284,222" fill="#E2A84B" stroke="#E2A84B" stroke-width="2"/>
+    <!-- Center collar band -->
+    <rect x="189" y="150" width="22" height="16" rx="4" fill="#0F2942" stroke="#E2A84B" stroke-width="3"/>
+  </g>
+
+  <!-- Minimalist Marmara wave motif below anchor -->
+  <path d="M128 302 C146 290, 164 314, 182 302 C200 290, 218 314, 236 302 C254 290, 266 308, 272 302" fill="none" stroke="#E2A84B" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M150 318 C166 310, 182 326, 200 318 C218 310, 234 326, 250 318" fill="none" stroke="#236477" stroke-width="3" stroke-linecap="round"/>
+</svg>

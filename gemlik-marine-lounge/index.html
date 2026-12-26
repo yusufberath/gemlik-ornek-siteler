@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="tr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gemlik Marine Lounge | Sahilde Kahvaltı, Waffle &amp; Akşam Keyfi</title>
+  <meta name="description" content="Gemlik İskele Caddesi'nde denize sıfır pergola terasta her gün 08:00–00:00 serpme kahvaltı, taze waffle, nitelikli kahve ve özel kutlamalar. Şeffaf tek kaynak QR menü.">
+  <meta property="og:title" content="Gemlik Marine Lounge — Marmara'ya Karşı Gündüzden Geceye Keyif">
+  <meta property="og:description" content="Demirsubaşı, İskele Cd. No:15, 16600 Gemlik/Bursa. Her gün 08:00–00:00. Telefon &amp; WhatsApp: 0536 306 70 80.">
+  <meta property="og:image" content="assets/images/hero-marine-terrace.jpg">
+  <link rel="icon" type="image/svg+xml" href="assets/logos/logo-icon.svg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/design-tokens.css">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: 'var(--color-primary)',
+            'primary-dark': 'var(--color-primary-dark)',
+            'primary-hover': 'var(--color-primary-hover)',
+            'primary-soft': 'var(--color-primary-soft)',
+            sea: 'var(--color-sea)',
+            accent: 'var(--color-accent)',
+            amber: 'var(--color-amber)',
+            'amber-light': 'var(--color-amber-light)',
+            'amber-soft': 'var(--color-amber-soft)',
+            background: 'var(--color-background)',
+            surface: 'var(--color-surface)',
+            card: 'var(--color-card)',
+            foreground: 'var(--color-foreground)',
+            'muted-foreground': 'var(--color-muted-foreground)',
+            border: 'var(--color-border)',
+            'border-strong': 'var(--color-border-strong)',
+            success: 'var(--color-success)',
+            'success-soft': 'var(--color-success-soft)'
+          },
+          fontFamily: {
+            heading: ['Cormorant Garamond', 'Georgia', 'serif'],
+            body: ['Plus Jakarta Sans', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: var(--color-background);
+      color: var(--color-foreground);
+      font-family: var(--typography-font-body);
+      -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, h3, .font-serif-display {
+      font-family: var(--typography-font-heading);
+    }
+    .hero-overlay { background: var(--primitive-gradient-hero); }
+    a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+      outline: 2px solid var(--color-ring);
+      outline-offset: 2px;
+    }
+    .dark-surface a:focus-visible, .dark-surface button:focus-visible {
+      outline-color: var(--color-amber);
+    }
+    dialog::backdrop {
+      background: rgba(7, 20, 34, 0.74);
+      backdrop-filter: blur(4px);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body class="overflow-x-hidden">
+  <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:bg-primary focus:text-white focus:px-4 focus:py-2.5 focus:rounded-lg focus:font-semibold">
+    Ana içeriğe atla
+  </a>
+
+  <!-- Sticky Glass-Ivory Header -->
+  <header class="sticky top-0 z-50 bg-background/95 backdrop-blur-md border-b border-border">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between gap-4">
+      <a href="#top" class="flex items-center gap-3 shrink-0 group" aria-label="Gemlik Marine Lounge ana sayfa">
+        <img src="assets/logos/logo-icon.svg" alt="Marine Lounge Çapa" class="w-11 h-11 rounded-full transition-transform duration-200 group-hover:scale-105" width="44" height="44">
+        <div class="leading-tight">
+          <span class="block text-base sm:text-lg font-extrabold tracking-[0.18em] text-primary">MARINE <span class="font-heading italic font-semibold tracking-normal text-accent text-xl">Lounge</span></span>
+          <span class="block text-[10px] font-bold tracking-[0.22em] text-muted-foreground uppercase">Gemlik · İskele Sahil</span>
+        </div>
+      </a>
+
+      <nav aria-label="Ana menü" class="hidden lg:flex items-center gap-6 text-sm font-semibold text-foreground">
+        <a href="#deneyim" class="hover:text-accent transition-colors">Deneyim</a>
+        <a href="#menu" class="hover:text-accent transition-colors">Menü</a>
+        <a href="#atmosfer" class="hover:text-accent transition-colors">Atmosfer</a>
+        <a href="#yorumlar" class="hover:text-accent transition-colors">Yorumlar</a>
+        <a href="#iletisim" class="hover:text-accent transition-colors">Ulaşım &amp; Rezervasyon</a>
+      </nav>
+
+      <div class="hidden sm:flex items-center gap-2.5 shrink-0">
+        <span class="hidden xl:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-success-soft text-success">
+          <span class="w-2 h-2 rounded-full bg-success" aria-hidden="true"></span>
+          <span>Her Gün 08:00–00:00</span>
+        </span>
+        <a href="menu.html" class="inline-flex items-center gap-1.5 min-h-[44px] px-4 rounded-lg border border-border-strong bg-card text-foreground text-sm font-semibold hover:border-primary hover:text-primary transition-colors">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 20h-3"/>
+          </svg>
+          <span>QR Menü</span>
+        </a>
+        <a href="tel:+905363067080" class="inline-flex items-center gap-1.5 min-h-[44px] px-4 rounded-lg bg-primary text-white text-sm font-semibold hover:bg-primary-hover transition-colors shadow-sm">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
+          </svg>
+          <span>Rezervasyon</span>
+        </a>
+      </div>
+
+      <button id="mobileMenuBtn" type="button" aria-expanded="false" aria-controls="mobileNav" aria-label="Menüyü aç veya kapat" class="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-lg border border-border-strong bg-card text-foreground">
+        <svg id="menuIconOpen" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+        <svg id="menuIconClose" class="w-5 h-5 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
+      </button>
+    </div>
+
+    <nav id="mobileNav" aria-label="Mobil menü" class="hidden lg:hidden border-t border-border bg-card px-4 py-4 space-y-2">
+      <a href="#deneyim" class="block px-3 py-2.5 rounded-lg text-base font-semibold hover:bg-surface">Deneyim</a>
+      <a href="#menu" class="block px-3 py-2.5 rounded-lg text-base font-semibold hover:bg-surface">Şeffaf Menü</a>
+      <a href="#atmosfer" class="block px-3 py-2.5 rounded-lg text-base font-semibold hover:bg-surface">Atmosfer &amp; Kutlama</a>
+      <a href="#yorumlar" class="block px-3 py-2.5 rounded-lg text-base font-semibold hover:bg-surface">Yorumlar</a>
+      <a href="#iletisim" class="block px-3 py-2.5 rounded-lg text-base font-semibold hover:bg-surface">Ulaşım &amp; Otopark</a>
+      <div class="pt-3 border-t border-border flex flex-col gap-2.5">
+        <a href="menu.html" class="w-full inline-flex items-center justify-center gap-2 min-h-[44px] rounded-lg border border-border-strong font-semibold text-foreground">QR Dijital Menü</a>
+        <a href="tel:+905363067080" class="w-full inline-flex items-center justify-center gap-2 min-h-[44px] rounded-lg bg-primary text-white font-semibold">Ara: 0536 306 70 80</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <!-- Hero Section -->
+    <section id="top" class="relative min-h-[600px] lg:min-h-[700px] flex items-center bg-primary-dark dark-surface overflow-hidden">
+      <img src="assets/images/hero-marine-terrace.jpg" alt="Denize sıfır pergola altında gün batımında Gemlik Marine Lounge terası" class="absolute inset-0 w-full h-full object-cover object-center" fetchpriority="high">
+      <div class="hero-overlay absolute inset-0" aria-hidden="true"></div>
+
+      <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24 w-full">
+        <div class="max-w-2xl space-y-6">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/25 backdrop-blur-sm">
+            <span class="w-2 h-2 rounded-full bg-amber" aria-hidden="true"></span>
+            <span class="text-[11px] font-bold tracking-[0.18em] uppercase text-amber-light">Demirsubaşı · İskele Cd. No:15 · Denize Sıfır</span>
+          </div>
+
+          <h1 class="text-5xl sm:text-6xl lg:text-7xl font-bold text-white leading-[1.03] tracking-tight">
+            Gemlik Sahilinde<br>
+            <span class="text-amber italic font-semibold">Gündüzden Geceye Keyif</span>
+          </h1>
+
+          <p class="text-base sm:text-lg text-white/90 leading-relaxed max-w-xl">
+            Sabah 08:00’de Marmara’ya karşı serpme kahvaltı, öğleden sonra taze waffle ve nitelikli kahve, gece 00:00’a kadar sıcak pergola altında dingin bir sahil deneyimi.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-3.5 pt-2">
+            <a href="menu.html" class="inline-flex items-center gap-2 min-h-[48px] px-6 rounded-lg bg-amber text-primary-dark text-sm sm:text-base font-bold hover:bg-amber-light transition-colors shadow-lg">
+              <span>Şeffaf QR Menüyü Gör</span>
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+            </a>
+            <a href="#iletisim" class="inline-flex items-center gap-2 min-h-[48px] px-6 rounded-lg bg-white/10 text-white border border-white/30 backdrop-blur-sm text-sm sm:text-base font-semibold hover:bg-white/20 transition-colors">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+              <span>Masa &amp; Kutlama Ayırt</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- 4-Stat Trust Strip -->
+        <div class="mt-12 lg:mt-16 grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 max-w-5xl">
+          <div class="bg-white/95 backdrop-blur-sm rounded-xl p-4 sm:p-5 border border-white/40 shadow-md">
+            <div class="flex items-center gap-1.5 text-success mb-1">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+              <span class="font-heading text-2xl font-bold text-foreground">08:00–00:00</span>
+            </div>
+            <p class="text-xs font-semibold text-muted-foreground">Haftanın 7 Günü Açık</p>
+          </div>
+          <div class="bg-white/95 backdrop-blur-sm rounded-xl p-4 sm:p-5 border border-white/40 shadow-md">
+            <div class="flex items-center gap-1.5 text-sea mb-1">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 12c2-3 4 3 6 0s4 3 6 0 4 3 6 0"/><path d="M2 17c2-3 4 3 6 0s4 3 6 0 4 3 6 0"/></svg>
+              <span class="font-heading text-2xl font-bold text-foreground">Denize Sıfır</span>
+            </div>
+            <p class="text-xs font-semibold text-muted-foreground">Çocuk Parkı &amp; İskele Yanı</p>
+          </div>
+          <div class="bg-white/95 backdrop-blur-sm rounded-xl p-4 sm:p-5 border border-white/40 shadow-md">
+            <div class="flex items-center gap-1.5 text-primary mb-1">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="4" r="2"/><path d="M10 9h4l-1 5h4l2 5M10 9l-2 6a4 4 0 0 0 6.5 3.1"/></svg>
+              <span class="font-heading text-2xl font-bold text-foreground">4/4 Erişim</span>
+            </div>
+            <p class="text-xs font-semibold text-muted-foreground">Tekerlekli Sandalyeye Tam Uygun</p>
+          </div>
+          <div class="bg-white/95 backdrop-blur-sm rounded-xl p-4 sm:p-5 border border-white/40 shadow-md">
+            <div class="flex items-center gap-1.5 text-accent mb-1">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+              <span class="font-heading text-2xl font-bold text-foreground">Tek Menü</span>
+            </div>
+            <p class="text-xs font-semibold text-muted-foreground">Şeffaf &amp; Güncel Fiyatlar</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Daypart Experience Section -->
+    <section id="deneyim" class="scroll-mt-20 py-16 lg:py-24 bg-background">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+          <div class="max-w-2xl space-y-2.5">
+            <span class="text-xs font-bold tracking-[0.2em] uppercase text-accent block">08:00’den 00:00’a Marine Deneyimi</span>
+            <h2 class="text-4xl sm:text-5xl font-bold text-foreground leading-tight">Günün Her Saati Başka Bir Atmosfer</h2>
+          </div>
+          <div role="tablist" aria-label="Günün saatleri" class="flex flex-wrap gap-2">
+            <button role="tab" type="button" id="day-sabah" aria-selected="true" aria-controls="panel-sabah" class="day-tab min-h-[44px] px-5 rounded-full text-xs sm:text-sm font-bold bg-primary text-white transition-colors">
+              08:00–13:00 · Sabah
+            </button>
+            <button role="tab" type="button" id="day-gunduz" aria-selected="false" aria-controls="panel-gunduz" tabindex="-1" class="day-tab min-h-[44px] px-5 rounded-full text-xs sm:text-sm font-bold bg-card border border-border-strong text-foreground hover:border-primary transition-colors">
+              13:00–19:00 · Gündüz
+            </button>
+            <button role="tab" type="button" id="day-aksam" aria-selected="false" aria-controls="panel-aksam" tabindex="-1" class="day-tab min-h-[44px] px-5 rounded-full text-xs sm:text-sm font-bold bg-card border border-border-strong text-foreground hover:border-primary transition-colors">
+              19:00–00:00 · Akşam
+            </button>
+          </div>
+        </div>
+
+        <!-- Sabah Panel -->
+        <div id="panel-sabah" role="tabpanel" aria-labelledby="day-sabah" class="day-panel grid lg:grid-cols-12 gap-8 lg:gap-12 items-center bg-card border border-border rounded-2xl p-6 sm:p-8 shadow-sm">
+          <div class="lg:col-span-6">
+            <img src="assets/images/serpme-kahvalti.jpg" alt="Gemlik zeytini, peynirler, reçel ve ince belli çay bardaklarıyla serpme kahvaltı" class="w-full aspect-[4/3] object-cover object-[center_70%] rounded-xl" loading="lazy">
+          </div>
+          <div class="lg:col-span-6 space-y-5">
+            <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-amber-soft text-accent">Hafta İçi &amp; Hafta Sonu Serpme Kahvaltı</span>
+            <h3 class="text-3xl sm:text-4xl font-bold text-foreground">Marmara Esintisiyle Uzun Sabah Sofraları</h3>
+            <p class="text-muted-foreground text-base leading-relaxed">
+              Gemlik siyah ve yeşil zeytini, yöresel peynir çeşitleri, sıcak menemen, bal-kaymak ve sınırsız taze demlenmiş çay eşliğinde ailece keyifli bir başlangıç. Çocuk parkına komşu konumuyla aileler için rahat bir nefes alanı.
+            </p>
+            <div class="flex flex-wrap gap-3 pt-1">
+              <a href="menu.html" class="inline-flex items-center gap-2 min-h-[44px] px-5 rounded-lg bg-primary text-white text-sm font-semibold hover:bg-primary-hover">Kahvaltı Menüsünü Gör</a>
+              <a href="#iletisim" class="inline-flex items-center gap-2 min-h-[44px] px-5 rounded-lg border border-border-strong text-foreground text-sm font-semibold hover:border-primary">Hafta Sonu Masa Ayırt</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Gündüz Panel -->
+        <div id="panel-gunduz" role="tabpanel" aria-labelledby="day-gunduz" class="day-panel hidden grid lg:grid-cols-12 gap-8 lg:gap-12 items-center bg-card border border-border rounded-2xl p-6 sm:p-8 shadow-sm">
+          <div class="lg:col-span-6">
+            <img src="assets/images/signature-waffle-coffee.jpg" alt="Yumuşacık taze waffle, taze meyveler, bal ve kahve" class="w-full aspect-[4/3] object-cover rounded-xl" loading="lazy">
+          </div>
+          <div class="lg:col-span-6 space-y-5">
+            <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-primary-soft text-primary">Waffle · Türk Kahvesi · Soğuk İçecekler</span>
+            <h3 class="text-3xl sm:text-4xl font-bold text-foreground">Taze Waffle &amp; Nitelikli Kahve Molası</h3>
+            <p class="text-muted-foreground text-base leading-relaxed">
+              Misafirlerimizin en çok övdüğü yumuşacık Klasik ve Meyveli Waffle çeşitleri, gümüş tepside ikramlı Türk kahvesi, buzlu latte ve serinletici limonata cam bardak sunumuyla gün ortasında denize karşı tatlı bir kaçamak.
+            </p>
+            <div class="flex flex-wrap gap-3 pt-1">
+              <a href="menu.html" class="inline-flex items-center gap-2 min-h-[44px] px-5 rounded-lg bg-primary text-white text-sm font-semibold hover:bg-primary-hover">Tatlı &amp; Kahve Listesi</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Akşam Panel -->
+        <div id="panel-aksam" role="tabpanel" aria-labelledby="day-aksam" class="day-panel hidden grid lg:grid-cols-12 gap-8 lg:gap-12 items-center bg-card border border-border rounded-2xl p-6 sm:p-8 shadow-sm">
+          <div class="lg:col-span-6">
+            <img src="assets/images/evening-lounge-ambiance.jpg" alt="Sıcak amber ışıklı akşam lounge oturma alanı" class="w-full aspect-[4/3] object-cover rounded-xl" loading="lazy">
+          </div>
+          <div class="lg:col-span-6 space-y-5">
+            <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-amber-soft text-accent">Pergola Lounge &amp; Özel Kutlamalar</span>
+            <h3 class="text-3xl sm:text-4xl font-bold text-foreground">Sıcak Amber Işığında Gece 00:00’a Kadar</h3>
+            <p class="text-muted-foreground text-base leading-relaxed">
+              Gün batımı sonrasında açılır-kapanır pergola tavanı ve sıcak aydınlatmasıyla doğum günü, kutlama ve kalabalık arkadaş buluşmalarına ev sahipliği yapıyoruz. Özel masa düzeni ve ikram planı için doğrudan WhatsApp’tan yazabilirsiniz.
+            </p>
+            <div class="flex flex-wrap gap-3 pt-1">
+              <a href="#iletisim" class="inline-flex items-center gap-2 min-h-[44px] px-5 rounded-lg bg-primary text-white text-sm font-semibold hover:bg-primary-hover">Kutlama Teklifi İste</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Single-Source Transparent Digital Menu Section -->
+    <section id="menu" class="scroll-mt-20 py-16 lg:py-24 bg-surface border-y border-border">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
+          <div class="max-w-2xl space-y-2.5">
+            <span class="text-xs font-bold tracking-[0.2em] uppercase text-accent block">Tek Kaynak Şeffaf QR Menü</span>
+            <h2 class="text-4xl sm:text-5xl font-bold text-foreground">Ayrı Menü Yok, Sürpriz Hesap Yok</h2>
+            <p class="text-base text-muted-foreground">Tüm standart ürünlerimiz ve avantajlı kahve-tatlı kombinelerimiz aynı dijital listede yer alır; sipariş öncesinde telefondan rahatça incelersiniz.</p>
+          </div>
+          <div class="flex flex-wrap gap-3 shrink-0">
+            <button id="openQrModalBtn" type="button" class="inline-flex items-center gap-2 min-h-[44px] px-4 rounded-lg border border-border-strong bg-card text-foreground text-sm font-semibold hover:border-primary">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 20h-3"/></svg>
+              <span>Masa QR Standını Önizle</span>
+            </button>
+            <a href="menu.html" class="inline-flex items-center gap-2 min-h-[44px] px-5 rounded-lg bg-primary text-white text-sm font-semibold hover:bg-primary-hover">
+              <span>Tam QR Menüyü Aç</span>
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M7 7h10v10"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div role="note" class="mb-8 flex items-start gap-3 px-4 py-3.5 rounded-xl bg-amber-soft border border-amber/50 text-foreground text-sm">
+          <svg class="w-5 h-5 text-accent shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
+          <p><strong>Tek Menü &amp; Demo Fiyat Bilgilendirmesi:</strong> Bu önizlemede fiyatlar <em>örnek/demo</em> olarak işaretlenmiştir. Yayına geçişte güncel resmi fiyatlar ve kombine koşulları işletme onayıyla tek listeden yayınlanır.</p>
+        </div>
+
+        <!-- Menu Category Tabs -->
+        <div role="tablist" aria-label="Menü kategorileri" class="flex flex-wrap gap-2 mb-8">
+          <button role="tab" type="button" id="mtab-kahvalti" aria-selected="true" aria-controls="mpanel-kahvalti" class="menu-tab min-h-[44px] px-5 rounded-full text-sm font-semibold bg-primary text-white transition-colors">Kahvaltı</button>
+          <button role="tab" type="button" id="mtab-waffle" aria-selected="false" aria-controls="mpanel-waffle" tabindex="-1" class="menu-tab min-h-[44px] px-5 rounded-full text-sm font-semibold bg-card border border-border-strong text-foreground hover:border-primary transition-colors">Waffle &amp; Tatlılar</button>
+          <button role="tab" type="button" id="mtab-kahve" aria-selected="false" aria-controls="mpanel-kahve" tabindex="-1" class="menu-tab min-h-[44px] px-5 rounded-full text-sm font-semibold bg-card border border-border-strong text-foreground hover:border-primary transition-colors">Kahve &amp; İçecekler</button>
+          <button role="tab" type="button" id="mtab-atistirma" aria-selected="false" aria-controls="mpanel-atistirma" tabindex="-1" class="menu-tab min-h-[44px] px-5 rounded-full text-sm font-semibold bg-card border border-border-strong text-foreground hover:border-primary transition-colors">Salata &amp; Atıştırmalık</button>
+          <button role="tab" type="button" id="mtab-kombine" aria-selected="false" aria-controls="mpanel-kombine" tabindex="-1" class="menu-tab min-h-[44px] px-5 rounded-full text-sm font-semibold bg-card border border-border-strong text-foreground hover:border-primary transition-colors">Avantajlı Kombine</button>
+        </div>
+
+        <div id="mpanel-kahvalti" role="tabpanel" aria-labelledby="mtab-kahvalti" class="menu-panel grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <article class="bg-card border border-border rounded-2xl p-6 shadow-sm flex flex-col justify-between gap-4">
+            <div class="space-y-2"><span class="px-2.5 py-1 rounded-full text-xs font-bold bg-amber-soft text-accent">İmza · 2 Kişilik</span><h3 class="text-2xl font-bold text-foreground">Serpme Kahvaltı</h3><p class="text-sm text-muted-foreground">Gemlik siyah &amp; yeşil zeytin, yöresel peynirler, reçel çeşitleri, bal-kaymak, sıcak menemen, simit ve sınırsız çay.</p></div>
+            <div class="pt-3 border-t border-border flex justify-between items-baseline"><span class="text-xs text-muted-foreground">Deniz kenarı terasta</span><span class="font-heading text-xl font-bold text-primary">₺— (Demo)</span></div>
+          </article>
+          <article class="bg-card border border-border rounded-2xl p-6 shadow-sm flex flex-col justify-between gap-4">
+            <div class="space-y-2"><span class="px-2.5 py-1 rounded-full text-xs font-bold bg-primary-soft text-primary">Sıcak</span><h3 class="text-2xl font-bold text-foreground">Sahanda Menemen</h3><p class="text-sm text-muted-foreground">Taze domates, yeşil biber ve tereyağı ile sipariş üzerine sıcak pişirilen klasik menemen.</p></div>
+            <div class="pt-3 border-t border-border flex justify-between items-baseline"><span class="text-xs text-muted-foreground">Taze ekmek ile</span><span class="font-heading text-xl font-bold text-primary">₺— (Demo)</span></div>
+          </article>
+          <article class="bg-card border border-border rounded-2xl p-6 shadow-sm flex flex-col justify-between gap-4">
+            <div class="space-y-2"><span class="px-2.5 py-1 rounded-full text-xs font-bold bg-surface text-foreground">Hızlı Başlangıç</span><h3 class="text-2xl font-bold text-foreground">Tek Kişilik Kahvaltı Tabağı</h3><p class="text-sm text-muted-foreground">Gemlik zeytini, beyaz ve kaşar peynir, söğüş domates-salatalık, haşlanmış yumurta ve ince belli çay.</p></div>
+            <div class="pt-3 border-t border-border flex justify-between items-baseline"><span class="text-xs text-muted-foreground">Her gün 08:00–13:00</span><span class="font-heading text-xl font-bold text-primary">₺— (Demo)</span></div>
+          </article>
+        </div>
+
+        <div id="mpanel-waffle" role="tabpanel" aria-labelledby="mtab-waffle" class="menu-panel hidden grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <article class="bg-card border border-border rounded-2xl p-6 shadow-sm flex flex-col justify-between gap-4">
+            <div class="space-y-2"><span class="px-2.5 py-1 rounded-full text-xs font-bold bg-amber-soft text-accent">Favori</span><h3 class="text-2xl font-bold text-foreground">Klasik Waffle</h3><p class="text-sm text-muted-foreground">Yumuşacık taze waffle hamuru, Belçika usulü çikolata sosu, muz, çilek ve Antep fıstığı.</p></div>
+            <div class="pt-3 border-t border-border flex justify-between items-baseline"><span class="text-xs text-muted-foreground">Taze hazırlanır</span><span class="font-heading text-xl font-bold text-primary">₺— (Demo)</span></div>
+          </article>
+          <article class="bg-card border border-border rounded-2xl p-6 shadow-sm flex flex-col justify-between gap-4">
+            <div class="space-y-2"><span class="px-2.5 py-1 rounded-full text-xs font-bold bg-primary-soft text-primary">Meyveli</span><h3 class="text-2xl font-bold text-foreground">Orman Meyveli Waffle</h3><p class="text-sm text-muted-foreground">Beyaz ve sütlü çikolata dokunuşu, böğürtlen, çilek ve çıtır fındık kırığı ile.</p></div>
+            <div class="pt-3 border-t border-border flex justify-between items-baseline"><span class="text-xs text-muted-foreground">Paylaşıma uygun</span><span class="font-heading text-xl font-bold text-primary">₺— (Demo)</span></div>
+          </article>
+          <article class="bg-card border border-border rounded-2xl p-6 shadow-sm flex flex-col justify-between gap-4">
+            <div class="space-y-2"><span class="px-2.5 py-1 rounded-full text-xs font-bold bg-surface text-foreground">Sıcak Tatlı</span><h3 class="text-2xl font-bold text-foreground">Akışkan Sufle</h3><p class="text-sm text-muted-foreground">Fırından yeni çıkmış akışkan çikolatalı sufle. İsteğe göre dondurma eşliğinde servis edilir.</p></div>
+            <div class="pt-3 border-t border-border flex justify-between items-baseline"><span class="text-xs text-muted-foreground">10–12 dk hazırlık</span><span class="font-heading text-xl font-bold text-primary">₺— (Demo)</span></div>
+          </article>
+        </div>
+
+        <div id="mpanel-kahve" role="tabpanel" aria-labelledby="mtab-kahve" class="menu-panel hidden grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <article class="bg-card border border-border rounded-2xl p-6 shadow-sm flex flex-col justify-between gap-4">
+            <div class="space-y-2"><span class="px-2.5 py-1 rounded-full text-xs font-bold bg-amber-soft text-accent">Geleneksel</span><h3 class="text-2xl font-bold text-foreground">Türk Kahvesi</h3><p class="text-sm text-muted-foreground">Özel gümüş tepside, soğuk su ve lokum ikramıyla köz tadında bol köpüklü Türk kahvesi.</p></div>
+            <div class="pt-3 border-t border-border flex justify-between items-baseline"><span class="text-xs text-muted-foreground">Tek / Duble</span><span class="font-heading text-xl font-bold text-primary">₺— (Demo)</span></div>
+          </article>
+          <article class="bg-card border border-border rounded-2xl p-6 shadow-sm flex flex-col justify-between gap-4">
+            <div class="space-y-2"><span class="px-2.5 py-1 rounded-full text-xs font-bold bg-primary-soft text-primary">Soğuk Bar</span><h3 class="text-2xl font-bold text-foreground">Iced Latte &amp; Cold Brew</h3><p class="text-sm text-muted-foreground">Taze çekilmiş espresso, soğuk süt ve isteğe bağlı aromalı şurup seçenekleriyle cam bardakta.</p></div>
+            <div class="pt-3 border-t border-border flex justify-between items-baseline"><span class="text-xs text-muted-foreground">Cam bardak sunumu</span><span class="font-heading text-xl font-bold text-primary">₺— (Demo)</span></div>
+          </article>
+          <article class="bg-card border border-border rounded-2xl p-6 shadow-sm flex flex-col justify-between gap-4">
+            <div class="space-y-2"><span class="px-2.5 py-1 rounded-full text-xs font-bold bg-surface text-foreground">Mevsimsel</span><h3 class="text-2xl font-bold text-foreground">Taze Limonata &amp; Sahlep</h3><p class="text-sm text-muted-foreground">Yazın naneli ev yapımı limonata, kışın tarçınlı sıcak sahlep ve bitki çayları.</p></div>
+            <div class="pt-3 border-t border-border flex justify-between items-baseline"><span class="text-xs text-muted-foreground">Taze servis</span><span class="font-heading text-xl font-bold text-primary">₺— (Demo)</span></div>
+          </article>
+        </div>
+
+        <div id="mpanel-atistirma" role="tabpanel" aria-labelledby="mtab-atistirma" class="menu-panel hidden grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <article class="bg-card border border-border rounded-2xl p-6 shadow-sm flex flex-col justify-between gap-4">
+            <div class="space-y-2"><span class="px-2.5 py-1 rounded-full text-xs font-bold bg-primary-soft text-primary">Kişiselleştirilebilir</span><h3 class="text-2xl font-bold text-foreground">Izgara Tavuklu Avokado Salata</h3><p class="text-sm text-muted-foreground">Mevsim yeşillikleri, olgun avokado ve jülyen ızgara tavuk. Özel sunum ve sos tercihlerinizi memnuniyetle belirtin.</p></div>
+            <div class="pt-3 border-t border-border flex justify-between items-baseline"><span class="text-xs text-muted-foreground">Hafif öğün</span><span class="font-heading text-xl font-bold text-primary">₺— (Demo)</span></div>
+          </article>
+          <article class="bg-card border border-border rounded-2xl p-6 shadow-sm flex flex-col justify-between gap-4">
+            <div class="space-y-2"><span class="px-2.5 py-1 rounded-full text-xs font-bold bg-surface text-foreground">Sıcak Wrap</span><h3 class="text-2xl font-bold text-foreground">Tavuk / Et Wrap Tabağı</h3><p class="text-sm text-muted-foreground">Sıcak lavaşta jülyen et veya tavuk, çıtır soğan halkaları ve patates kızartması ile servis edilir.</p></div>
+            <div class="pt-3 border-t border-border flex justify-between items-baseline"><span class="text-xs text-muted-foreground">Doyurucu porsiyon</span><span class="font-heading text-xl font-bold text-primary">₺— (Demo)</span></div>
+          </article>
+          <article class="bg-card border border-border rounded-2xl p-6 shadow-sm flex flex-col justify-between gap-4">
+            <div class="space-y-2"><span class="px-2.5 py-1 rounded-full text-xs font-bold bg-surface text-foreground">Paylaşımlık</span><h3 class="text-2xl font-bold text-foreground">Çıtır Sepet</h3><p class="text-sm text-muted-foreground">Sohbet eşliğinde paylaşmaya uygun çıtır atıştırmalık ve özel dip sos çeşitleri.</p></div>
+            <div class="pt-3 border-t border-border flex justify-between items-baseline"><span class="text-xs text-muted-foreground">Masaya ortaya</span><span class="font-heading text-xl font-bold text-primary">₺— (Demo)</span></div>
+          </article>
+        </div>
+
+        <div id="mpanel-kombine" role="tabpanel" aria-labelledby="mtab-kombine" class="menu-panel hidden grid sm:grid-cols-2 gap-6">
+          <article class="bg-card border-2 border-amber rounded-2xl p-6 shadow-sm flex flex-col justify-between gap-4">
+            <div class="space-y-2"><span class="px-2.5 py-1 rounded-full text-xs font-bold bg-amber-soft text-accent">Şeffaf Kombine · Tek Fiyat</span><h3 class="text-2xl font-bold text-foreground">Tatlı + Türk Kahvesi veya Çay</h3><p class="text-sm text-muted-foreground">Seçeceğiniz bir tatlı ile birlikte 1 adet Türk kahvesi veya demleme çay. Kombine içeriği ve net toplam tutar ayrı bir menü olmadan doğrudan burada gösterilir.</p></div>
+            <div class="pt-3 border-t border-border flex justify-between items-baseline"><span class="text-xs text-muted-foreground">Ayrı menü / sürpriz fark yok</span><span class="font-heading text-xl font-bold text-primary">₺— (Demo)</span></div>
+          </article>
+          <article class="bg-card border border-border rounded-2xl p-6 shadow-sm flex flex-col justify-between gap-4">
+            <div class="space-y-2"><span class="px-2.5 py-1 rounded-full text-xs font-bold bg-primary-soft text-primary">Grup &amp; Kutlama</span><h3 class="text-2xl font-bold text-foreground">Özel Kutlama &amp; Grup Kahvaltısı</h3><p class="text-sm text-muted-foreground">Doğum günü, nişan veya kalabalık aile buluşmalarınız için kişi sayısına özel önceden netleştirilmiş masa ve ikram paketi.</p></div>
+            <div class="pt-3 border-t border-border flex justify-between items-baseline"><span class="text-xs text-muted-foreground">WhatsApp’tan bilgi alın</span><span class="font-heading text-xl font-bold text-accent">Özel Fiyat</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Atmosphere & Private Events Band -->
+    <section id="atmosfer" class="scroll-mt-20 py-16 lg:py-24 bg-primary text-white dark-surface">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <div class="lg:col-span-5 space-y-6">
+          <span class="text-xs font-bold tracking-[0.2em] uppercase text-amber block">Mekân &amp; Özel Kutlamalar</span>
+          <h2 class="text-4xl sm:text-5xl font-bold leading-tight text-white">
+            Dört Mevsim Deniz Kenarı,<br>
+            <span class="text-amber italic font-semibold">Sıcak Lounge Konforu</span>
+          </h2>
+          <p class="text-white/85 text-base leading-relaxed">
+            Cam panellerle korunan sahil terasımız, açılır-kapanır amber ışıklı pergola tavanımız ve ferah kapalı salonumuzla yaz-kış aynı konforu sunuyoruz. İster baş başa kahve, ister 15 kişilik doğum günü kutlaması — her detayı önceden birlikte planlıyoruz.
+          </p>
+          <ul class="space-y-3 text-sm sm:text-base text-white/90">
+            <li class="flex items-start gap-3"><svg class="w-5 h-5 text-amber shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>Açık hava terası, kapalı yemek alanı ve koltuklu lounge oturma düzeni</span></li>
+            <li class="flex items-start gap-3"><svg class="w-5 h-5 text-amber shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>Çocuk parkına en yakın sahil konumu; aileler ve çocuklar için ideal</span></li>
+            <li class="flex items-start gap-3"><svg class="w-5 h-5 text-amber shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>Özel etkinlikler, sigara içme alanı, paket servisi ve nakit/VISA ödeme</span></li>
+          </ul>
+          <a href="#iletisim" class="inline-flex items-center gap-2 min-h-[44px] px-5 rounded-lg bg-amber text-primary-dark font-bold text-sm hover:bg-amber-light transition-colors">
+            <span>Etkinlik &amp; Masa Planla</span>
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+
+        <div class="lg:col-span-7 grid sm:grid-cols-2 gap-4 sm:gap-5">
+          <figure class="space-y-2.5">
+            <img src="assets/images/evening-lounge-ambiance.jpg" alt="Akşam aydınlatmalı lounge iç ve teras alanı" class="w-full aspect-[4/3] object-cover rounded-2xl border border-white/15 shadow-lg" loading="lazy">
+            <figcaption class="text-xs text-white/75 px-1">Sıcak aydınlatmalı pergola &amp; kapalı salon</figcaption>
+          </figure>
+          <figure class="space-y-2.5 sm:mt-8">
+            <img src="assets/images/signature-waffle-coffee.jpg" alt="Waffle ve kahve sunumu" class="w-full aspect-[4/3] object-cover rounded-2xl border border-white/15 shadow-lg" loading="lazy">
+            <figcaption class="text-xs text-white/75 px-1">Özel kutlama ikramları &amp; taze waffle sunumu</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Verified Google Reviews Section -->
+    <section id="yorumlar" class="scroll-mt-20 py-16 lg:py-24 bg-background">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid lg:grid-cols-12 gap-8 items-start mb-10">
+          <div class="lg:col-span-5 space-y-3">
+            <span class="text-xs font-bold tracking-[0.2em] uppercase text-accent block">Google Değerlendirmeleri</span>
+            <h2 class="text-4xl sm:text-5xl font-bold text-foreground">Misafirlerimizden Notlar</h2>
+            <p class="text-muted-foreground text-sm sm:text-base">Google Haritalar’daki 419 gerçek yorumun 240’ı tam 5 yıldız. Geri bildirimleri şeffaflıkla dinliyor, menü ve servisimizi sürekli geliştiriyoruz.</p>
+            <div class="flex items-center gap-4 pt-2">
+              <div class="text-5xl font-heading font-bold text-foreground">3,9</div>
+              <div>
+                <div class="text-accent text-lg tracking-wider" aria-label="5 üzerinden 3,9 yıldız">★★★★<span class="opacity-40">★</span></div>
+                <p class="text-xs font-semibold text-muted-foreground">419 Doğrulanmış Google Yorumu</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 bg-card border border-border rounded-2xl p-6 shadow-sm space-y-2.5" aria-label="Yıldız dağılımı">
+            <div class="flex items-center gap-3 text-sm"><span class="w-9 font-bold">5★</span><div class="flex-1 h-2.5 rounded-full bg-surface overflow-hidden"><div class="h-full bg-success rounded-full" style="width: 57.3%"></div></div><span class="w-10 text-right font-semibold text-muted-foreground">240</span></div>
+            <div class="flex items-center gap-3 text-sm"><span class="w-9 font-bold">4★</span><div class="flex-1 h-2.5 rounded-full bg-surface overflow-hidden"><div class="h-full bg-sea rounded-full" style="width: 15.0%"></div></div><span class="w-10 text-right font-semibold text-muted-foreground">63</span></div>
+            <div class="flex items-center gap-3 text-sm"><span class="w-9 font-bold">3★</span><div class="flex-1 h-2.5 rounded-full bg-surface overflow-hidden"><div class="h-full bg-amber rounded-full" style="width: 7.6%"></div></div><span class="w-10 text-right font-semibold text-muted-foreground">32</span></div>
+            <div class="flex items-center gap-3 text-sm"><span class="w-9 font-bold">2★</span><div class="flex-1 h-2.5 rounded-full bg-surface overflow-hidden"><div class="h-full bg-accent rounded-full" style="width: 4.3%"></div></div><span class="w-10 text-right font-semibold text-muted-foreground">18</span></div>
+            <div class="flex items-center gap-3 text-sm"><span class="w-9 font-bold">1★</span><div class="flex-1 h-2.5 rounded-full bg-surface overflow-hidden"><div class="h-full bg-primary rounded-full" style="width: 15.8%"></div></div><span class="w-10 text-right font-semibold text-muted-foreground">66</span></div>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between gap-4 mb-5">
+          <p id="carouselStatus" aria-live="polite" class="text-sm font-semibold text-muted-foreground">Sayfa 1 / 2 — Öne Çıkan Google Yorumları</p>
+          <div class="flex gap-2">
+            <button id="prevReviewBtn" type="button" aria-label="Önceki yorumlar" class="w-11 h-11 rounded-full border border-border-strong bg-card flex items-center justify-center hover:border-primary"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
+            <button id="nextReviewBtn" type="button" aria-label="Sonraki yorumlar" class="w-11 h-11 rounded-full border border-border-strong bg-card flex items-center justify-center hover:border-primary"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button>
+          </div>
+        </div>
+
+        <div data-review-page="0" class="review-page grid md:grid-cols-3 gap-6">
+          <article class="bg-card border border-border rounded-2xl p-6 shadow-sm flex flex-col justify-between gap-4">
+            <div class="space-y-3"><div class="text-accent text-sm font-bold">★★★★★</div><p class="text-sm sm:text-base italic leading-relaxed">"Hızlı servis, taze lezzetler... Denize ve çocuk parkına en yakın işletme olması aileler için büyük avantaj."</p></div>
+            <div class="pt-3 border-t border-border"><p class="font-bold text-sm">Büşra Çelebi</p><p class="text-xs text-muted-foreground">Google Yorumu · Hizmet 5 / Atmosfer 5</p></div>
+          </article>
+          <article class="bg-card border border-border rounded-2xl p-6 shadow-sm flex flex-col justify-between gap-4">
+            <div class="space-y-3"><div class="text-accent text-sm font-bold">★★★★★</div><p class="text-sm sm:text-base italic leading-relaxed">"Klasik Waffle’ı mutlaka deneyin; deniz manzarası eşliğinde keyifli bir mola için çok güzel bir nokta."</p></div>
+            <div class="pt-3 border-t border-border"><p class="font-bold text-sm">Taha Güler</p><p class="text-xs text-muted-foreground">Google Yorumu · 5 Yıldız</p></div>
+          </article>
+          <article class="bg-card border border-border rounded-2xl p-6 shadow-sm flex flex-col justify-between gap-4">
+            <div class="space-y-3"><div class="text-accent text-sm font-bold">★★★★★</div><p class="text-sm sm:text-base italic leading-relaxed">"Yumuşacık taze waffle’ları ve merkezi sahil konumuyla keyifle oturduğumuz bir mekân."</p></div>
+            <div class="pt-3 border-t border-border"><p class="font-bold text-sm">Emirhan Zanburkan</p><p class="text-xs text-muted-foreground">Google Yorumu · 5 Yıldız</p></div>
+          </article>
+        </div>
+
+        <div data-review-page="1" class="review-page hidden grid md:grid-cols-3 gap-6">
+          <article class="bg-card border border-border rounded-2xl p-6 shadow-sm flex flex-col justify-between gap-4">
+            <div class="space-y-3"><div class="text-accent text-sm font-bold">★★★★★</div><p class="text-sm sm:text-base italic leading-relaxed">"Temiz mekân, güler yüzlü servis. Kahve ve ice latte fiyatları da gayet dengeliydi."</p></div>
+            <div class="pt-3 border-t border-border"><p class="font-bold text-sm">koray göksu</p><p class="text-xs text-muted-foreground">Google Yorumu · 5 Yıldız</p></div>
+          </article>
+          <article class="bg-card border border-border rounded-2xl p-6 shadow-sm flex flex-col justify-between gap-4">
+            <div class="space-y-3"><div class="text-accent text-sm font-bold">★★★★☆</div><p class="text-sm sm:text-base italic leading-relaxed">"Merkezi sahil konumu ve ortamı çok güzel; serpme kahvaltıda Gemlik zeytinleri ayrıca öne çıkıyor."</p></div>
+            <div class="pt-3 border-t border-border"><p class="font-bold text-sm">Onur Kaya</p><p class="text-xs text-muted-foreground">Google Yorumu · Konum &amp; Atmosfer 4</p></div>
+          </article>
+          <article class="bg-card border border-border rounded-2xl p-6 shadow-sm flex flex-col justify-between gap-4">
+            <div class="space-y-3"><div class="text-accent text-sm font-bold">★★★★★</div><p class="text-sm sm:text-base italic leading-relaxed">"Geç kahvaltı için geldik, deniz kenarında sakin ve keyifli bir deneyim yaşadık."</p></div>
+            <div class="pt-3 border-t border-border"><p class="font-bold text-sm">Ali Kırar</p><p class="text-xs text-muted-foreground">Google Yorumu · Son Ziyaretçi</p></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Access, Honest Parking Guide, Map & WhatsApp Reservation -->
+    <section id="iletisim" class="scroll-mt-20 py-16 lg:py-24 bg-surface border-t border-border">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-2xl space-y-2.5 mb-10">
+          <span class="text-xs font-bold tracking-[0.2em] uppercase text-accent block">Ulaşım, Otopark &amp; Rezervasyon</span>
+          <h2 class="text-4xl sm:text-5xl font-bold text-foreground">İskele Sahilde Sizi Bekliyoruz</h2>
+          <p class="text-muted-foreground text-base">Doğru çalışma saatlerimiz, otopark rehberimiz ve özel kutlamalar için doğrudan WhatsApp rezervasyon hattımız.</p>
+        </div>
+
+        <div class="grid lg:grid-cols-12 gap-8 items-start">
+          <div class="lg:col-span-6 space-y-6">
+            <!-- Practical Info & Honest Parking Card -->
+            <div class="bg-card border border-border rounded-2xl p-6 shadow-sm space-y-5">
+              <div class="grid sm:grid-cols-2 gap-4 text-sm">
+                <div>
+                  <h3 class="text-xs font-bold uppercase tracking-wider text-accent mb-1">Adres</h3>
+                  <p class="font-semibold text-foreground">Demirsubaşı, İskele Cd. No:15<br>16600 Gemlik / Bursa</p>
+                  <p class="text-xs text-muted-foreground mt-1">Plus Code: C5J3+9C Gemlik</p>
+                </div>
+                <div>
+                  <h3 class="text-xs font-bold uppercase tracking-wider text-accent mb-1">Telefon &amp; Saatler</h3>
+                  <p><a href="tel:+905363067080" class="font-bold text-primary hover:underline">0536 306 70 80</a></p>
+                  <p class="text-foreground font-semibold mt-1">Her Gün: 08:00 – 00:00</p>
+                  <p class="text-xs text-muted-foreground mt-0.5">Ödeme: Nakit, Kredi Kartı / VISA</p>
+                </div>
+              </div>
+
+              <!-- Honest Parking & Accessibility Box -->
+              <div class="bg-primary-soft border border-sea/25 rounded-xl p-4 space-y-2.5">
+                <div class="flex items-center gap-2 text-primary font-bold text-sm">
+                  <svg class="w-4 h-4 text-sea shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M9 17V7h4a3 3 0 0 1 0 6H9"/></svg>
+                  <span>Otopark &amp; Ulaşım Rehberi</span>
+                </div>
+                <p class="text-xs sm:text-sm text-foreground/85 leading-relaxed">
+                  İşletmemizde şu an özel <strong>vale hizmeti bulunmamaktadır</strong>. İskele Caddesi üzerinde ücretsiz cadde park alanlarını veya yoğun hafta sonu saatlerinde 2 dk yürüme mesafesindeki sahil belediye otoparklarını kullanabilirsiniz.
+                </p>
+                <div class="flex flex-wrap gap-1.5 pt-1">
+                  <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-card text-primary border border-border">Tekerlekli sandalyeye uygun giriş</span>
+                  <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-card text-primary border border-border">Uygun oturma düzeni</span>
+                  <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-card text-primary border border-border">Uygun park yeri</span>
+                  <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-card text-primary border border-border">Uygun tuvalet</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Interactive WhatsApp Table / Event Reservation Form -->
+            <form id="reservationForm" novalidate class="bg-card border border-border rounded-2xl p-6 shadow-sm space-y-4">
+              <div>
+                <h3 class="text-2xl font-bold text-foreground">Masa &amp; Özel Kutlama Talebi</h3>
+                <p class="text-sm text-muted-foreground mt-0.5">Bilgileri doldurun, mesajınız doğrudan WhatsApp’a hazır şekilde açılsın.</p>
+              </div>
+              <div class="grid sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="resName" class="block text-xs font-bold uppercase tracking-wider text-foreground mb-1">Ad Soyad <span class="text-accent">*</span></label>
+                  <input id="resName" type="text" required class="w-full min-h-[44px] px-3.5 rounded-lg border border-border-strong bg-background text-sm" placeholder="Örn. Selin Demir">
+                  <p id="resNameError" class="hidden text-xs font-semibold text-accent mt-1" role="alert"></p>
+                </div>
+                <div>
+                  <label for="resPhone" class="block text-xs font-bold uppercase tracking-wider text-foreground mb-1">Telefon <span class="text-accent">*</span></label>
+                  <input id="resPhone" type="tel" required class="w-full min-h-[44px] px-3.5 rounded-lg border border-border-strong bg-background text-sm" placeholder="05XX XXX XX XX">
+                  <p id="resPhoneError" class="hidden text-xs font-semibold text-accent mt-1" role="alert"></p>
+                </div>
+              </div>
+              <div class="grid sm:grid-cols-3 gap-4">
+                <div>
+                  <label for="resDate" class="block text-xs font-bold uppercase tracking-wider text-foreground mb-1">Tarih / Saat</label>
+                  <input id="resDate" type="text" class="w-full min-h-[44px] px-3.5 rounded-lg border border-border-strong bg-background text-sm" placeholder="Cumartesi 10:30">
+                </div>
+                <div>
+                  <label for="resGuests" class="block text-xs font-bold uppercase tracking-wider text-foreground mb-1">Kişi Sayısı <span class="text-accent">*</span></label>
+                  <input id="resGuests" type="number" min="1" max="50" value="4" required class="w-full min-h-[44px] px-3.5 rounded-lg border border-border-strong bg-background text-sm">
+                </div>
+                <div>
+                  <label for="resArea" class="block text-xs font-bold uppercase tracking-wider text-foreground mb-1">Alan Tercihi</label>
+                  <select id="resArea" class="w-full min-h-[44px] px-3 rounded-lg border border-border-strong bg-background text-sm">
+                    <option value="Deniz Kenarı Teras">Deniz Kenarı Teras</option>
+                    <option value="Pergola Altı">Pergola Altı</option>
+                    <option value="Kapalı Salon">Kapalı Salon</option>
+                  </select>
+                </div>
+              </div>
+              <div>
+                <label for="resType" class="block text-xs font-bold uppercase tracking-wider text-foreground mb-1">Etkinlik / Not</label>
+                <input id="resType" type="text" class="w-full min-h-[44px] px-3.5 rounded-lg border border-border-strong bg-background text-sm" placeholder="Serpme kahvaltı, doğum günü kutlaması, çocuk sandalyesi vb.">
+              </div>
+              <button type="submit" class="w-full sm:w-auto min-h-[46px] px-6 rounded-lg bg-primary text-white text-sm font-semibold hover:bg-primary-hover transition-colors">
+                WhatsApp Mesajını Hazırla
+              </button>
+              <div id="resSuccess" role="status" class="hidden p-4 rounded-xl bg-success-soft border border-success/30 space-y-2.5 text-sm">
+                <p class="font-bold text-success">Talebiniz hazırlandı!</p>
+                <p id="resPreview" class="text-foreground/85 text-xs leading-relaxed"></p>
+                <a id="resWaLink" href="https://wa.me/905363067080" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 min-h-[40px] px-4 rounded-lg bg-success text-white font-semibold text-xs">
+                  WhatsApp’ta Aç ve Gönder
+                </a>
+              </div>
+            </form>
+          </div>
+
+          <!-- Live Google Maps Embed -->
+          <div class="lg:col-span-6 space-y-4">
+            <div class="bg-card border border-border rounded-2xl overflow-hidden shadow-sm">
+              <iframe
+                title="Gemlik Marine Lounge konum haritası"
+                src="https://maps.google.com/maps?q=40.4309783,29.1536057&amp;hl=tr&amp;z=16&amp;output=embed"
+                class="w-full h-[460px] lg:h-[580px] border-0"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade">
+              </iframe>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-3 px-1">
+              <span class="text-xs text-muted-foreground">Gemlik İskele Meydanı ve çocuk parkı hemen yanında</span>
+              <a href="https://maps.app.goo.gl/RQvntyaLVsYSPgct7" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-sm font-bold text-primary hover:underline">
+                <span>Google Haritalar’da Yol Tarifi Al</span>
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M7 7h10v10"/></svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-primary-dark text-white dark-surface border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8 pb-10 border-b border-white/10">
+        <div class="sm:col-span-2 space-y-4">
+          <img src="assets/logos/logo-mono.svg" alt="Gemlik Marine Lounge" class="h-12 w-auto" width="236" height="48">
+          <p class="text-sm text-white/75 max-w-md leading-relaxed">Marmara sahilinde her gün 08:00–00:00 arası serpme kahvaltı, taze waffle, nitelikli kahve ve özel kutlama deneyimi.</p>
+        </div>
+        <div class="space-y-2 text-sm">
+          <h3 class="font-bold text-amber uppercase tracking-wider text-xs">Keşfet</h3>
+          <ul class="space-y-2 text-white/80">
+            <li><a href="#deneyim" class="hover:text-white">Gündüzden Geceye</a></li>
+            <li><a href="menu.html" class="hover:text-white">Tek Kaynak QR Menü</a></li>
+            <li><a href="#atmosfer" class="hover:text-white">Özel Kutlamalar</a></li>
+            <li><a href="#yorumlar" class="hover:text-white">Misafir Yorumları</a></li>
+          </ul>
+        </div>
+        <div class="space-y-2 text-sm">
+          <h3 class="font-bold text-amber uppercase tracking-wider text-xs">İletişim</h3>
+          <p class="text-white/80">Demirsubaşı, İskele Cd. No:15<br>16600 Gemlik / Bursa</p>
+          <p><a href="tel:+905363067080" class="font-bold text-white hover:underline">0536 306 70 80</a></p>
+          <p class="text-white/75">Her gün 08:00 – 00:00</p>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/65">
+        <p>© 2026 Gemlik Marine Lounge. Tüm hakları saklıdır.</p>
+        <div class="flex flex-wrap items-center gap-4">
+          <a href="cip-showcase.html" class="hover:text-amber transition-colors">Marka &amp; CIP Dosyası</a>
+          <a href="assets/banners/marine-lansman/banners-showcase.html" class="hover:text-amber transition-colors">Banner Seti</a>
+          <a href="assets/designs/slides/gemlik-marine-lounge-teklif-sunumu.html" class="hover:text-amber transition-colors">Teklif Sunumu (Önce/Sonra)</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Native Dialog: Printable Table QR Tent Preview -->
+  <dialog id="qrDialog" aria-labelledby="qrDialogTitle" class="rounded-2xl p-0 max-w-md w-[92vw] bg-card border border-border shadow-2xl text-foreground">
+    <div class="p-6 space-y-5">
+      <div class="flex items-start justify-between gap-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-accent">Masa Üstü Stand Önizleme</span>
+          <h3 id="qrDialogTitle" class="text-3xl font-bold text-foreground mt-0.5">Tek Kaynak QR Menü</h3>
+        </div>
+        <button id="closeQrDialogBtn" type="button" aria-label="Pencereyi kapat" class="w-10 h-10 rounded-full border border-border flex items-center justify-center hover:border-primary">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="bg-primary text-white rounded-xl p-6 text-center space-y-4 border-2 border-amber/60">
+        <img src="assets/logos/logo-icon.svg" alt="Marine Lounge Çapa" class="w-14 h-14 mx-auto rounded-full">
+        <div>
+          <p class="font-extrabold tracking-[0.22em] text-sm">MARINE <span class="font-heading italic text-amber text-lg font-semibold tracking-normal">Lounge</span></p>
+          <p class="text-[10px] uppercase tracking-[0.22em] text-white/75 mt-1">Gemlik · İskele Sahil</p>
+        </div>
+        <div class="w-36 h-36 mx-auto bg-white rounded-xl p-3 flex items-center justify-center" aria-hidden="true">
+          <svg viewBox="0 0 100 100" class="w-full h-full" fill="#0F2942">
+            <rect x="4" y="4" width="28" height="28" rx="3" fill="none" stroke="#0F2942" stroke-width="6"/><rect x="13" y="13" width="10" height="10" rx="1"/>
+            <rect x="68" y="4" width="28" height="28" rx="3" fill="none" stroke="#0F2942" stroke-width="6"/><rect x="77" y="13" width="10" height="10" rx="1"/>
+            <rect x="4" y="68" width="28" height="28" rx="3" fill="none" stroke="#0F2942" stroke-width="6"/><rect x="13" y="77" width="10" height="10" rx="1"/>
+            <rect x="42" y="10" width="8" height="16"/><rect x="52" y="18" width="8" height="8"/>
+            <rect x="8" y="42" width="16" height="8"/><rect x="42" y="42" width="16" height="16" rx="2" fill="#B46D1B"/>
+            <rect x="66" y="42" width="18" height="8"/><rect x="44" y="66" width="14" height="14"/>
+            <rect x="68" y="68" width="24" height="8"/><rect x="68" y="82" width="12" height="10"/>
+          </svg>
+        </div>
+        <p class="text-sm font-semibold">Güncel fiyat &amp; kampanyalar tek menüde</p>
+        <p class="text-xs text-white/75">Her gün 08:00–00:00 · 0536 306 70 80</p>
+      </div>
+      <a href="menu.html" class="w-full inline-flex items-center justify-center min-h-[44px] rounded-lg bg-primary text-white text-sm font-semibold hover:bg-primary-hover">QR Menü Ekranını Aç</a>
+    </div>
+  </dialog>
+
+  <script>
+    // Mobile drawer
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileNav = document.getElementById('mobileNav');
+    const menuIconOpen = document.getElementById('menuIconOpen');
+    const menuIconClose = document.getElementById('menuIconClose');
+    function setMobileMenu(open) {
+      mobileMenuBtn.setAttribute('aria-expanded', String(open));
+      mobileNav.classList.toggle('hidden', !open);
+      menuIconOpen.classList.toggle('hidden', open);
+      menuIconClose.classList.toggle('hidden', !open);
+    }
+    mobileMenuBtn.addEventListener('click', () => setMobileMenu(mobileMenuBtn.getAttribute('aria-expanded') !== 'true'));
+    mobileNav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMobileMenu(false)));
+
+    // Reusable accessible tab switcher
+    function wireTabs(tabSelector, panelSelector) {
+      const tabs = Array.from(document.querySelectorAll(tabSelector));
+      const panels = Array.from(document.querySelectorAll(panelSelector));
+      function activate(tab) {
+        tabs.forEach(t => {
+          const sel = t === tab;
+          t.setAttribute('aria-selected', String(sel));
+          t.setAttribute('tabindex', sel ? '0' : '-1');
+          t.classList.toggle('bg-primary', sel);
+          t.classList.toggle('text-white', sel);
+          t.classList.toggle('bg-card', !sel);
+          t.classList.toggle('text-foreground', !sel);
+          t.classList.toggle('border', !sel);
+          t.classList.toggle('border-border-strong', !sel);
+        });
+        const target = tab.getAttribute('aria-controls');
+        panels.forEach(p => p.classList.toggle('hidden', p.id !== target));
+      }
+      tabs.forEach((tab, idx) => {
+        tab.addEventListener('click', () => activate(tab));
+        tab.addEventListener('keydown', (e) => {
+          if (e.key === 'ArrowRight') { e.preventDefault(); const n = tabs[(idx + 1) % tabs.length]; activate(n); n.focus(); }
+          if (e.key === 'ArrowLeft') { e.preventDefault(); const p = tabs[(idx - 1 + tabs.length) % tabs.length]; activate(p); p.focus(); }
+        });
+      });
+    }
+    wireTabs('.day-tab', '.day-panel');
+    wireTabs('.menu-tab', '.menu-panel');
+
+    // QR Modal
+    const qrDialog = document.getElementById('qrDialog');
+    const openQrModalBtn = document.getElementById('openQrModalBtn');
+    const closeQrDialogBtn = document.getElementById('closeQrDialogBtn');
+    openQrModalBtn.addEventListener('click', () => { qrDialog.showModal(); closeQrDialogBtn.focus(); });
+    closeQrDialogBtn.addEventListener('click', () => qrDialog.close());
+    qrDialog.addEventListener('click', (e) => { if (e.target === qrDialog) qrDialog.close(); });
+    qrDialog.addEventListener('close', () => openQrModalBtn.focus());
+
+    // Review Carousel
+    const reviewPages = Array.from(document.querySelectorAll('.review-page'));
+    const carouselStatus = document.getElementById('carouselStatus');
+    let pageIdx = 0;
+    function showReviewPage(idx) {
+      pageIdx = (idx + reviewPages.length) % reviewPages.length;
+      reviewPages.forEach((p, i) => p.classList.toggle('hidden', i !== pageIdx));
+      carouselStatus.textContent = `Sayfa ${pageIdx + 1} / ${reviewPages.length} — Öne Çıkan Google Yorumları`;
+    }
+    document.getElementById('prevReviewBtn').addEventListener('click', () => showReviewPage(pageIdx - 1));
+    document.getElementById('nextReviewBtn').addEventListener('click', () => showReviewPage(pageIdx + 1));
+
+    // WhatsApp Reservation Form Validation
+    const resForm = document.getElementById('reservationForm');
+    const resSuccess = document.getElementById('resSuccess');
+    const resPreview = document.getElementById('resPreview');
+    const resWaLink = document.getElementById('resWaLink');
+
+    function setErr(id, msg) {
+      const inp = document.getElementById(id);
+      const err = document.getElementById(id + 'Error');
+      if (msg) {
+        err.textContent = msg;
+        err.classList.remove('hidden');
+        inp.setAttribute('aria-invalid', 'true');
+      } else {
+        err.textContent = '';
+        err.classList.add('hidden');
+        inp.removeAttribute('aria-invalid');
+      }
+    }
+
+    resForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      resSuccess.classList.add('hidden');
+      const name = document.getElementById('resName').value.trim();
+      const phone = document.getElementById('resPhone').value.trim();
+      const date = document.getElementById('resDate').value.trim() || 'Uygun saat';
+      const guests = document.getElementById('resGuests').value || '4';
+      const area = document.getElementById('resArea').value;
+      const type = document.getElementById('resType').value.trim() || 'Masa rezervasyonu';
+
+      let bad = null;
+      if (name.length < 2) { setErr('resName', 'Lütfen adınızı ve soyadınızı yazın.'); bad = bad || document.getElementById('resName'); } else setErr('resName', '');
+      if (phone.replace(/\D/g, '').length < 7) { setErr('resPhone', 'Lütfen geçerli bir telefon numarası girin.'); bad = bad || document.getElementById('resPhone'); } else setErr('resPhone', '');
+      if (bad) { bad.focus(); return; }
+
+      const text = `Merhaba Gemlik Marine Lounge, rezervasyon talebim:\nAd Soyad: ${name}\nTelefon: ${phone}\nTarih/Saat: ${date}\nKişi Sayısı: ${guests}\nAlan: ${area}\nNot: ${type}`;
+      resPreview.textContent = text;
+      resWaLink.href = `https://wa.me/905363067080?text=${encodeURIComponent(text)}`;
+      resSuccess.classList.remove('hidden');
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && mobileMenuBtn.getAttribute('aria-expanded') === 'true') {
+        setMobileMenu(false);
+        mobileMenuBtn.focus();
+      }
+    });
+  </script>
+</body>
+</html>

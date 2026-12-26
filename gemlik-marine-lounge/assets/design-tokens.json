@@ -1,0 +1,67 @@
+{
+  "$schema": "https://design-tokens.org/schema.json",
+  "$description": "Gemlik Marine Lounge — Three-Layer Design Tokens (Primitive -> Semantic -> Component)",
+  "primitive": {
+    "color": {
+      "navy": {
+        "950": { "$value": "#071422", "$type": "color" },
+        "900": { "$value": "#0A1D30", "$type": "color" },
+        "800": { "$value": "#0F2942", "$type": "color" },
+        "700": { "$value": "#1A3B5B", "$type": "color" }
+      },
+      "sea": {
+        "700": { "$value": "#1A4D5C", "$type": "color" },
+        "600": { "$value": "#236477", "$type": "color" },
+        "100": { "$value": "#E4F0F3", "$type": "color" }
+      },
+      "amber": {
+        "800": { "$value": "#8C5212", "$type": "color" },
+        "700": { "$value": "#B46D1B", "$type": "color" },
+        "400": { "$value": "#E2A84B", "$type": "color" },
+        "300": { "$value": "#ECC277", "$type": "color" },
+        "100": { "$value": "#FDF3E0", "$type": "color" }
+      },
+      "ivory": {
+        "0": { "$value": "#FFFFFF", "$type": "color" },
+        "50": { "$value": "#F8F6F1", "$type": "color" },
+        "100": { "$value": "#EFECE4", "$type": "color" },
+        "200": { "$value": "#DDD7CA", "$type": "color" },
+        "300": { "$value": "#C8C0AF", "$type": "color" }
+      },
+      "slate": {
+        "900": { "$value": "#102030", "$type": "color" },
+        "600": { "$value": "#4B6074", "$type": "color" },
+        "400": { "$value": "#94A7B8", "$type": "color" }
+      },
+      "status": {
+        "success": { "$value": "#15803D", "$type": "color" },
+        "success-soft": { "$value": "#DCFCE7", "$type": "color" },
+        "danger": { "$value": "#B91C1C", "$type": "color" },
+        "danger-soft": { "$value": "#FEE2E2", "$type": "color" }
+      }
+    },
+    "font": {
+      "heading": { "$value": "'Cormorant Garamond', Georgia, 'Times New Roman', serif", "$type": "fontFamily" },
+      "body": { "$value": "'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif", "$type": "fontFamily" }
+    }
+  },
+  "semantic": {
+    "color": {
+      "primary": { "$value": "{primitive.color.navy.800}", "$type": "color" },
+      "primary-dark": { "$value": "{primitive.color.navy.900}", "$type": "color" },
+      "primary-soft": { "$value": "{primitive.color.sea.100}", "$type": "color" },
+      "on-primary": { "$value": "{primitive.color.ivory.0}", "$type": "color" },
+      "sea": { "$value": "{primitive.color.sea.600}", "$type": "color" },
+      "accent": { "$value": "{primitive.color.amber.800}", "$type": "color" },
+      "amber": { "$value": "{primitive.color.amber.400}", "$type": "color" },
+      "amber-soft": { "$value": "{primitive.color.amber.100}", "$type": "color" },
+      "background": { "$value": "{primitive.color.ivory.50}", "$type": "color" },
+      "surface": { "$value": "{primitive.color.ivory.100}", "$type": "color" },
+      "card": { "$value": "{primitive.color.ivory.0}", "$type": "color" },
+      "foreground": { "$value": "{primitive.color.slate.900}", "$type": "color" },
+      "muted-foreground": { "$value": "{primitive.color.slate.600}", "$type": "color" },
+      "border": { "$value": "{primitive.color.ivory.200}", "$type": "color" },
+      "border-strong": { "$value": "{primitive.color.ivory.300}", "$type": "color" }
+    }
+  }
+}

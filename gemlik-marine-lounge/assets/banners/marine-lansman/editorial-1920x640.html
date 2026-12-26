@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <title>Web Hero Editorial (1920x640) | Gemlik Marine Lounge</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,700;1,600&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../design-tokens.css">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { background: var(--color-primary-dark); display: flex; align-items: center; justify-content: center; min-height: 100vh; font-family: var(--typography-font-body); }
+    .banner { position: relative; width: 1920px; height: 640px; overflow: hidden; background: var(--color-primary-dark); }
+    .bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .ov { position: absolute; inset: 0; background: var(--primitive-gradient-hero); }
+    .safe { position: relative; z-index: 2; width: 100%; height: 100%; padding: 64px 160px; display: flex; flex-direction: column; justify-content: space-between; }
+    .top { display: flex; align-items: center; gap: 22px; }
+    .top img { height: 62px; width: auto; }
+    .badge { padding: 8px 18px; border-radius: var(--radius-full); border: 1px solid var(--color-amber); color: var(--color-amber-light); font-size: 15px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; }
+    h1 { font-family: var(--typography-font-heading); font-size: 86px; line-height: 1.02; color: var(--primitive-ivory-0); margin-bottom: 16px; }
+    h1 span { color: var(--color-amber); font-style: italic; }
+    .sub { font-size: 24px; color: var(--primitive-ivory-50); max-width: 780px; line-height: 1.45; }
+    .bottom { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; }
+    .meta { font-size: 19px; color: var(--primitive-ivory-100); letter-spacing: 0.04em; }
+    .cta { display: inline-flex; align-items: center; justify-content: center; min-height: 62px; padding: 0 38px; border-radius: var(--radius-md); background: var(--color-amber); color: var(--color-primary-dark); font-size: 20px; font-weight: 800; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="banner">
+    <img src="../../images/hero-marine-terrace.jpg" alt="" class="bg">
+    <div class="ov"></div>
+    <div class="safe">
+      <div class="top">
+        <img src="../../logos/logo-mono.svg" alt="Gemlik Marine Lounge">
+        <span class="badge">Her Gün 08:00–00:00 · Denize Sıfır</span>
+      </div>
+      <div>
+        <h1>Gemlik Sahilinde<br><span>Gündüzden Geceye Keyif</span></h1>
+        <p class="sub">Serpme kahvaltı, taze waffle, nitelikli kahve ve sıcak pergola altı özel kutlamalar.</p>
+      </div>
+      <div class="bottom">
+        <div class="meta">Demirsubaşı, İskele Cd. No:15 · 0536 306 70 80</div>
+        <a href="../../../menu.html" class="cta">Şeffaf QR Menü</a>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

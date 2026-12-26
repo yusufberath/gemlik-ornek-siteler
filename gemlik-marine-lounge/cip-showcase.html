@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kurumsal Kimlik &amp; CIP | Gemlik Marine Lounge</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/design-tokens.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: { primary: 'var(--color-primary)', 'primary-dark': 'var(--color-primary-dark)', sea: 'var(--color-sea)', accent: 'var(--color-accent)', amber: 'var(--color-amber)', 'amber-light': 'var(--color-amber-light)', background: 'var(--color-background)', surface: 'var(--color-surface)', card: 'var(--color-card)', foreground: 'var(--color-foreground)', 'muted-foreground': 'var(--color-muted-foreground)', border: 'var(--color-border)' },
+          fontFamily: { heading: ['Cormorant Garamond', 'serif'], body: ['Plus Jakarta Sans', 'sans-serif'] }
+        }
+      }
+    };
+  </script>
+  <style>
+    body { background: var(--color-background); color: var(--color-foreground); font-family: var(--typography-font-body); }
+    h1, h2, h3 { font-family: var(--typography-font-heading); }
+  </style>
+</head>
+<body class="min-h-screen">
+  <header class="bg-primary text-white py-5 px-4 sm:px-8">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <img src="assets/logos/logo-icon.svg" alt="Marine" class="w-11 h-11 rounded-full">
+        <div>
+          <h1 class="text-2xl font-bold leading-tight">Kurumsal Kimlik (CIP) &amp; Tasarım Merkezi</h1>
+          <p class="text-xs text-white/75">Gemlik Marine Lounge · Çapa, Lacivert &amp; Pergola Amberi</p>
+        </div>
+      </div>
+      <nav class="flex flex-wrap gap-2 text-xs font-semibold">
+        <a href="index.html" class="px-3.5 py-2 rounded-lg bg-white/10 hover:bg-white/20">Web Sitesi</a>
+        <a href="menu.html" class="px-3.5 py-2 rounded-lg bg-white/10 hover:bg-white/20">QR Menü</a>
+        <a href="assets/banners/marine-lansman/banners-showcase.html" class="px-3.5 py-2 rounded-lg bg-white/10 hover:bg-white/20">Banner Seti</a>
+        <a href="assets/designs/slides/gemlik-marine-lounge-teklif-sunumu.html" class="px-3.5 py-2 rounded-lg bg-amber text-primary-dark font-bold">Teklif Sunumu</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-8 py-10 space-y-12">
+    <section class="grid sm:grid-cols-2 lg:grid-cols-5 gap-4">
+      <a href="index.html" class="bg-card border border-border rounded-2xl p-5 hover:border-primary"><span class="text-xs font-bold uppercase text-accent">Canlı Demo</span><h2 class="text-xl font-bold mt-1">Ana Web Sitesi</h2><p class="text-xs text-muted-foreground">index.html</p></a>
+      <a href="menu.html" class="bg-card border border-border rounded-2xl p-5 hover:border-primary"><span class="text-xs font-bold uppercase text-accent">Tek Kaynak</span><h2 class="text-xl font-bold mt-1">QR Dijital Menü</h2><p class="text-xs text-muted-foreground">menu.html</p></a>
+      <a href="assets/banners/marine-lansman/banners-showcase.html" class="bg-card border border-border rounded-2xl p-5 hover:border-primary"><span class="text-xs font-bold uppercase text-accent">4 Format</span><h2 class="text-xl font-bold mt-1">Banner Galerisi</h2><p class="text-xs text-muted-foreground">banners-showcase.html</p></a>
+      <a href="assets/designs/slides/gemlik-marine-lounge-teklif-sunumu.html" class="bg-card border border-border rounded-2xl p-5 hover:border-primary"><span class="text-xs font-bold uppercase text-accent">11 Slayt · Önce/Sonra</span><h2 class="text-xl font-bold mt-1">Teklif Sunumu</h2><p class="text-xs text-muted-foreground">teklif-sunumu.html</p></a>
+      <a href="design-system/gemlik-marine-lounge/preview.html" class="bg-card border border-border rounded-2xl p-5 hover:border-primary"><span class="text-xs font-bold uppercase text-accent">ui-ux-pro-max</span><h2 class="text-xl font-bold mt-1">Token Önizleme</h2><p class="text-xs text-muted-foreground">preview.html</p></a>
+    </section>
+
+    <section class="space-y-5">
+      <div><span class="text-xs font-bold uppercase tracking-widest text-accent">01 · Logo Ailesi</span><h2 class="text-4xl font-bold mt-1">Işıklı Çapa Tabelasından Doğan Modern Kimlik</h2></div>
+      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div class="bg-white border border-border rounded-2xl p-6 flex flex-col items-center justify-between gap-4"><img src="assets/logos/marine-logo-emblem.svg" alt="Pusula ve Çapa Arma" class="w-40 h-40 object-contain"><div class="text-center"><p class="font-bold text-sm">Lüks Pusula &amp; Çapa Arma</p><p class="text-xs text-muted-foreground">marine-logo-emblem.svg</p></div></div>
+        <div class="bg-white border border-border rounded-2xl p-6 flex flex-col items-center justify-between gap-4"><div class="h-40 flex items-center"><img src="assets/logos/logo-full-horizontal.svg" alt="Yatay Logo" class="w-full max-w-[260px]"></div><div class="text-center"><p class="font-bold text-sm">Yatay Tam Logo</p><p class="text-xs text-muted-foreground">logo-full-horizontal.svg</p></div></div>
+        <div class="bg-surface border border-border rounded-2xl p-6 flex flex-col items-center justify-between gap-4"><div class="h-40 flex items-center"><img src="assets/logos/logo-icon.svg" alt="Çapa İkon" class="w-24 h-24"></div><div class="text-center"><p class="font-bold text-sm">Çapa Medalyon İkon</p><p class="text-xs text-muted-foreground">logo-icon.svg</p></div></div>
+        <div class="bg-primary-dark rounded-2xl p-6 flex flex-col items-center justify-between gap-4 text-white"><div class="h-40 flex items-center"><img src="assets/logos/logo-mono.svg" alt="Monokrom Logo" class="w-full max-w-[260px]"></div><div class="text-center"><p class="font-bold text-sm">Monokrom Koyu Zemin</p><p class="text-xs text-white/70">logo-mono.svg</p></div></div>
+      </div>
+    </section>
+
+    <section class="space-y-5">
+      <div><span class="text-xs font-bold uppercase tracking-widest text-accent">02 · Renk Paleti</span><h2 class="text-4xl font-bold mt-1">Marmara Laciverti, Körfez Mavisi &amp; Pergola Amberi</h2></div>
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
+        <div class="rounded-2xl overflow-hidden border border-border bg-card"><div class="h-24" style="background: var(--color-primary);"></div><div class="p-3"><p class="font-bold text-sm">Marmara Laciverti</p><p class="text-xs text-muted-foreground">#0F2942 · Primary</p></div></div>
+        <div class="rounded-2xl overflow-hidden border border-border bg-card"><div class="h-24" style="background: var(--color-primary-dark);"></div><div class="p-3"><p class="font-bold text-sm">Alacakaranlık</p><p class="text-xs text-muted-foreground">#0A1D30 · Dark</p></div></div>
+        <div class="rounded-2xl overflow-hidden border border-border bg-card"><div class="h-24" style="background: var(--color-sea);"></div><div class="p-3"><p class="font-bold text-sm">Körfez Mavisi</p><p class="text-xs text-muted-foreground">#236477 · Sea</p></div></div>
+        <div class="rounded-2xl overflow-hidden border border-border bg-card"><div class="h-24" style="background: var(--color-amber);"></div><div class="p-3"><p class="font-bold text-sm">Pergola Amberi</p><p class="text-xs text-muted-foreground">#E2A84B · Accent</p></div></div>
+        <div class="rounded-2xl overflow-hidden border border-border bg-card"><div class="h-24 border-b border-border" style="background: var(--color-background);"></div><div class="p-3"><p class="font-bold text-sm">Sahil Fildişi</p><p class="text-xs text-muted-foreground">#F8F6F1 · Bg</p></div></div>
+        <div class="rounded-2xl overflow-hidden border border-border bg-card"><div class="h-24 border-b border-border" style="background: var(--color-surface);"></div><div class="p-3"><p class="font-bold text-sm">Mermer Kum</p><p class="text-xs text-muted-foreground">#EFECE4 · Surface</p></div></div>
+      </div>
+    </section>
+
+    <section class="space-y-5">
+      <div><span class="text-xs font-bold uppercase tracking-widest text-accent">03 · Kurumsal Kimlik Uygulamaları (CIP Mockup)</span><h2 class="text-4xl font-bold mt-1">Masa QR Standından Kahve Bardağına Tutarlı Deneyim</h2></div>
+      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="bg-card border border-border rounded-2xl p-5 space-y-4">
+          <div class="aspect-[1.75/1] bg-primary text-white rounded-xl p-4 flex items-center gap-4 border-2 border-amber/60 shadow-lg">
+            <div class="w-16 h-16 shrink-0 bg-white rounded-lg p-1.5"><svg viewBox="0 0 100 100" class="w-full h-full" fill="#0F2942"><rect x="6" y="6" width="28" height="28" rx="2" fill="none" stroke="#0F2942" stroke-width="6"/><rect x="15" y="15" width="10" height="10"/><rect x="66" y="6" width="28" height="28" rx="2" fill="none" stroke="#0F2942" stroke-width="6"/><rect x="75" y="15" width="10" height="10"/><rect x="6" y="66" width="28" height="28" rx="2" fill="none" stroke="#0F2942" stroke-width="6"/><rect x="15" y="75" width="10" height="10"/><rect x="44" y="44" width="16" height="16" fill="#B46D1B"/><rect x="68" y="48" width="18" height="12"/><rect x="44" y="70" width="36" height="14"/></svg></div>
+            <div><p class="text-[10px] font-bold tracking-[0.2em] text-amber uppercase">Tek Menü</p><p class="text-xs font-bold mt-0.5">Kameranızı okutun</p><p class="text-[10px] text-white/75">Şeffaf fiyat &amp; kombine</p></div>
+          </div>
+          <div><h3 class="text-xl font-bold">Masa Üstü QR Menü Standı</h3><p class="text-xs text-muted-foreground mt-1">Çift menü algısını bitiren pleksi/ahşap stand önerisi.</p></div>
+        </div>
+
+        <div class="bg-card border border-border rounded-2xl p-5 space-y-4">
+          <div class="aspect-[1.75/1] bg-primary-dark text-white rounded-xl p-5 flex flex-col justify-between border border-amber/40 shadow-lg">
+            <div class="flex items-center justify-between"><img src="assets/logos/logo-icon.svg" alt="Marine" class="w-9 h-9"><span class="text-[9px] uppercase tracking-[0.2em] text-amber font-bold">Gemlik Sahil</span></div>
+            <div><p class="text-xs font-extrabold tracking-[0.2em]">MARINE <span class="font-heading italic text-amber text-base font-semibold tracking-normal">Lounge</span></p><p class="text-[10px] text-white/75 mt-1">İskele Cd. No:15 · 0536 306 70 80</p></div>
+          </div>
+          <div><h3 class="text-xl font-bold">Sahil Kartviziti</h3><p class="text-xs text-muted-foreground mt-1">Özel kutlama ve grup kahvaltısı iletişim kartı.</p></div>
+        </div>
+
+        <div class="bg-card border border-border rounded-2xl p-5 space-y-4">
+          <div class="aspect-[1.75/1] bg-surface border border-border rounded-xl p-4 flex items-center justify-center gap-4 shadow-inner">
+            <div class="w-16 h-24 bg-primary rounded-b-xl rounded-t-sm flex flex-col items-center justify-center gap-1 border-t-4 border-amber shadow-md">
+              <img src="assets/logos/logo-icon.svg" alt="" class="w-8 h-8">
+              <span class="text-[6px] tracking-[0.2em] text-white font-bold">MARINE</span>
+            </div>
+            <div class="w-20 h-20 bg-white border border-border rounded-sm flex flex-col items-center justify-center p-2 shadow-sm">
+              <span class="text-[7px] font-extrabold tracking-[0.16em] text-primary">MARINE</span>
+              <span class="font-heading italic text-sm text-accent leading-none">Lounge</span>
+              <span class="text-[6px] text-muted-foreground mt-1">08:00–00:00</span>
+            </div>
+          </div>
+          <div><h3 class="text-xl font-bold">Bardak &amp; Peçete Baskısı</h3><p class="text-xs text-muted-foreground mt-1">Paket servis ve sahil yürüyüşünde marka görünürlüğü.</p></div>
+        </div>
+
+        <div class="bg-card border border-border rounded-2xl p-5 space-y-4">
+          <div class="aspect-[1.75/1] bg-primary rounded-xl p-4 flex flex-col items-center justify-center text-center border-2 border-white/10 shadow-lg">
+            <img src="assets/logos/logo-icon.svg" alt="" class="w-10 h-10 mb-1">
+            <p class="text-lg font-extrabold tracking-[0.22em] text-white">MARINE</p>
+            <p class="font-heading italic text-2xl text-amber leading-none">Lounge</p>
+          </div>
+          <div><h3 class="text-xl font-bold">Çapa Tabela Uyumu</h3><p class="text-xs text-muted-foreground mt-1">Mevcut ışıklı çapa tabelanızla tam görsel uyum.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="grid lg:grid-cols-2 gap-6">
+      <div class="bg-card border border-border rounded-2xl p-6 space-y-3">
+        <span class="text-xs font-bold uppercase tracking-widest text-accent">04 · Tipografi</span>
+        <p class="font-heading text-5xl font-bold text-primary">Cormorant Garamond</p>
+        <p class="font-heading italic text-3xl text-accent">Sahilde Gündüzden Geceye Keyif</p>
+        <p class="text-sm text-muted-foreground"><strong>Plus Jakarta Sans (Gövde):</strong> ğ ü ş ı ö ç Ğ Ü Ş İ Ö Ç — yüksek okunurluk ve çağdaş sahil lounge dili.</p>
+      </div>
+      <div class="bg-card border border-border rounded-2xl p-6 space-y-3">
+        <span class="text-xs font-bold uppercase tracking-widest text-accent">05 · Görsel Galeri</span>
+        <div class="grid grid-cols-4 gap-2.5">
+          <img src="assets/images/hero-marine-terrace.jpg" alt="Pergola teras" class="aspect-square object-cover rounded-lg">
+          <img src="assets/images/serpme-kahvalti.jpg" alt="Serpme kahvaltı" class="aspect-square object-cover rounded-lg">
+          <img src="assets/images/signature-waffle-coffee.jpg" alt="Waffle" class="aspect-square object-cover rounded-lg">
+          <img src="assets/images/evening-lounge-ambiance.jpg" alt="Akşam lounge" class="aspect-square object-cover rounded-lg">
+        </div>
+        <p class="text-xs text-muted-foreground">Yayına geçişte dilerseniz bu alanlar kendi profesyonel mekân çekimlerinizle birebir değiştirilir.</p>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

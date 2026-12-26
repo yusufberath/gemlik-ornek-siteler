@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <title>Instagram Story Coastal Glass (1080x1920) | Gemlik Marine Lounge</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,700;1,600&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../design-tokens.css">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { background: var(--color-primary-dark); display: flex; align-items: center; justify-content: center; min-height: 100vh; font-family: var(--typography-font-body); }
+    .banner { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: var(--color-primary-dark); padding: 140px 92px; display: flex; flex-direction: column; justify-content: space-between; }
+    .bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.45; }
+    .ov { position: absolute; inset: 0; background: var(--primitive-gradient-card-dark); }
+    .frame { position: absolute; inset: 36px; border: 2px solid var(--color-amber); opacity: 0.65; pointer-events: none; }
+    .z { position: relative; z-index: 2; }
+    .header { text-align: center; display: flex; flex-direction: column; align-items: center; gap: 22px; }
+    .header img { width: 144px; height: 144px; border-radius: 50%; }
+    .eyebrow { font-size: 20px; font-weight: 700; letter-spacing: 0.24em; text-transform: uppercase; color: var(--color-amber-light); }
+    h1 { font-family: var(--typography-font-heading); font-size: 86px; line-height: 1.02; color: var(--primitive-ivory-0); }
+    h1 span { color: var(--color-amber); font-style: italic; }
+    .glass-card { background: var(--slide-overlay-dark); border: 1px solid var(--color-amber); border-radius: var(--radius-2xl); padding: 44px; text-align: center; backdrop-filter: blur(12px); }
+    .glass-card img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radius-xl); margin-bottom: 28px; }
+    .glass-card p { font-family: var(--typography-font-heading); font-style: italic; font-size: 38px; line-height: 1.3; color: var(--primitive-ivory-50); }
+    .footer { display: flex; align-items: center; justify-content: space-between; border-top: 1px solid var(--slide-border); padding-top: 32px; }
+    .hours { font-size: 24px; font-weight: 700; color: var(--primitive-ivory-0); }
+    .hours span { display: block; font-size: 20px; font-weight: 400; color: var(--color-amber-light); margin-top: 4px; }
+    .cta { display: inline-flex; align-items: center; justify-content: center; min-height: 76px; padding: 0 46px; border-radius: var(--radius-full); background: var(--color-amber); color: var(--color-primary-dark); font-size: 26px; font-weight: 800; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="banner">
+    <img src="../../images/hero-marine-terrace.jpg" alt="" class="bg">
+    <div class="ov"></div>
+    <div class="frame" aria-hidden="true"></div>
+
+    <div class="z header">
+      <img src="../../logos/logo-icon.svg" alt="Marine Lounge">
+      <span class="eyebrow">Gemlik · İskele Sahil</span>
+      <h1>MARINE<br><span>Lounge</span></h1>
+    </div>
+
+    <div class="z glass-card">
+      <img src="../../images/evening-lounge-ambiance.jpg" alt="Akşam lounge atmosferi">
+      <p>Gün doğumunda serpme kahvaltı,<br>gece 00:00’a kadar pergola keyfi.</p>
+    </div>
+
+    <div class="z footer">
+      <div class="hours">Her Gün 08:00–00:00<span>0536 306 70 80</span></div>
+      <a href="../../../index.html" class="cta">Rezervasyon</a>
+    </div>
+  </div>
+</body>
+</html>

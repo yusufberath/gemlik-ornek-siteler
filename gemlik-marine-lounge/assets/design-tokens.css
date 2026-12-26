@@ -1,0 +1,113 @@
+/* ==========================================================================
+   Gemlik Marine Lounge — Single Source of Truth Design Tokens
+   Three-Layer Architecture: Primitive -> Semantic -> Component (+ Slide Deck)
+   Synced with docs/brand-guidelines.md and assets/design-tokens.json
+   ========================================================================== */
+
+:root {
+  /* Layer 1: Primitive Tokens */
+  --primitive-navy-950: #071422;
+  --primitive-navy-900: #0A1D30;
+  --primitive-navy-800: #0F2942;
+  --primitive-navy-700: #1A3B5B;
+
+  --primitive-sea-700: #1A4D5C;
+  --primitive-sea-600: #236477;
+  --primitive-sea-100: #E4F0F3;
+
+  --primitive-amber-800: #8C5212;
+  --primitive-amber-700: #B46D1B;
+  --primitive-amber-400: #E2A84B;
+  --primitive-amber-300: #ECC277;
+  --primitive-amber-100: #FDF3E0;
+
+  --primitive-ivory-0: #FFFFFF;
+  --primitive-ivory-50: #F8F6F1;
+  --primitive-ivory-100: #EFECE4;
+  --primitive-ivory-200: #DDD7CA;
+  --primitive-ivory-300: #C8C0AF;
+
+  --primitive-slate-900: #102030;
+  --primitive-slate-600: #4B6074;
+  --primitive-slate-400: #94A7B8;
+
+  --primitive-success: #15803D;
+  --primitive-success-soft: #DCFCE7;
+  --primitive-danger: #B91C1C;
+  --primitive-danger-soft: #FEE2E2;
+
+  --primitive-gradient-primary: linear-gradient(135deg, #E2A84B 0%, #F8F6F1 100%);
+  --primitive-gradient-amber: linear-gradient(135deg, #E2A84B 0%, #B46D1B 100%);
+  --primitive-gradient-hero: linear-gradient(96deg, rgba(7, 20, 34, 0.90) 0%, rgba(10, 29, 48, 0.72) 50%, rgba(10, 29, 48, 0.22) 100%);
+  --primitive-gradient-card-dark: linear-gradient(180deg, rgba(7, 20, 34, 0.72) 0%, rgba(7, 20, 34, 0.14) 40%, rgba(7, 20, 34, 0.88) 100%);
+
+  /* Typography Tokens */
+  --typography-font-heading: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --typography-font-body: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  /* Spacing & Shape */
+  --radius-sm: 0.375rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+  --radius-2xl: 1.25rem;
+  --radius-full: 9999px;
+
+  --shadow-sm: 0 2px 6px rgba(10, 29, 48, 0.05);
+  --shadow-md: 0 10px 26px rgba(10, 29, 48, 0.09);
+  --shadow-lg: 0 20px 44px rgba(7, 20, 34, 0.18);
+
+  --duration-fast: 150ms;
+  --duration-normal: 240ms;
+  --duration-slow: 380ms;
+
+  /* Layer 2: Semantic Tokens */
+  --color-primary: var(--primitive-navy-800);
+  --color-primary-dark: var(--primitive-navy-900);
+  --color-primary-hover: var(--primitive-navy-700);
+  --color-primary-soft: var(--primitive-sea-100);
+  --color-on-primary: var(--primitive-ivory-0);
+
+  --color-sea: var(--primitive-sea-600);
+  --color-sea-dark: var(--primitive-sea-700);
+
+  --color-accent: var(--primitive-amber-800);
+  --color-accent-warm: var(--primitive-amber-700);
+  --color-amber: var(--primitive-amber-400);
+  --color-amber-light: var(--primitive-amber-300);
+  --color-amber-soft: var(--primitive-amber-100);
+
+  --color-background: var(--primitive-ivory-50);
+  --color-surface: var(--primitive-ivory-100);
+  --color-card: var(--primitive-ivory-0);
+  --color-foreground: var(--primitive-slate-900);
+  --color-muted-foreground: var(--primitive-slate-600);
+  --color-border: var(--primitive-ivory-200);
+  --color-border-strong: var(--primitive-ivory-300);
+  --color-ring: var(--primitive-navy-800);
+
+  --color-success: var(--primitive-success);
+  --color-success-soft: var(--primitive-success-soft);
+  --color-danger: var(--primitive-danger);
+  --color-danger-soft: var(--primitive-danger-soft);
+
+  /* Layer 3: Component & Slide Deck Tokens */
+  --button-bg: var(--color-primary);
+  --button-fg: var(--color-on-primary);
+  --button-radius: var(--radius-md);
+
+  --card-bg: var(--color-card);
+  --card-border: var(--color-border);
+  --card-radius: var(--radius-xl);
+
+  --slide-bg: var(--primitive-navy-950);
+  --slide-surface: var(--primitive-navy-900);
+  --slide-surface-elevated: var(--primitive-navy-800);
+  --slide-text: var(--primitive-ivory-50);
+  --slide-text-muted: var(--primitive-slate-400);
+  --slide-border: var(--primitive-navy-700);
+  --slide-overlay-dark: rgba(7, 20, 34, 0.85);
+  --slide-amber-tint: rgba(226, 168, 75, 0.14);
+  --slide-danger-tint: rgba(185, 28, 28, 0.18);
+  --slide-sea-tint: rgba(35, 100, 119, 0.24);
+}

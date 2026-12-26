@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tek Kaynak QR Menü | Gemlik Marine Lounge</title>
+  <meta name="description" content="Gemlik Marine Lounge mobil uyumlu tek kaynak şeffaf QR dijital menü: serpme kahvaltı, waffle, tatlı, kahve, soğuk içecekler ve avantajlı kombineler.">
+  <link rel="icon" type="image/svg+xml" href="assets/logos/logo-icon.svg">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/design-tokens.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: 'var(--color-primary)',
+            'primary-dark': 'var(--color-primary-dark)',
+            'primary-soft': 'var(--color-primary-soft)',
+            accent: 'var(--color-accent)',
+            amber: 'var(--color-amber)',
+            'amber-soft': 'var(--color-amber-soft)',
+            background: 'var(--color-background)',
+            surface: 'var(--color-surface)',
+            card: 'var(--color-card)',
+            foreground: 'var(--color-foreground)',
+            'muted-foreground': 'var(--color-muted-foreground)',
+            border: 'var(--color-border)',
+            'border-strong': 'var(--color-border-strong)',
+            success: 'var(--color-success)'
+          },
+          fontFamily: {
+            heading: ['Cormorant Garamond', 'Georgia', 'serif'],
+            body: ['Plus Jakarta Sans', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body { background: var(--color-background); color: var(--color-foreground); font-family: var(--typography-font-body); }
+    h1, h2, h3 { font-family: var(--typography-font-heading); }
+    a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid var(--color-ring); outline-offset: 2px; }
+  </style>
+</head>
+<body class="pb-24 overflow-x-hidden">
+  <header class="bg-primary text-white px-4 py-4">
+    <div class="max-w-3xl mx-auto flex items-center justify-between gap-3">
+      <a href="index.html" class="flex items-center gap-3 min-w-0">
+        <img src="assets/logos/logo-icon.svg" alt="Marine Lounge" class="w-10 h-10 rounded-full shrink-0">
+        <div class="leading-tight min-w-0">
+          <span class="block text-sm font-extrabold tracking-[0.16em] truncate">MARINE <span class="font-heading italic text-amber text-lg tracking-normal font-semibold">Lounge</span></span>
+          <span class="block text-[10px] text-white/75 tracking-[0.18em] uppercase">Tek Kaynak QR Menü</span>
+        </div>
+      </a>
+      <a href="index.html" class="shrink-0 inline-flex items-center gap-1 min-h-[40px] px-3 rounded-lg bg-white/10 text-white text-xs font-semibold hover:bg-white/20">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+        <span>Ana Sayfa</span>
+      </a>
+    </div>
+  </header>
+
+  <div class="sticky top-0 z-40 bg-background/95 backdrop-blur-md border-b border-border px-4 py-3">
+    <div class="max-w-3xl mx-auto space-y-3">
+      <div class="relative">
+        <label for="menuSearch" class="sr-only">Menüde ara</label>
+        <svg class="w-4 h-4 text-muted-foreground absolute left-3.5 top-1/2 -translate-y-1/2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+        <input id="menuSearch" type="search" placeholder="Waffle, serpme kahvaltı, iced latte, salata..." class="w-full min-h-[44px] pl-10 pr-4 rounded-xl border border-border-strong bg-card text-sm">
+      </div>
+      <div role="tablist" aria-label="Kategori filtresi" class="flex gap-2 overflow-x-auto pb-1">
+        <button type="button" data-filter="all" class="filter-pill shrink-0 min-h-[38px] px-4 rounded-full text-xs font-bold bg-primary text-white">Tümü</button>
+        <button type="button" data-filter="kahvalti" class="filter-pill shrink-0 min-h-[38px] px-4 rounded-full text-xs font-bold bg-card border border-border-strong text-foreground">Kahvaltı</button>
+        <button type="button" data-filter="tatli" class="filter-pill shrink-0 min-h-[38px] px-4 rounded-full text-xs font-bold bg-card border border-border-strong text-foreground">Waffle &amp; Tatlı</button>
+        <button type="button" data-filter="sicak" class="filter-pill shrink-0 min-h-[38px] px-4 rounded-full text-xs font-bold bg-card border border-border-strong text-foreground">Kahve &amp; Sıcak</button>
+        <button type="button" data-filter="soguk" class="filter-pill shrink-0 min-h-[38px] px-4 rounded-full text-xs font-bold bg-card border border-border-strong text-foreground">Soğuk &amp; Limonata</button>
+        <button type="button" data-filter="atistirma" class="filter-pill shrink-0 min-h-[38px] px-4 rounded-full text-xs font-bold bg-card border border-border-strong text-foreground">Atıştırmalık</button>
+        <button type="button" data-filter="kombine" class="filter-pill shrink-0 min-h-[38px] px-4 rounded-full text-xs font-bold bg-card border border-border-strong text-foreground">Avantajlı Kombine</button>
+      </div>
+    </div>
+  </div>
+
+  <main class="max-w-3xl mx-auto px-4 py-6 space-y-5">
+    <div role="note" class="flex items-start gap-2.5 p-3.5 rounded-xl bg-amber-soft border border-amber/50 text-xs sm:text-sm text-foreground">
+      <svg class="w-4 h-4 text-accent shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
+      <p><strong>Tek Menü Şeffaflığı (Demo):</strong> Ayrı kampanya menüsü karmaşası olmadan tüm standart ve kombine içerikler tek listede yer alır. Fiyatlar yayına geçişte işletme onayıyla güncellenir.</p>
+    </div>
+
+    <p id="resultCount" aria-live="polite" class="text-xs font-semibold text-muted-foreground">14 ürün listeleniyor</p>
+
+    <div id="menuList" class="space-y-3">
+      <article data-cat="kahvalti" data-search="serpme kahvalti zeytin gemlik menemen peynir cay" class="menu-item bg-card border border-border rounded-2xl p-4 shadow-sm flex justify-between gap-4">
+        <div class="space-y-1"><span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-soft text-accent">İmza · 2 Kişilik</span><h2 class="text-xl font-bold">Serpme Kahvaltı</h2><p class="text-xs sm:text-sm text-muted-foreground">Gemlik zeytini, peynirler, reçel, bal-kaymak, sıcak menemen, simit ve sınırsız çay.</p></div>
+        <div class="text-right shrink-0"><span class="font-heading font-bold text-primary text-lg">₺—</span><span class="block text-[10px] text-muted-foreground">Demo</span></div>
+      </article>
+
+      <article data-cat="kahvalti" data-search="sahanda menemen domates biber sicak" class="menu-item bg-card border border-border rounded-2xl p-4 shadow-sm flex justify-between gap-4">
+        <div class="space-y-1"><span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-primary-soft text-primary">Sıcak</span><h2 class="text-xl font-bold">Sahanda Menemen</h2><p class="text-xs sm:text-sm text-muted-foreground">Tereyağında taze domates ve biberle hazırlanan klasik menemen.</p></div>
+        <div class="text-right shrink-0"><span class="font-heading font-bold text-primary text-lg">₺—</span><span class="block text-[10px] text-muted-foreground">Demo</span></div>
+      </article>
+
+      <article data-cat="kahvalti" data-search="tek kisilik kahvalti tabagi zeytin yumurta" class="menu-item bg-card border border-border rounded-2xl p-4 shadow-sm flex justify-between gap-4">
+        <div class="space-y-1"><span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-surface text-foreground">Hızlı</span><h2 class="text-xl font-bold">Tek Kişilik Kahvaltı Tabağı</h2><p class="text-xs sm:text-sm text-muted-foreground">Zeytin, peynir, söğüş, yumurta ve ince belli çay ile.</p></div>
+        <div class="text-right shrink-0"><span class="font-heading font-bold text-primary text-lg">₺—</span><span class="block text-[10px] text-muted-foreground">Demo</span></div>
+      </article>
+
+      <article data-cat="tatli" data-search="klasik waffle cikolata muz cilek fistik" class="menu-item bg-card border border-border rounded-2xl p-4 shadow-sm flex justify-between gap-4">
+        <div class="space-y-1"><span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-soft text-accent">Favori</span><h2 class="text-xl font-bold">Klasik Waffle</h2><p class="text-xs sm:text-sm text-muted-foreground">Yumuşacık hamur, erimiş çikolata, muz, çilek ve fıstık.</p></div>
+        <div class="text-right shrink-0"><span class="font-heading font-bold text-primary text-lg">₺—</span><span class="block text-[10px] text-muted-foreground">Demo</span></div>
+      </article>
+
+      <article data-cat="tatli" data-search="orman meyveli waffle bogurtlen cilek beyaz cikolata" class="menu-item bg-card border border-border rounded-2xl p-4 shadow-sm flex justify-between gap-4">
+        <div class="space-y-1"><span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-primary-soft text-primary">Meyveli</span><h2 class="text-xl font-bold">Orman Meyveli Waffle</h2><p class="text-xs sm:text-sm text-muted-foreground">Böğürtlen, çilek, beyaz-sütlü çikolata sos ve fındık kırığı.</p></div>
+        <div class="text-right shrink-0"><span class="font-heading font-bold text-primary text-lg">₺—</span><span class="block text-[10px] text-muted-foreground">Demo</span></div>
+      </article>
+
+      <article data-cat="tatli" data-search="sufle sicak tatli cikolata dondurma" class="menu-item bg-card border border-border rounded-2xl p-4 shadow-sm flex justify-between gap-4">
+        <div class="space-y-1"><span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-surface text-foreground">Sıcak</span><h2 class="text-xl font-bold">Akışkan Sufle</h2><p class="text-xs sm:text-sm text-muted-foreground">Fırından taze çıkan yoğun çikolatalı sufle.</p></div>
+        <div class="text-right shrink-0"><span class="font-heading font-bold text-primary text-lg">₺—</span><span class="block text-[10px] text-muted-foreground">Demo</span></div>
+      </article>
+
+      <article data-cat="sicak" data-search="turk kahvesi gumus tepsi lokum" class="menu-item bg-card border border-border rounded-2xl p-4 shadow-sm flex justify-between gap-4">
+        <div class="space-y-1"><span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-soft text-accent">Geleneksel</span><h2 class="text-xl font-bold">Türk Kahvesi</h2><p class="text-xs sm:text-sm text-muted-foreground">Gümüş tepside su ve lokum ikramıyla bol köpüklü sunum.</p></div>
+        <div class="text-right shrink-0"><span class="font-heading font-bold text-primary text-lg">₺—</span><span class="block text-[10px] text-muted-foreground">Demo</span></div>
+      </article>
+
+      <article data-cat="sicak" data-search="sahlep tarcin sicak icecek kis" class="menu-item bg-card border border-border rounded-2xl p-4 shadow-sm flex justify-between gap-4">
+        <div class="space-y-1"><span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-surface text-foreground">Sıcak</span><h2 class="text-xl font-bold">Tarçınlı Sahlep</h2><p class="text-xs sm:text-sm text-muted-foreground">Porselen fincanda yoğun kıvamlı sıcak sahlep ve tarçın.</p></div>
+        <div class="text-right shrink-0"><span class="font-heading font-bold text-primary text-lg">₺—</span><span class="block text-[10px] text-muted-foreground">Demo</span></div>
+      </article>
+
+      <article data-cat="soguk" data-search="iced latte soguk kahve espresso sut" class="menu-item bg-card border border-border rounded-2xl p-4 shadow-sm flex justify-between gap-4">
+        <div class="space-y-1"><span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-primary-soft text-primary">Soğuk Bar</span><h2 class="text-xl font-bold">Iced Latte</h2><p class="text-xs sm:text-sm text-muted-foreground">Taze espresso, soğuk süt ve cam bardak sunumu.</p></div>
+        <div class="text-right shrink-0"><span class="font-heading font-bold text-primary text-lg">₺—</span><span class="block text-[10px] text-muted-foreground">Demo</span></div>
+      </article>
+
+      <article data-cat="soguk" data-search="ev yapimi limonata nane ice tea soguk" class="menu-item bg-card border border-border rounded-2xl p-4 shadow-sm flex justify-between gap-4">
+        <div class="space-y-1"><span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-primary-soft text-primary">Cam Bardak</span><h2 class="text-xl font-bold">Ev Yapımı Limonata &amp; Ice Tea</h2><p class="text-xs sm:text-sm text-muted-foreground">Taze sıkılmış naneli limonata ve buzlu çay çeşitleri.</p></div>
+        <div class="text-right shrink-0"><span class="font-heading font-bold text-primary text-lg">₺—</span><span class="block text-[10px] text-muted-foreground">Demo</span></div>
+      </article>
+
+      <article data-cat="atistirma" data-search="izgara tavuklu avokado salata julyen" class="menu-item bg-card border border-border rounded-2xl p-4 shadow-sm flex justify-between gap-4">
+        <div class="space-y-1"><span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-primary-soft text-primary">Özel Sunuma Uygun</span><h2 class="text-xl font-bold">Izgara Tavuklu Avokado Salata</h2><p class="text-xs sm:text-sm text-muted-foreground">Mevsim yeşillikleri, taze avokado ve jülyen ızgara tavuk.</p></div>
+        <div class="text-right shrink-0"><span class="font-heading font-bold text-primary text-lg">₺—</span><span class="block text-[10px] text-muted-foreground">Demo</span></div>
+      </article>
+
+      <article data-cat="atistirma" data-search="wrap tavuk et sogan halkasi patates" class="menu-item bg-card border border-border rounded-2xl p-4 shadow-sm flex justify-between gap-4">
+        <div class="space-y-1"><span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-surface text-foreground">Sıcak</span><h2 class="text-xl font-bold">Tavuk / Et Wrap Tabağı</h2><p class="text-xs sm:text-sm text-muted-foreground">Çıtır soğan halkaları ve patates eşliğinde servis.</p></div>
+        <div class="text-right shrink-0"><span class="font-heading font-bold text-primary text-lg">₺—</span><span class="block text-[10px] text-muted-foreground">Demo</span></div>
+      </article>
+
+      <article data-cat="kombine" data-search="kombine tatli kahve cay avantajli" class="menu-item bg-card border-2 border-amber rounded-2xl p-4 shadow-sm flex justify-between gap-4">
+        <div class="space-y-1"><span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-soft text-accent">Şeffaf Kombine</span><h2 class="text-xl font-bold">Tatlı + Türk Kahvesi veya Çay</h2><p class="text-xs sm:text-sm text-muted-foreground">İkinci menü olmadan aynı listede net içerik ve toplam fiyat.</p></div>
+        <div class="text-right shrink-0"><span class="font-heading font-bold text-primary text-lg">₺—</span><span class="block text-[10px] text-muted-foreground">Demo</span></div>
+      </article>
+
+      <article data-cat="kombine" data-search="dogum gunu ozel kutlama grup paket" class="menu-item bg-card border border-border rounded-2xl p-4 shadow-sm flex justify-between gap-4">
+        <div class="space-y-1"><span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-primary-soft text-primary">Grup</span><h2 class="text-xl font-bold">Özel Kutlama &amp; Grup Paketi</h2><p class="text-xs sm:text-sm text-muted-foreground">Doğum günü ve kalabalık kahvaltılar için önceden netleştirilmiş fiyat.</p></div>
+        <div class="text-right shrink-0"><span class="font-heading font-bold text-accent text-base">Sorunuz</span></div>
+      </article>
+    </div>
+
+    <div id="emptyState" class="hidden text-center py-10 bg-card border border-border rounded-2xl">
+      <p class="font-bold">Aramanızla eşleşen ürün bulunamadı.</p>
+    </div>
+  </main>
+
+  <div class="fixed bottom-0 inset-x-0 z-50 bg-card/95 backdrop-blur-md border-t border-border px-4 py-3">
+    <div class="max-w-3xl mx-auto flex items-center gap-2.5">
+      <a href="tel:+905363067080" class="flex-1 inline-flex items-center justify-center min-h-[44px] rounded-xl bg-primary text-white text-xs sm:text-sm font-semibold">Ara</a>
+      <a href="https://wa.me/905363067080" target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center min-h-[44px] rounded-xl bg-success text-white text-xs sm:text-sm font-semibold">WhatsApp</a>
+      <a href="index.html" class="flex-1 inline-flex items-center justify-center min-h-[44px] rounded-xl border border-border-strong bg-background text-foreground text-xs sm:text-sm font-semibold">Ana Sayfa</a>
+    </div>
+  </div>
+
+  <script>
+    const pills = Array.from(document.querySelectorAll('.filter-pill'));
+    const items = Array.from(document.querySelectorAll('.menu-item'));
+    const search = document.getElementById('menuSearch');
+    const countEl = document.getElementById('resultCount');
+    const emptyEl = document.getElementById('emptyState');
+    let cat = 'all';
+
+    function norm(s) {
+      return s.toLowerCase().replace(/ı/g,'i').replace(/ğ/g,'g').replace(/ü/g,'u').replace(/ş/g,'s').replace(/ö/g,'o').replace(/ç/g,'c');
+    }
+    function apply() {
+      const q = norm(search.value.trim());
+      let n = 0;
+      items.forEach(it => {
+        const okCat = cat === 'all' || it.dataset.cat === cat;
+        const okQ = !q || norm(it.dataset.search + ' ' + it.textContent).includes(q);
+        const show = okCat && okQ;
+        it.classList.toggle('hidden', !show);
+        if (show) n++;
+      });
+      countEl.textContent = `${n} ürün listeleniyor`;
+      emptyEl.classList.toggle('hidden', n > 0);
+    }
+    pills.forEach(p => p.addEventListener('click', () => {
+      cat = p.dataset.filter;
+      pills.forEach(x => {
+        const a = x === p;
+        x.classList.toggle('bg-primary', a);
+        x.classList.toggle('text-white', a);
+        x.classList.toggle('bg-card', !a);
+        x.classList.toggle('border', !a);
+        x.classList.toggle('border-border-strong', !a);
+        x.classList.toggle('text-foreground', !a);
+      });
+      apply();
+    }));
+    search.addEventListener('input', apply);
+  </script>
+</body>
+</html>
