@@ -39,7 +39,7 @@
             sans: ['Manrope', 'system-ui', 'sans-serif']
           },
           maxWidth: {
-            container: '78rem'
+            container: '88rem'
           }
         }
       }
@@ -51,37 +51,37 @@
 </head>
 <body class="bg-alabaster text-ink pb-20 lg:pb-0">
 
-  <!-- Slim Top Bar -->
-  <div class="bg-obsidian text-white text-[11px] sm:text-xs border-b border-white/10">
-    <div class="max-w-container mx-auto px-4 sm:px-6 lg:px-8 py-2 flex items-center justify-center gap-2.5 flex-wrap text-center">
-      <span class="rounded-full bg-amberx text-obsidian font-bold text-[10px] px-2 py-0.5">28 KARE</span>
-      <span class="text-white/90" data-i18n="top_bar">Duru Bungalov Bursa · Gerçek Fotoğraf Arşivi ve Mekan Turu</span>
-      <a href="index.html" class="underline underline-offset-2 text-amberx-glow hover:text-white font-semibold" data-i18n="back_home">← Ana sayfa</a>
+  <!-- Slim Top Strip -->
+  <div class="bg-[#141615] text-white text-[11px] border-b border-white/10">
+    <div class="max-w-container mx-auto px-4 sm:px-6 py-1.5 flex items-center justify-center gap-2 flex-wrap text-center">
+      <span class="rounded-full bg-[#D99242] text-[#141615] font-bold text-[10px] px-2 py-0.5">28 KARE</span>
+      <span class="text-white/90" data-i18n="top_bar">Duru Bungalov Bursa · Gerçek Fotoğraf Arşivi</span>
+      <a href="index.html" class="underline underline-offset-2 text-[#EBB46B] hover:text-white font-semibold" data-i18n="back_home">← Ana sayfa</a>
     </div>
   </div>
 
-  <!-- Minimalist Dark Sticky Header -->
+  <!-- Compact Dark Header -->
   <header class="sticky top-0 z-50 bg-[#1C1E1D] border-b border-white/10">
-    <div class="max-w-container mx-auto px-4 sm:px-6 lg:px-8 h-[68px] flex items-center justify-between gap-3 min-w-0">
+    <div class="max-w-container mx-auto px-4 sm:px-6 h-[60px] flex items-center justify-between gap-3 min-w-0">
       <a href="index.html" class="shrink min-w-0 flex items-center" aria-label="Duru Bungalov Bursa Ana Sayfa">
-        <img src="assets/logos/logo-mono.svg" alt="Duru Bungalov Bursa" class="h-8 sm:h-10 w-auto max-w-[220px] sm:max-w-none block">
+        <img src="assets/logos/logo-mono.svg" alt="Duru Bungalov Bursa" class="h-8 sm:h-9 w-auto max-w-[215px] sm:max-w-none block">
       </a>
 
       <nav class="hidden md:flex items-center gap-6 text-[13px] font-semibold text-white/90">
-        <a href="index.html" class="hover:text-amberx-glow transition py-1" data-i18n="nav_home">Ana sayfa</a>
-        <a href="galeri.html" class="text-white py-1 border-b-2 border-amberx" data-i18n="nav_gal">Foto Galeri</a>
-        <a href="index.html#hikaye" class="hover:text-amberx-glow transition py-1" data-i18n="nav_story">Mimari</a>
-        <a href="index.html#rezervasyon" class="hover:text-amberx-glow transition py-1" data-i18n="nav_book">Rezervasyon</a>
-        <a href="index.html#iletisim" class="hover:text-amberx-glow transition py-1" data-i18n="nav_cnt">İletişim</a>
+        <a href="index.html" class="hover:text-[#EBB46B] transition py-1" data-i18n="nav_home">Ana sayfa</a>
+        <a href="galeri.html" class="text-white py-1 border-b-2 border-[#D99242]" data-i18n="nav_gal">Foto Galeri</a>
+        <a href="index.html#hikaye" class="hover:text-[#EBB46B] transition py-1" data-i18n="nav_story">Mimari</a>
+        <a href="index.html#rezervasyon" class="hover:text-[#EBB46B] transition py-1" data-i18n="nav_book">Rezervasyon</a>
+        <a href="index.html#iletisim" class="hover:text-[#EBB46B] transition py-1" data-i18n="nav_cnt">İletişim</a>
       </nav>
 
       <div class="flex items-center gap-2 shrink-0">
         <div class="flex items-center rounded-full border border-white/20 p-0.5 text-[11px] font-bold">
-          <button type="button" data-lang-btn="tr" class="px-2.5 py-1 rounded-full transition">TR</button>
-          <button type="button" data-lang-btn="en" class="px-2.5 py-1 rounded-full transition">EN</button>
+          <button type="button" data-lang-btn="tr" class="px-2.5 py-0.5 rounded-full transition">TR</button>
+          <button type="button" data-lang-btn="en" class="px-2.5 py-0.5 rounded-full transition">EN</button>
         </div>
         <a href="https://wa.me/905447707788" target="_blank" rel="noopener"
-           class="hidden sm:inline-flex items-center rounded-full bg-amberx hover:bg-amberx-glow text-obsidian text-xs font-bold px-4 py-2 transition" data-i18n="nav_cta">
+           class="hidden sm:inline-flex items-center rounded-full bg-[#D99242] hover:bg-[#EBB46B] text-[#141615] text-xs font-bold px-3.5 py-2 transition" data-i18n="nav_cta">
           Müsaitlik Sor
         </a>
       </div>
@@ -89,147 +89,135 @@
   </header>
 
   <main>
-    <!-- Dark Editorial Gallery Opener (Ducks Image 2 "Ne varsa burada.") -->
-    <section class="bg-charcoal-band text-white py-16 sm:py-20 border-b border-white/10">
-      <div class="max-w-container mx-auto px-4 sm:px-6 lg:px-8 flex flex-col lg:flex-row lg:items-end justify-between gap-8">
-        <div class="max-w-2xl">
-          <p class="eyebrow-dot text-amberx-glow mb-4" data-i18n="hdr_kicker">FOTO GALERİ</p>
-          <h1 class="font-display text-5xl sm:text-7xl font-extrabold leading-[0.95]" data-i18n="hdr_title">
-            28 kare.<br>Hepsi burada.
+    <!-- Ultra-Compact Dark Gallery Header (No bulky banner!) -->
+    <section class="bg-[#222423] text-white border-b border-white/10">
+      <div class="max-w-container mx-auto px-4 sm:px-6 py-7 sm:py-9 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div>
+          <p class="eyebrow-dot text-[#EBB46B] mb-2" data-i18n="hdr_kicker">FOTO GALERİ</p>
+          <h1 class="font-display text-4xl sm:text-5xl font-extrabold leading-[0.98]" data-i18n="hdr_title">
+            28 kare. Hepsi burada.
           </h1>
-          <p class="mt-4 text-sm sm:text-base text-white/75 max-w-xl leading-relaxed" data-i18n="hdr_sub">
-            Isıtmalı havuz, gece drone çekimleri, doğal taş şömine, yuvarlak pencereli loft ve serpme kahvaltı. Kategoriye göre filtreleyin veya arayın.
-          </p>
         </div>
 
-        <div class="flex items-center gap-6 sm:gap-8 text-left shrink-0">
-          <div>
-            <div class="font-display text-4xl font-extrabold text-amberx-glow leading-none">28</div>
-            <div class="text-[11px] font-semibold uppercase tracking-wider text-white/60 mt-1" data-i18n="stat_curated">Kare</div>
+        <div class="flex items-center gap-5 sm:gap-6 shrink-0 text-xs">
+          <div><span class="font-display text-2xl sm:text-3xl font-extrabold text-[#EBB46B] leading-none">28</span> <span class="text-white/65 ml-1" data-i18n="stat_curated">Kare</span></div>
+          <div class="h-6 w-px bg-white/15"></div>
+          <div><span class="font-display text-2xl sm:text-3xl font-extrabold text-[#EBB46B] leading-none">6</span> <span class="text-white/65 ml-1" data-i18n="stat_cats">Bölüm</span></div>
+          <div class="h-6 w-px bg-white/15"></div>
+          <div><span class="font-display text-2xl sm:text-3xl font-extrabold text-[#EBB46B] leading-none">4,8</span> <span class="text-white/65 ml-1">Google</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Compact Single-Row Sticky Toolbar -->
+    <section class="sticky top-[60px] z-30 border-b border-border" style="background-color: rgba(245, 246, 245, 0.96); backdrop-filter: blur(8px);">
+      <div class="max-w-container mx-auto px-4 sm:px-6 py-2.5 flex flex-col xl:flex-row xl:items-center justify-between gap-2.5">
+        <div id="gal-cats" class="flex flex-wrap items-center gap-1.5"></div>
+
+        <div class="flex flex-wrap items-center gap-2 shrink-0">
+          <div class="relative w-44 sm:w-48">
+            <svg class="w-3.5 h-3.5 text-muted absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+            <input id="gal-search" type="search" placeholder="Fotoğraf ara..."
+                   class="w-full rounded-lg border border-border bg-white pl-8 pr-2.5 py-1.5 text-xs text-ink outline-none focus:border-[#D99242]">
           </div>
-          <div class="h-10 w-px bg-white/15"></div>
-          <div>
-            <div class="font-display text-4xl font-extrabold text-amberx-glow leading-none">6</div>
-            <div class="text-[11px] font-semibold uppercase tracking-wider text-white/60 mt-1" data-i18n="stat_cats">Bölüm</div>
+
+          <div class="inline-flex items-center rounded-lg bg-[#ECEDEC] p-0.5 text-[11px] font-bold">
+            <button type="button" data-mood="all" class="gm-btn px-2.5 py-1 rounded-md bg-[#1C1E1D] text-white transition" data-i18n="mood_all">Tümü</button>
+            <button type="button" data-mood="gunduz" class="gm-btn px-2.5 py-1 rounded-md text-ink/70 transition" data-i18n="mood_day">Gündüz</button>
+            <button type="button" data-mood="gece" class="gm-btn px-2.5 py-1 rounded-md text-ink/70 transition" data-i18n="mood_night">Gece</button>
           </div>
-          <div class="h-10 w-px bg-white/15"></div>
-          <div>
-            <div class="font-display text-4xl font-extrabold text-amberx-glow leading-none">4,8</div>
-            <div class="text-[11px] font-semibold uppercase tracking-wider text-white/60 mt-1">Google (499)</div>
+
+          <div class="inline-flex items-center rounded-lg bg-[#ECEDEC] p-0.5 text-[11px] font-bold">
+            <button type="button" data-view="grid" class="gv-btn px-2.5 py-1 rounded-md bg-white text-ink shadow-sm transition" data-i18n="view_grid">Mozaik</button>
+            <button type="button" data-view="editorial" class="gv-btn px-2.5 py-1 rounded-md text-ink/70 transition" data-i18n="view_ed">Geniş</button>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Sticky Ducks-Style Filter Bar + Live Search -->
-    <section class="sticky top-[68px] z-30 backdrop-blur-md border-b border-border" style="background-color: rgba(245, 246, 245, 0.95);">
-      <div class="max-w-container mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-col gap-3">
-        <div class="flex flex-wrap items-center justify-between gap-2.5">
-          <div id="gal-cats" class="flex flex-wrap items-center gap-1.5 sm:gap-2"></div>
-
-          <div class="flex flex-wrap items-center gap-2 shrink-0 w-full sm:w-auto">
-            <div class="relative flex-1 sm:w-52">
-              <svg class="w-3.5 h-3.5 text-muted absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
-              <input id="gal-search" type="search" placeholder="Fotoğraf ara..."
-                     class="w-full rounded-full border border-border bg-card pl-8 pr-3 py-1.5 text-xs text-ink outline-none focus:border-amberx">
-            </div>
-
-            <div class="inline-flex items-center rounded-full border border-border bg-card p-0.5 text-[11px] font-bold">
-              <button type="button" data-mood="all" class="gm-btn px-2.5 py-1 rounded-full bg-charcoal text-white transition" data-i18n="mood_all">Tümü</button>
-              <button type="button" data-mood="gunduz" class="gm-btn px-2.5 py-1 rounded-full text-ink/70 transition" data-i18n="mood_day">Gündüz</button>
-              <button type="button" data-mood="gece" class="gm-btn px-2.5 py-1 rounded-full text-ink/70 transition" data-i18n="mood_night">Gece</button>
-            </div>
-
-            <div class="inline-flex items-center rounded-full border border-border bg-card p-0.5 text-[11px] font-bold">
-              <button type="button" data-view="grid" class="gv-btn px-2.5 py-1 rounded-full bg-amberx-soft text-amberx-dark transition" data-i18n="view_grid">Kart</button>
-              <button type="button" data-view="editorial" class="gv-btn px-2.5 py-1 rounded-full text-ink/70 transition" data-i18n="view_ed">Büyük</button>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Full Photo Catalog Grid -->
-    <section class="max-w-container mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
-      <div class="flex items-center justify-between mb-6 text-xs text-muted font-medium">
+    <!-- Frameless Dense Modern Photo Grid -->
+    <section class="max-w-container mx-auto px-4 sm:px-6 py-6 sm:py-8">
+      <div class="flex items-center justify-between mb-3 text-xs text-muted font-medium">
         <span id="gal-status">28 fotoğraf gösteriliyor</span>
         <span data-i18n="gal_hint">Tam ekran için fotoğrafa tıklayın</span>
       </div>
 
-      <div id="gal-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
+      <div id="gal-container" class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3"></div>
     </section>
 
-    <!-- Dark WhatsApp CTA Band with QR -->
-    <section class="bg-charcoal-band text-white py-16 border-t border-white/10">
-      <div class="max-w-container mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="bg-charcoal-elevated border border-white/10 rounded-3xl p-7 sm:p-10 flex flex-col md:flex-row items-center justify-between gap-8">
-          <div class="max-w-xl">
-            <span class="inline-block rounded-full bg-olive text-white text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 mb-3" data-i18n="cta_badge">DOĞRUDAN HAT</span>
-            <h2 class="font-display text-3xl sm:text-4xl font-extrabold leading-tight" data-i18n="cta_t">Bu atmosferi yerinde yaşayın.</h2>
-            <p class="mt-2.5 text-sm text-white/75" data-i18n="cta_d">Tarihinizi paylaşın; aracı komisyonu olmadan doğrudan tesisin resmi WhatsApp hattından fiyat alın.</p>
-            <div class="mt-5 flex flex-wrap gap-3">
-              <a href="https://wa.me/905447707788" target="_blank" rel="noopener" class="rounded-full bg-amberx hover:bg-amberx-glow text-obsidian text-sm font-bold px-6 py-3 transition" data-i18n="cta_wa">WhatsApp'tan yaz</a>
-              <a href="tel:+905447707788" class="rounded-full border border-white/25 hover:border-amberx-glow text-white text-sm font-bold px-5 py-3 transition">0544 770 77 88</a>
-            </div>
-          </div>
-          <div class="text-center shrink-0">
-            <img src="assets/images/whatsapp-qr.svg" alt="WhatsApp QR Kodu" class="w-36 h-36 rounded-2xl bg-white p-1.5 shadow-lg">
-            <p class="mt-2 text-[11px] text-white/65" data-i18n="qr_hint">Kamerayla okut, sohbet açılsın.</p>
+    <!-- Compact Dark WhatsApp QR Strip -->
+    <section class="max-w-container mx-auto px-4 sm:px-6 pb-10 sm:pb-12">
+      <div class="bg-[#222423] text-white rounded-2xl p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-6">
+        <div>
+          <span class="inline-block rounded-full bg-[#2F6B48] text-white text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 mb-2" data-i18n="cta_badge">DOĞRUDAN HAT</span>
+          <h2 class="font-display text-2xl sm:text-3xl font-extrabold" data-i18n="cta_t">Bu atmosferi yerinde yaşayın.</h2>
+          <p class="mt-1 text-xs sm:text-sm text-white/75" data-i18n="cta_d">Aracı komisyonu olmadan doğrudan tesisin WhatsApp hattından fiyat alın.</p>
+          <div class="mt-4 flex flex-wrap gap-2.5">
+            <a href="https://wa.me/905447707788" target="_blank" rel="noopener" class="rounded-full bg-[#D99242] hover:bg-[#EBB46B] text-[#141615] text-xs font-bold px-5 py-2.5 transition" data-i18n="cta_wa">WhatsApp'tan yaz</a>
+            <a href="tel:+905447707788" class="rounded-full border border-white/25 hover:border-[#EBB46B] text-white text-xs font-bold px-4 py-2.5 transition">0544 770 77 88</a>
           </div>
         </div>
+        <img src="assets/images/whatsapp-qr.svg" alt="WhatsApp QR Kodu" class="w-28 h-28 rounded-xl bg-white p-1.5 shadow-lg shrink-0">
       </div>
     </section>
   </main>
 
-  <!-- Matching 4-Column Footer -->
-  <footer class="bg-charcoal text-white border-t border-white/10 py-10">
-    <div class="max-w-container mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/65">
-      <div class="flex items-center gap-3">
-        <img src="assets/logos/logo-icon.svg" alt="" class="w-8 h-8">
+  <footer class="bg-[#1C1E1D] text-white border-t border-white/10 py-6">
+    <div class="max-w-container mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-white/65">
+      <div class="flex items-center gap-2.5">
+        <img src="assets/logos/logo-icon.svg" alt="" class="w-7 h-7">
         <span>Duru Bungalov Bursa · Karsak, Orhangazi / Bursa · 0544 770 77 88</span>
       </div>
-      <a href="index.html" class="text-amberx-glow hover:underline font-bold" data-i18n="back_home">← Ana sayfa</a>
+      <a href="index.html" class="text-[#EBB46B] hover:underline font-bold" data-i18n="back_home">← Ana sayfa</a>
     </div>
   </footer>
 
   <!-- Mobile Sticky Bottom Bar -->
   <div class="fixed bottom-0 inset-x-0 z-40 lg:hidden bg-[#1C1E1D] border-t border-white/10 px-4 py-3">
     <div class="grid grid-cols-3 gap-2 text-xs font-bold">
-      <a href="index.html" class="flex items-center justify-center rounded-full border border-white/20 text-white py-2.5" data-i18n="nav_home">Ana sayfa</a>
-      <a href="tel:+905447707788" class="flex items-center justify-center rounded-full bg-white text-obsidian py-2.5" data-i18n="mob_call">Ara</a>
-      <a href="https://wa.me/905447707788" target="_blank" rel="noopener" class="flex items-center justify-center rounded-full bg-amberx text-obsidian py-2.5">WhatsApp</a>
+      <a href="index.html" class="flex items-center justify-center rounded-full border border-white/20 text-white py-2" data-i18n="nav_home">Ana sayfa</a>
+      <a href="tel:+905447707788" class="flex items-center justify-center rounded-full bg-white text-[#141615] py-2" data-i18n="mob_call">Ara</a>
+      <a href="https://wa.me/905447707788" target="_blank" rel="noopener" class="flex items-center justify-center rounded-full bg-[#D99242] text-[#141615] py-2">WhatsApp</a>
     </div>
   </div>
 
   <script src="assets/gallery-data.js"></script>
   <script>
     (function () {
+      const SHORT_CATS = {
+        all: { tr: 'Tümü', en: 'All' },
+        havuz: { tr: 'Havuz', en: 'Pool' },
+        mimari: { tr: 'Mimari', en: 'Exterior' },
+        salon: { tr: 'Salon', en: 'Lounge' },
+        loft: { tr: 'Loft', en: 'Loft' },
+        jakuzi: { tr: 'Jakuzi', en: 'Jacuzzi' },
+        kahvalti: { tr: 'Kahvaltı', en: 'Breakfast' }
+      };
+
       const I18N = {
         tr: {
-          top_bar: 'Duru Bungalov Bursa · Gerçek Fotoğraf Arşivi ve Mekan Turu',
-          back_home: '← Ana sayfa', nav_home: 'Ana sayfa', nav_gal: 'Foto Galeri', nav_story: 'Mimari',
-          nav_book: 'Rezervasyon', nav_cnt: 'İletişim', nav_cta: 'Müsaitlik Sor',
-          hdr_kicker: 'FOTO GALERİ', hdr_title: '28 kare.<br>Hepsi burada.',
-          hdr_sub: 'Isıtmalı havuz, gece drone çekimleri, doğal taş şömine, yuvarlak pencereli loft ve serpme kahvaltı. Kategoriye göre filtreleyin veya arayın.',
+          top_bar: 'Duru Bungalov Bursa · Gerçek Fotoğraf Arşivi', back_home: '← Ana sayfa',
+          nav_home: 'Ana sayfa', nav_gal: 'Foto Galeri', nav_story: 'Mimari', nav_book: 'Rezervasyon',
+          nav_cnt: 'İletişim', nav_cta: 'Müsaitlik Sor',
+          hdr_kicker: 'FOTO GALERİ', hdr_title: '28 kare. Hepsi burada.',
           stat_curated: 'Kare', stat_cats: 'Bölüm',
-          mood_all: 'Tümü', mood_day: 'Gündüz', mood_night: 'Gece', view_grid: 'Kart', view_ed: 'Büyük',
+          mood_all: 'Tümü', mood_day: 'Gündüz', mood_night: 'Gece', view_grid: 'Mozaik', view_ed: 'Geniş',
           gal_hint: 'Tam ekran için fotoğrafa tıklayın',
           cta_badge: 'DOĞRUDAN HAT', cta_t: 'Bu atmosferi yerinde yaşayın.',
-          cta_d: 'Tarihinizi paylaşın; aracı komisyonu olmadan doğrudan tesisin resmi WhatsApp hattından fiyat alın.',
-          cta_wa: "WhatsApp'tan yaz", qr_hint: 'Kamerayla okut, sohbet açılsın.', mob_call: 'Ara'
+          cta_d: 'Aracı komisyonu olmadan doğrudan tesisin WhatsApp hattından fiyat alın.',
+          cta_wa: "WhatsApp'tan yaz", mob_call: 'Ara'
         },
         en: {
-          top_bar: 'Duru Bungalov Bursa · Original Photo Archive & Space Tour',
-          back_home: '← Home', nav_home: 'Home', nav_gal: 'Photo Gallery', nav_story: 'Architecture',
-          nav_book: 'Booking', nav_cnt: 'Contact', nav_cta: 'Check Dates',
-          hdr_kicker: 'PHOTO GALLERY', hdr_title: '28 frames.<br>All right here.',
-          hdr_sub: 'Heated pools, night aerial shots, stone fireplace, round-window loft, and Turkish breakfast. Filter by space or search.',
+          top_bar: 'Duru Bungalov Bursa · Original Photo Archive', back_home: '← Home',
+          nav_home: 'Home', nav_gal: 'Photo Gallery', nav_story: 'Architecture', nav_book: 'Booking',
+          nav_cnt: 'Contact', nav_cta: 'Check Dates',
+          hdr_kicker: 'PHOTO GALLERY', hdr_title: '28 frames. All right here.',
           stat_curated: 'Shots', stat_cats: 'Spaces',
-          mood_all: 'All', mood_day: 'Day', mood_night: 'Night', view_grid: 'Grid', view_ed: 'Large',
+          mood_all: 'All', mood_day: 'Day', mood_night: 'Night', view_grid: 'Mosaic', view_ed: 'Wide',
           gal_hint: 'Click any photo for fullscreen',
           cta_badge: 'DIRECT LINE', cta_t: 'Experience it yourself.',
-          cta_d: 'Share your dates to get direct pricing with zero commission on WhatsApp.',
-          cta_wa: 'Chat on WhatsApp', qr_hint: 'Scan with camera to open chat.', mob_call: 'Call'
+          cta_d: 'Get direct pricing with zero commission on WhatsApp.',
+          cta_wa: 'Chat on WhatsApp', mob_call: 'Call'
         }
       };
 
@@ -251,9 +239,9 @@
         if (si) si.placeholder = l === 'en' ? 'Search photo...' : 'Fotoğraf ara...';
         document.querySelectorAll('[data-lang-btn]').forEach((btn) => {
           const active = btn.dataset.langBtn === l;
-          btn.classList.toggle('bg-amberx', active);
-          btn.classList.toggle('text-obsidian', active);
-          btn.classList.toggle('text-white/70', !active);
+          btn.classList.toggle('bg-[#D99242]', active);
+          btn.classList.toggle('text-[#141615]', active);
+          btn.classList.toggle('text-white/75', !active);
         });
         renderCats();
         renderPhotos();
@@ -265,11 +253,11 @@
         el.innerHTML = window.DURU_GALLERY_CATEGORIES.map((c) => {
           const cnt = c.id === 'all' ? list.length : list.filter((p) => p.cat === c.id).length;
           const active = activeCat === c.id;
+          const lbl = SHORT_CATS[c.id] ? SHORT_CATS[c.id][lang] : (lang === 'en' ? c.en : c.tr);
           return `
             <button type="button" data-c="${c.id}"
-                    class="rounded-full px-3 py-1.5 text-[11.5px] font-bold border transition ${active ? 'bg-charcoal text-white border-charcoal' : 'bg-card text-ink/80 border-border hover:border-amberx'}">
-              ${lang === 'en' ? c.en : c.tr}
-              <span class="ml-1 ${active ? 'text-amberx-glow' : 'text-muted'}">${cnt}</span>
+                    class="rounded-lg px-2.5 py-1.5 text-[11.5px] font-bold transition ${active ? 'bg-[#1C1E1D] text-white' : 'bg-[#ECEDEC] text-ink/80 hover:bg-[#DFE2DF]'}">
+              ${lbl} <span class="${active ? 'text-[#EBB46B]' : 'text-muted'}">${cnt}</span>
             </button>
           `;
         }).join('');
@@ -287,8 +275,7 @@
           const cOk = activeCat === 'all' || p.cat === activeCat;
           const mOk = activeMood === 'all' || p.mood === activeMood;
           const hay = `${p.titleTr} ${p.titleEn} ${p.descTr} ${p.descEn} ${p.cat}`.toLowerCase();
-          const qOk = !q || hay.includes(q);
-          return cOk && mOk && qOk;
+          return cOk && mOk && (!q || hay.includes(q));
         });
 
         document.getElementById('gal-status').textContent = lang === 'en'
@@ -297,64 +284,54 @@
 
         if (!items.length) {
           box.className = 'block';
-          box.innerHTML = `<div class="py-16 text-center text-sm text-muted bg-card border border-border rounded-2xl">${lang === 'en' ? 'No photos match this filter.' : 'Bu filtreye uygun fotoğraf bulunamadı.'}</div>`;
+          box.innerHTML = `<div class="py-12 text-center text-sm text-muted bg-[#ECEDEC] rounded-xl">${lang === 'en' ? 'No photos match this filter.' : 'Bu filtreye uygun fotoğraf bulunamadı.'}</div>`;
           return;
         }
 
         if (viewMode === 'editorial') {
-          box.className = 'space-y-6';
+          box.className = 'grid grid-cols-1 lg:grid-cols-2 gap-3 sm:gap-4';
           box.innerHTML = items.map((p, idx) => {
             const title = lang === 'en' ? p.titleEn : p.titleTr;
             const desc = lang === 'en' ? p.descEn : p.descTr;
-            const cat = window.DURU_GALLERY_CATEGORIES.find((c) => c.id === p.cat);
             const mood = p.mood === 'gece' ? (lang === 'en' ? 'Night' : 'Gece') : (lang === 'en' ? 'Day' : 'Gündüz');
+            const cat = SHORT_CATS[p.cat] ? SHORT_CATS[p.cat][lang] : '';
             return `
-              <article class="bg-card border border-border rounded-3xl overflow-hidden grid grid-cols-1 lg:grid-cols-12 items-stretch">
-                <button type="button" data-idx="${idx}" class="gallery-card lg:col-span-7 overflow-hidden bg-charcoal aspect-[16/10]">
-                  <img src="${p.src}" alt="${title}" loading="lazy" class="w-full h-full object-cover">
-                </button>
-                <div class="lg:col-span-5 p-6 sm:p-8 flex flex-col justify-between">
-                  <div>
-                    <p class="eyebrow-dot text-muted mb-3">${cat ? (lang === 'en' ? cat.en : cat.tr) : ''} · ${mood}</p>
-                    <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-ink leading-tight">${title}</h2>
-                    <p class="text-sm text-muted mt-3 leading-relaxed">${desc}</p>
-                  </div>
-                  <div class="mt-6 pt-4 border-t border-border flex items-center justify-between">
-                    <span class="text-xs text-muted font-semibold">${String(idx + 1).padStart(2, '0')} / ${String(items.length).padStart(2, '0')}</span>
-                    <button type="button" data-idx="${idx}" class="rounded-full bg-charcoal hover:bg-amberx hover:text-obsidian text-white text-xs font-bold px-4 py-2 transition">
-                      ${lang === 'en' ? 'Fullscreen →' : 'Tam ekran →'}
-                    </button>
-                  </div>
+              <button type="button" data-idx="${idx}"
+                      class="gallery-card group relative rounded-2xl overflow-hidden bg-[#141615] ring-1 ring-black/5 aspect-[16/10] text-left">
+                <img src="${p.src}" alt="${title}" loading="lazy" class="w-full h-full object-cover">
+                <div class="tile-scrim absolute inset-0"></div>
+                <span class="absolute top-3 left-3 rounded-md bg-[#141615]/80 text-[#EBB46B] text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 backdrop-blur-sm">${mood}</span>
+                <div class="absolute bottom-0 inset-x-0 p-4 sm:p-5">
+                  <div class="text-[10.5px] font-bold uppercase tracking-wider text-[#EBB46B]">${cat} · ${String(idx + 1).padStart(2, '0')}</div>
+                  <div class="font-display text-xl sm:text-2xl font-extrabold text-white leading-tight mt-0.5">${title}</div>
+                  <p class="text-xs text-white/80 mt-1 line-clamp-2">${desc}</p>
                 </div>
-              </article>
+              </button>
             `;
           }).join('');
         } else {
-          box.className = 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5';
+          box.className = 'grid grid-cols-2 lg:grid-cols-4 lg:grid-flow-dense gap-2.5 sm:gap-3 lg:auto-rows-[225px]';
           box.innerHTML = items.map((p, idx) => {
             const title = lang === 'en' ? p.titleEn : p.titleTr;
-            const desc = lang === 'en' ? p.descEn : p.descTr;
             const mood = p.mood === 'gece' ? (lang === 'en' ? 'Night' : 'Gece') : (lang === 'en' ? 'Day' : 'Gündüz');
-            const cat = window.DURU_GALLERY_CATEGORIES.find((c) => c.id === p.cat);
+            const cat = SHORT_CATS[p.cat] ? SHORT_CATS[p.cat][lang] : '';
+            const span = p.orient === 'landscape'
+              ? 'col-span-2 lg:row-span-2 aspect-[16/10] lg:aspect-auto lg:h-full'
+              : 'col-span-1 aspect-[4/3] lg:aspect-auto lg:h-full';
             return `
-              <article class="bg-card border border-border rounded-2xl overflow-hidden flex flex-col hover:border-amberx transition">
-                <button type="button" data-idx="${idx}" class="gallery-card relative aspect-[4/3] overflow-hidden bg-charcoal text-left">
-                  <img src="${p.src}" alt="${title}" loading="lazy" class="w-full h-full object-cover">
-                  <span class="absolute top-3 left-3 rounded-full bg-[#141615]/85 text-[#EBB46B] text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 backdrop-blur-sm">${mood}</span>
-                </button>
-                <div class="p-4 flex-1 flex flex-col justify-between">
-                  <div>
-                    <h2 class="font-display text-lg font-bold text-ink leading-snug">${title}</h2>
-                    <p class="mt-1 text-xs text-muted line-clamp-2 leading-relaxed">${desc}</p>
-                  </div>
-                  <div class="mt-4 pt-3 border-t border-border flex items-center justify-between gap-2">
-                    <span class="text-[11px] font-semibold text-muted truncate">${cat ? (lang === 'en' ? cat.en : cat.tr) : ''}</span>
-                    <button type="button" data-idx="${idx}" class="rounded-full bg-charcoal hover:bg-amberx hover:text-obsidian text-white text-[11px] font-bold px-3 py-1.5 transition shrink-0">
-                      ${lang === 'en' ? 'View' : 'İncele'}
-                    </button>
-                  </div>
+              <button type="button" data-idx="${idx}"
+                      class="gallery-card group relative rounded-xl overflow-hidden bg-[#141615] ring-1 ring-black/5 text-left ${span}">
+                <img src="${p.src}" alt="${title}" loading="lazy" class="w-full h-full object-cover">
+                <div class="tile-scrim absolute inset-0"></div>
+                <span class="absolute top-2.5 left-2.5 rounded-md bg-[#141615]/80 text-[#EBB46B] text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 backdrop-blur-sm">${mood}</span>
+                <span class="absolute top-2.5 right-2.5 w-7 h-7 rounded-md bg-[#141615]/75 text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition backdrop-blur-sm">
+                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+                </span>
+                <div class="absolute bottom-0 inset-x-0 p-3 sm:p-3.5">
+                  <div class="text-[10px] font-semibold uppercase tracking-wider text-[#EBB46B]">${cat}</div>
+                  <div class="font-display text-sm sm:text-base font-bold text-white leading-tight mt-0.5 line-clamp-1">${title}</div>
                 </div>
-              </article>
+              </button>
             `;
           }).join('');
         }
@@ -364,31 +341,26 @@
         });
       }
 
-      document.getElementById('gal-search')?.addEventListener('input', (e) => {
-        query = e.target.value;
-        renderPhotos();
-      });
-
+      document.getElementById('gal-search')?.addEventListener('input', (e) => { query = e.target.value; renderPhotos(); });
       document.querySelectorAll('.gm-btn').forEach((b) => b.addEventListener('click', () => {
         activeMood = b.dataset.mood;
         document.querySelectorAll('.gm-btn').forEach((x) => {
-          x.classList.toggle('bg-charcoal', x === b);
+          x.classList.toggle('bg-[#1C1E1D]', x === b);
           x.classList.toggle('text-white', x === b);
           x.classList.toggle('text-ink/70', x !== b);
         });
         renderPhotos();
       }));
-
       document.querySelectorAll('.gv-btn').forEach((b) => b.addEventListener('click', () => {
         viewMode = b.dataset.view;
         document.querySelectorAll('.gv-btn').forEach((x) => {
-          x.classList.toggle('bg-amberx-soft', x === b);
-          x.classList.toggle('text-amberx-dark', x === b);
+          x.classList.toggle('bg-white', x === b);
+          x.classList.toggle('text-ink', x === b);
+          x.classList.toggle('shadow-sm', x === b);
           x.classList.toggle('text-ink/70', x !== b);
         });
         renderPhotos();
       }));
-
       document.querySelectorAll('[data-lang-btn]').forEach((b) => b.addEventListener('click', () => applyLang(b.dataset.langBtn)));
 
       applyLang(lang);

@@ -12,12 +12,10 @@
   <meta property="og:locale" content="tr_TR">
   <meta property="og:image" content="assets/images/hero-aframe-dusk.jpg">
 
-  <!-- Fonts: Bricolage Grotesque (bold tight-tracked display) + Manrope (crisp UI/body) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-  <!-- Tailwind CSS Play CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -39,16 +37,14 @@
             'amberx-glow': 'var(--color-accent-glow)',
             'amberx-soft': 'var(--color-accent-soft)',
             olive: 'var(--color-olive)',
-            'olive-soft': 'var(--color-olive-soft)',
-            pool: 'var(--color-pool)',
-            'pool-soft': 'var(--color-pool-soft)'
+            pool: 'var(--color-pool)'
           },
           fontFamily: {
             display: ['Bricolage Grotesque', 'system-ui', 'sans-serif'],
             sans: ['Manrope', 'system-ui', 'sans-serif']
           },
           maxWidth: {
-            container: '78rem'
+            container: '88rem'
           }
         }
       }
@@ -116,31 +112,11 @@
     "@context": "https://schema.org",
     "@type": "FAQPage",
     "mainEntity": [
-      {
-        "@type": "Question",
-        "name": "Giriş ve çıkış saatleri nedir?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Giriş saati 14:00, çıkış saati 11:30'dur." }
-      },
-      {
-        "@type": "Question",
-        "name": "Havuzlar kışın da ısıtmalı mı ve bahçe muhafazakar mı?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Evet. Her bungalovun bahçesi yüksek ahşap çitlerle çevrilidir ve özel açık havuzlar yaz-kış ısıtmalı olarak kullanıma hazırdır." }
-      },
-      {
-        "@type": "Question",
-        "name": "Konaklamaya kahvaltı dahil mi?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Evet, konaklamaya zengin serpme kahvaltı dahildir ve doğrudan özel bahçenizde servis edilir." }
-      },
-      {
-        "@type": "Question",
-        "name": "Evcil hayvan kabul ediliyor mu?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Hayır, tesis politikası gereği evcil hayvan kabul edilmemektedir ve kapalı alanlarda sigara içilmez." }
-      },
-      {
-        "@type": "Question",
-        "name": "İzmir–İstanbul otoyolundan ulaşım nasıl sağlanır?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Tesis, İzmir–İstanbul otoyolu Orhangazi/İznik çıkışına yalnızca 2,5 km mesafededir (Plus Code: C782+RC Orhangazi, Bursa)." }
-      }
+      { "@type": "Question", "name": "Giriş ve çıkış saatleri nedir?", "acceptedAnswer": { "@type": "Answer", "text": "Giriş saati 14:00, çıkış saati 11:30'dur." } },
+      { "@type": "Question", "name": "Havuzlar kışın da ısıtmalı mı ve bahçe muhafazakar mı?", "acceptedAnswer": { "@type": "Answer", "text": "Evet. Her bungalovun bahçesi yüksek ahşap çitlerle çevrilidir ve özel açık havuzlar yaz-kış ısıtmalı olarak kullanıma hazırdır." } },
+      { "@type": "Question", "name": "Konaklamaya kahvaltı dahil mi?", "acceptedAnswer": { "@type": "Answer", "text": "Evet, konaklamaya zengin serpme kahvaltı dahildir ve doğrudan özel bahçenizde servis edilir." } },
+      { "@type": "Question", "name": "Evcil hayvan kabul ediliyor mu?", "acceptedAnswer": { "@type": "Answer", "text": "Hayır, tesis politikası gereği evcil hayvan kabul edilmemektedir ve kapalı alanlarda sigara içilmez." } },
+      { "@type": "Question", "name": "İzmir–İstanbul otoyolundan ulaşım nasıl sağlanır?", "acceptedAnswer": { "@type": "Answer", "text": "Tesis, İzmir–İstanbul otoyolu Orhangazi/İznik çıkışına yalnızca 2,5 km mesafededir (Plus Code: C782+RC Orhangazi, Bursa)." } }
     ]
   }
   </script>
@@ -159,710 +135,523 @@
 </head>
 <body class="bg-alabaster text-ink pb-20 lg:pb-0">
 
-  <!-- 1. TOP ANNOUNCEMENT BAR (Ducks signature slim bar) -->
-  <div class="bg-obsidian text-white text-[11px] sm:text-xs border-b border-white/10">
-    <div class="max-w-container mx-auto px-4 sm:px-6 lg:px-8 py-2 flex items-center justify-center gap-2.5 flex-wrap text-center">
-      <span class="rounded-full bg-amberx text-obsidian font-bold text-[10px] px-2 py-0.5 tracking-wide">4,8 ★</span>
+  <!-- Slim Top Strip -->
+  <div class="bg-[#141615] text-white text-[11px] border-b border-white/10">
+    <div class="max-w-container mx-auto px-4 sm:px-6 py-1.5 flex items-center justify-center gap-2 flex-wrap text-center">
+      <span class="rounded-full bg-[#D99242] text-[#141615] font-bold text-[10px] px-2 py-0.5">4,8 ★</span>
       <span class="text-white/90" data-i18n="top_bar">499 Google yorumuyla Orhangazi zeytinliklerinde ısıtmalı havuzlu taslak önizleme</span>
-      <a href="galeri.html" class="underline underline-offset-2 text-amberx-glow hover:text-white font-semibold transition" data-i18n="top_bar_link">28 karelik galeri →</a>
+      <a href="galeri.html" class="underline underline-offset-2 text-[#EBB46B] hover:text-white font-semibold" data-i18n="top_bar_link">28 kare →</a>
     </div>
   </div>
 
-  <!-- 2. MINIMALIST DARK STICKY HEADER (Ducks flat style, zero logo overlap) -->
+  <!-- Compact Dark Header (h-[60px], crisp edge-aligned) -->
   <header class="sticky top-0 z-50 bg-[#1C1E1D] border-b border-white/10">
-    <div class="max-w-container mx-auto px-4 sm:px-6 lg:px-8 h-[68px] flex items-center justify-between gap-3 min-w-0">
+    <div class="max-w-container mx-auto px-4 sm:px-6 h-[60px] flex items-center justify-between gap-3 min-w-0">
       <a href="#top" class="shrink min-w-0 flex items-center" aria-label="Duru Bungalov Bursa Ana Sayfa">
-        <img src="assets/logos/logo-mono.svg" alt="Duru Bungalov Bursa" class="h-8 sm:h-10 w-auto max-w-[220px] sm:max-w-none block">
+        <img src="assets/logos/logo-mono.svg" alt="Duru Bungalov Bursa" class="h-8 sm:h-9 w-auto max-w-[215px] sm:max-w-none block">
       </a>
 
       <nav class="hidden xl:flex items-center gap-6 text-[13px] font-semibold text-white/90" aria-label="Ana menü">
-        <a href="#galeri" class="hover:text-amberx-glow transition py-1 border-b-2 border-amberx text-white" data-i18n="nav_gallery">Foto Galeri</a>
-        <a href="#hikaye" class="hover:text-amberx-glow transition py-1 border-b-2 border-transparent" data-i18n="nav_story">Mimari</a>
-        <a href="#rezervasyon" class="hover:text-amberx-glow transition py-1 border-b-2 border-transparent" data-i18n="nav_book">Rezervasyon</a>
-        <a href="#sertifikalar" class="hover:text-amberx-glow transition py-1 border-b-2 border-transparent" data-i18n="nav_certs">Tescil</a>
-        <a href="#yorumlar" class="hover:text-amberx-glow transition py-1 border-b-2 border-transparent" data-i18n="nav_reviews">Yorumlar</a>
-        <a href="#iletisim" class="hover:text-amberx-glow transition py-1 border-b-2 border-transparent" data-i18n="nav_contact">İletişim</a>
+        <a href="#galeri" class="hover:text-[#EBB46B] transition py-1 border-b-2 border-[#D99242] text-white" data-i18n="nav_gallery">Foto Galeri</a>
+        <a href="#hikaye" class="hover:text-[#EBB46B] transition py-1 border-b-2 border-transparent" data-i18n="nav_story">Mimari</a>
+        <a href="#rezervasyon" class="hover:text-[#EBB46B] transition py-1 border-b-2 border-transparent" data-i18n="nav_book">Rezervasyon</a>
+        <a href="#sertifikalar" class="hover:text-[#EBB46B] transition py-1 border-b-2 border-transparent" data-i18n="nav_certs">Tescil</a>
+        <a href="#yorumlar" class="hover:text-[#EBB46B] transition py-1 border-b-2 border-transparent" data-i18n="nav_reviews">Yorumlar</a>
+        <a href="#iletisim" class="hover:text-[#EBB46B] transition py-1 border-b-2 border-transparent" data-i18n="nav_contact">İletişim</a>
       </nav>
 
       <div class="flex items-center gap-2 shrink-0">
         <div class="hidden sm:flex items-center rounded-full border border-white/20 p-0.5 text-[11px] font-bold" role="group" aria-label="Dil seçimi">
-          <button type="button" data-lang-btn="tr" class="px-2.5 py-1 rounded-full transition">TR</button>
-          <button type="button" data-lang-btn="en" class="px-2.5 py-1 rounded-full transition">EN</button>
+          <button type="button" data-lang-btn="tr" class="px-2.5 py-0.5 rounded-full transition">TR</button>
+          <button type="button" data-lang-btn="en" class="px-2.5 py-0.5 rounded-full transition">EN</button>
         </div>
 
-        <a href="#rezervasyon"
-           class="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-amberx hover:bg-amberx-glow text-obsidian text-xs font-bold px-4 py-2 transition">
+        <a href="#rezervasyon" class="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-[#D99242] hover:bg-[#EBB46B] text-[#141615] text-xs font-bold px-3.5 py-2 transition">
           <span data-i18n="nav_cta">Müsaitlik Sor</span>
-          <span class="rounded-full bg-obsidian/15 px-1.5 py-0.5 text-[10px]">QR</span>
         </a>
 
         <button id="mobile-menu-btn" type="button" aria-label="Menüyü aç" aria-expanded="false"
-                class="xl:hidden w-10 h-10 rounded-full border border-white/20 bg-white/5 flex items-center justify-center text-white">
+                class="xl:hidden w-9 h-9 rounded-lg border border-white/20 bg-white/5 flex items-center justify-center text-white">
           <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
         </button>
       </div>
     </div>
 
-    <!-- Mobile Drawer -->
-    <div id="mobile-drawer" class="hidden xl:hidden border-t border-white/10 bg-obsidian px-4 py-4">
+    <div id="mobile-drawer" class="hidden xl:hidden border-t border-white/10 bg-[#141615] px-4 py-3">
       <nav class="flex flex-col gap-1 text-sm font-semibold text-white/90">
-        <a href="#galeri" class="py-2.5 px-3 rounded-xl hover:bg-white/10" data-i18n="nav_gallery">Foto Galeri</a>
-        <a href="galeri.html" class="py-2.5 px-3 rounded-xl bg-amberx text-obsidian font-bold" data-i18n="nav_full_archive">28 Karelik Tam Arşiv</a>
-        <a href="#hikaye" class="py-2.5 px-3 rounded-xl hover:bg-white/10" data-i18n="nav_story">Mimari</a>
-        <a href="#rezervasyon" class="py-2.5 px-3 rounded-xl hover:bg-white/10" data-i18n="nav_book">Rezervasyon</a>
-        <a href="#sertifikalar" class="py-2.5 px-3 rounded-xl hover:bg-white/10" data-i18n="nav_certs">Tescil</a>
-        <a href="#yorumlar" class="py-2.5 px-3 rounded-xl hover:bg-white/10" data-i18n="nav_reviews">Yorumlar</a>
-        <a href="#iletisim" class="py-2.5 px-3 rounded-xl hover:bg-white/10" data-i18n="nav_contact">İletişim</a>
+        <a href="#galeri" class="py-2 px-3 rounded-lg hover:bg-white/10" data-i18n="nav_gallery">Foto Galeri</a>
+        <a href="galeri.html" class="py-2 px-3 rounded-lg bg-[#D99242] text-[#141615] font-bold" data-i18n="nav_full_archive">28 Karelik Tam Arşiv</a>
+        <a href="#hikaye" class="py-2 px-3 rounded-lg hover:bg-white/10" data-i18n="nav_story">Mimari</a>
+        <a href="#rezervasyon" class="py-2 px-3 rounded-lg hover:bg-white/10" data-i18n="nav_book">Rezervasyon</a>
+        <a href="#sertifikalar" class="py-2 px-3 rounded-lg hover:bg-white/10" data-i18n="nav_certs">Tescil</a>
+        <a href="#yorumlar" class="py-2 px-3 rounded-lg hover:bg-white/10" data-i18n="nav_reviews">Yorumlar</a>
+        <a href="#iletisim" class="py-2 px-3 rounded-lg hover:bg-white/10" data-i18n="nav_contact">İletişim</a>
       </nav>
       <div class="mt-3 pt-3 border-t border-white/10 flex items-center justify-between">
         <div class="flex items-center rounded-full border border-white/20 p-0.5 text-[11px] font-bold">
           <button type="button" data-lang-btn="tr" class="px-3 py-1 rounded-full transition">TR</button>
           <button type="button" data-lang-btn="en" class="px-3 py-1 rounded-full transition">EN</button>
         </div>
-        <a href="tel:+905447707788" class="text-xs font-bold text-amberx-glow">0544 770 77 88</a>
+        <a href="tel:+905447707788" class="text-xs font-bold text-[#EBB46B]">0544 770 77 88</a>
       </div>
     </div>
   </header>
 
   <main id="top">
-    <!-- 3. STATEMENT CENTERPIECE HERO (Ducks Image 1 composition adapted to architecture) -->
-    <section class="relative bg-charcoal text-white overflow-hidden" style="background-image: radial-gradient(circle at 50% 42%, rgba(217,146,66,0.22) 0%, rgba(28,30,29,0) 58%);">
-      <div class="max-w-container mx-auto px-4 sm:px-6 lg:px-8 pt-10 sm:pt-14 pb-10 sm:pb-12">
-        <!-- Giant Centered Brand Statement -->
-        <div class="text-center mb-6 sm:mb-8">
-          <h1 class="font-display text-[58px] sm:text-[96px] lg:text-[124px] font-extrabold leading-[0.88] tracking-[-0.045em] text-white">
-            DURU<span class="text-amberx">.</span>
-          </h1>
-          <p class="mt-2 sm:mt-3 text-[11px] sm:text-xs font-bold uppercase tracking-[0.32em] text-amberx-glow" data-i18n="hero_kicker">
-            DELUXE BUNGALOV · ORHANGAZİ, BURSA
-          </p>
-        </div>
-
-        <!-- Centered Architectural Photo Stage -->
-        <div class="relative mx-auto max-w-5xl aspect-[16/10] sm:aspect-[16/9] rounded-3xl overflow-hidden bg-obsidian border border-white/10 shadow-[0_32px_80px_-28px_rgba(0,0,0,0.65)]">
+    <!-- 1. COMPACT FULL-WIDTH INTEGRATED HERO STAGE (No wasted side margins!) -->
+    <section class="bg-[#1C1E1D] px-3 sm:px-6 pt-3 pb-4">
+      <div class="max-w-container mx-auto">
+        <div class="relative min-h-[470px] sm:min-h-[540px] lg:min-h-[590px] rounded-2xl overflow-hidden bg-[#141615] ring-1 ring-white/10 flex flex-col justify-between p-5 sm:p-8 lg:p-10">
+          <!-- Background Slides -->
           <img id="hero-slide-0" src="assets/images/hero-aframe-dusk.jpg" alt="Gün batımında sıcak ışıklı Duru Bungalov A-Frame dış cephesi"
                class="hero-slide absolute inset-0 w-full h-full object-cover object-center opacity-100 transition-opacity duration-700">
           <img id="hero-slide-1" src="assets/images/hero-garden-pool-day.jpg" alt="Özel bahçeli gündüz ısıtmalı havuz ve A-Frame bungalov"
                class="hero-slide absolute inset-0 w-full h-full object-cover object-center opacity-0 transition-opacity duration-700">
           <img id="hero-slide-2" src="assets/images/hero-aerial-night-wide.jpg" alt="Gece ışıklı havuzlarıyla zeytinlikler içinde Duru Bungalov yerleşkesi"
                class="hero-slide absolute inset-0 w-full h-full object-cover object-center opacity-0 transition-opacity duration-700">
-          <div class="absolute inset-0 pointer-events-none" style="background: linear-gradient(180deg, rgba(20,22,21,0.08) 0%, rgba(20,22,21,0.05) 55%, rgba(20,22,21,0.72) 100%);"></div>
 
-          <!-- Compact Atmosphere Switcher inside stage bottom-right -->
-          <div class="absolute bottom-3 left-3 right-3 sm:left-auto sm:right-4 sm:bottom-4 flex items-center justify-center sm:justify-end gap-1.5 flex-wrap">
-            <button type="button" data-hero-switch="0" class="hero-pill rounded-full bg-[#D99242] text-[#141615] text-[11px] font-bold px-3.5 py-1.5 transition" data-i18n="hero_sw_1">Gün Batımı</button>
-            <button type="button" data-hero-switch="1" class="hero-pill rounded-full bg-[#141615]/80 hover:bg-[#141615] text-white border border-white/25 text-[11px] font-bold px-3.5 py-1.5 backdrop-blur-sm transition" data-i18n="hero_sw_2">Gündüz Havuz</button>
-            <button type="button" data-hero-switch="2" class="hero-pill rounded-full bg-[#141615]/80 hover:bg-[#141615] text-white border border-white/25 text-[11px] font-bold px-3.5 py-1.5 backdrop-blur-sm transition" data-i18n="hero_sw_3">Gece Drone</button>
+          <!-- Rich editorial scrim for crisp text legibility -->
+          <div class="absolute inset-0 pointer-events-none" style="background: linear-gradient(180deg, rgba(16,18,17,0.52) 0%, rgba(16,18,17,0.16) 40%, rgba(16,18,17,0.86) 100%);"></div>
+          <div class="absolute inset-0 pointer-events-none" style="background: linear-gradient(90deg, rgba(16,18,17,0.72) 0%, rgba(16,18,17,0.22) 55%, rgba(16,18,17,0.10) 100%);"></div>
+
+          <!-- Top Trust Bar inside hero -->
+          <div class="relative z-10 flex flex-wrap items-center justify-between gap-2 text-xs font-semibold text-white/90">
+            <span class="inline-flex items-center gap-2 rounded-full bg-[#141615]/75 backdrop-blur-sm border border-white/15 px-3 py-1.5">
+              <span class="text-[#EBB46B]">4,8 ★</span>
+              <span data-i18n="hero_trust">499 Google Yorumu · Otoyola 2,5 km</span>
+            </span>
+            <span class="hidden sm:inline-flex rounded-full bg-[#141615]/70 backdrop-blur-sm border border-white/15 px-3 py-1.5 text-[11px] uppercase tracking-[0.16em] text-[#EBB46B]">
+              ORHANGAZİ · BURSA
+            </span>
           </div>
-        </div>
 
-        <!-- Bottom-Left Copy + Pill CTAs / Bottom-Right Scroll Cue (Ducks exact layout) -->
-        <div class="mt-8 sm:mt-10 flex flex-col md:flex-row md:items-end justify-between gap-6">
-          <div class="max-w-lg">
-            <p class="text-sm sm:text-base text-white/80 leading-relaxed" data-i18n="hero_sub">
-              Zeytinliklerin içinde tam muhafazakar özel bahçe, dört mevsim ısıtmalı havuz, doğal taş şömine, jetli jakuzi ve zengin serpme kahvaltı.
-            </p>
-            <div class="mt-5 flex flex-wrap items-center gap-3">
-              <a href="#galeri" class="inline-flex items-center gap-2 rounded-full bg-amberx hover:bg-amberx-glow text-obsidian text-sm font-bold px-6 py-3 transition">
-                <span data-i18n="hero_btn_gallery">Foto galeriyi aç</span>
-              </a>
-              <a href="https://api.whatsapp.com/send?phone=905447707788&text=Merhaba%2C%20Duru%20Bungalov%20Bursa%20i%C3%A7in%20m%C3%BCsaitlik%20ve%20fiyat%20bilgisi%20alabilir%20miyim%3F"
-                 target="_blank" rel="noopener"
-                 class="inline-flex items-center gap-2 rounded-full border border-white/25 hover:border-amberx-glow text-white text-sm font-bold px-6 py-3 transition">
-                <span data-i18n="hero_btn_wa">WhatsApp'tan yaz</span>
-              </a>
+          <!-- Bottom Compact Overlay Lockup + Actions + Switcher -->
+          <div class="relative z-10 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+            <div class="max-w-2xl">
+              <h1 class="font-display text-5xl sm:text-7xl lg:text-[84px] font-extrabold leading-[0.9] tracking-[-0.04em] text-white">
+                DURU<span class="text-[#D99242]">.</span>
+              </h1>
+              <p class="mt-3 text-sm sm:text-base text-white/90 leading-relaxed max-w-xl" data-i18n="hero_sub">
+                Zeytinliklerin içinde tam muhafazakar özel bahçe, dört mevsim ısıtmalı havuz, doğal taş şömine, jetli jakuzi ve zengin serpme kahvaltı.
+              </p>
+              <div class="mt-5 flex flex-wrap items-center gap-2.5">
+                <a href="#galeri" class="inline-flex items-center gap-2 rounded-full bg-[#D99242] hover:bg-[#EBB46B] text-[#141615] text-xs sm:text-sm font-bold px-5 py-2.5 transition">
+                  <span data-i18n="hero_btn_gallery">Foto galeriyi aç (28)</span>
+                </a>
+                <a href="https://wa.me/905447707788" target="_blank" rel="noopener"
+                   class="inline-flex items-center gap-2 rounded-full bg-[#141615]/75 hover:bg-[#141615] border border-white/25 text-white text-xs sm:text-sm font-bold px-5 py-2.5 backdrop-blur-sm transition">
+                  <span data-i18n="hero_btn_wa">WhatsApp'tan yaz</span>
+                </a>
+              </div>
+            </div>
+
+            <!-- Sleek Compact Switcher -->
+            <div class="inline-flex items-center self-start lg:self-end rounded-xl bg-[#141615]/80 backdrop-blur-md border border-white/15 p-1 gap-1">
+              <button type="button" data-hero-switch="0" class="hero-pill rounded-lg bg-[#D99242] text-[#141615] text-[11px] font-bold px-3 py-1.5 transition" data-i18n="hero_sw_1">Gün Batımı</button>
+              <button type="button" data-hero-switch="1" class="hero-pill rounded-lg text-white/85 hover:text-white text-[11px] font-bold px-3 py-1.5 transition" data-i18n="hero_sw_2">Gündüz Havuz</button>
+              <button type="button" data-hero-switch="2" class="hero-pill rounded-lg text-white/85 hover:text-white text-[11px] font-bold px-3 py-1.5 transition" data-i18n="hero_sw_3">Gece Drone</button>
             </div>
           </div>
-
-          <a href="#galeri" class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-white/60 hover:text-amberx-glow transition self-start md:self-end">
-            <span data-i18n="hero_scroll">Kaydır</span>
-            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
-          </a>
         </div>
       </div>
     </section>
 
-    <!-- 4. CONTINUOUS DARK TICKER MARQUEE (Ducks Image 1 signature strip) -->
-    <div class="marquee-wrap bg-obsidian text-white border-y border-white/10 py-3.5 overflow-hidden select-none" aria-hidden="true">
-      <div class="marquee-track flex items-center gap-8 text-xs sm:text-[13px] font-semibold tracking-wide text-white/85 whitespace-nowrap">
-        <span class="flex items-center gap-8">
-          <span>Isıtmalı Özel Havuz</span><span class="w-1.5 h-1.5 rounded-full bg-amberx"></span>
-          <span>Oda İçi Jetli Jakuzi</span><span class="w-1.5 h-1.5 rounded-full bg-amberx"></span>
-          <span>Doğal Taş Şömine</span><span class="w-1.5 h-1.5 rounded-full bg-amberx"></span>
-          <span>Zengin Serpme Kahvaltı Dahil</span><span class="w-1.5 h-1.5 rounded-full bg-amberx"></span>
-          <span>4,8 / 5 · 499 Google Yorumu</span><span class="w-1.5 h-1.5 rounded-full bg-amberx"></span>
-          <span>Tam Muhafazakar Bahçe</span><span class="w-1.5 h-1.5 rounded-full bg-amberx"></span>
-          <span>İzmir–İstanbul Otoyoluna 2,5 km</span><span class="w-1.5 h-1.5 rounded-full bg-amberx"></span>
-          <span>TÜRK PATENT Tescilli</span><span class="w-1.5 h-1.5 rounded-full bg-amberx"></span>
+    <!-- 2. SLIM CONTINUOUS TICKER MARQUEE -->
+    <div class="marquee-wrap bg-[#141615] text-white border-y border-white/10 py-2.5 overflow-hidden select-none" aria-hidden="true">
+      <div class="marquee-track flex items-center gap-7 text-xs font-semibold tracking-wide text-white/85 whitespace-nowrap">
+        <span class="flex items-center gap-7">
+          <span>Isıtmalı Özel Havuz</span><span class="w-1.5 h-1.5 rounded-full bg-[#D99242]"></span>
+          <span>Oda İçi Jetli Jakuzi</span><span class="w-1.5 h-1.5 rounded-full bg-[#D99242]"></span>
+          <span>Doğal Taş Şömine</span><span class="w-1.5 h-1.5 rounded-full bg-[#D99242]"></span>
+          <span>Serpme Kahvaltı Dahil</span><span class="w-1.5 h-1.5 rounded-full bg-[#D99242]"></span>
+          <span>4,8 / 5 · 499 Google Yorumu</span><span class="w-1.5 h-1.5 rounded-full bg-[#D99242]"></span>
+          <span>Tam Muhafazakar Bahçe</span><span class="w-1.5 h-1.5 rounded-full bg-[#D99242]"></span>
+          <span>Otoyola 2,5 km</span><span class="w-1.5 h-1.5 rounded-full bg-[#D99242]"></span>
+          <span>TÜRK PATENT Tescilli</span><span class="w-1.5 h-1.5 rounded-full bg-[#D99242]"></span>
         </span>
-        <span class="flex items-center gap-8">
-          <span>Isıtmalı Özel Havuz</span><span class="w-1.5 h-1.5 rounded-full bg-amberx"></span>
-          <span>Oda İçi Jetli Jakuzi</span><span class="w-1.5 h-1.5 rounded-full bg-amberx"></span>
-          <span>Doğal Taş Şömine</span><span class="w-1.5 h-1.5 rounded-full bg-amberx"></span>
-          <span>Zengin Serpme Kahvaltı Dahil</span><span class="w-1.5 h-1.5 rounded-full bg-amberx"></span>
-          <span>4,8 / 5 · 499 Google Yorumu</span><span class="w-1.5 h-1.5 rounded-full bg-amberx"></span>
-          <span>Tam Muhafazakar Bahçe</span><span class="w-1.5 h-1.5 rounded-full bg-amberx"></span>
-          <span>İzmir–İstanbul Otoyoluna 2,5 km</span><span class="w-1.5 h-1.5 rounded-full bg-amberx"></span>
-          <span>TÜRK PATENT Tescilli</span><span class="w-1.5 h-1.5 rounded-full bg-amberx"></span>
+        <span class="flex items-center gap-7">
+          <span>Isıtmalı Özel Havuz</span><span class="w-1.5 h-1.5 rounded-full bg-[#D99242]"></span>
+          <span>Oda İçi Jetli Jakuzi</span><span class="w-1.5 h-1.5 rounded-full bg-[#D99242]"></span>
+          <span>Doğal Taş Şömine</span><span class="w-1.5 h-1.5 rounded-full bg-[#D99242]"></span>
+          <span>Serpme Kahvaltı Dahil</span><span class="w-1.5 h-1.5 rounded-full bg-[#D99242]"></span>
+          <span>4,8 / 5 · 499 Google Yorumu</span><span class="w-1.5 h-1.5 rounded-full bg-[#D99242]"></span>
+          <span>Tam Muhafazakar Bahçe</span><span class="w-1.5 h-1.5 rounded-full bg-[#D99242]"></span>
+          <span>Otoyola 2,5 km</span><span class="w-1.5 h-1.5 rounded-full bg-[#D99242]"></span>
+          <span>TÜRK PATENT Tescilli</span><span class="w-1.5 h-1.5 rounded-full bg-[#D99242]"></span>
         </span>
       </div>
     </div>
 
-    <!-- 5. FLAGSHIP CATALOG PHOTO GALLERY (Ducks Image 2 "Ne varsa burada." style) -->
-    <section id="galeri" class="max-w-container mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-24">
-      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
-        <div class="max-w-2xl">
-          <p class="eyebrow-dot text-muted mb-3" data-i18n="gal_kicker">FOTO GALERİ</p>
-          <h2 class="font-display text-4xl sm:text-6xl font-extrabold text-ink leading-[1.0]" data-i18n="gal_title">
+    <!-- 3. FRAMELESS, MODERNIZED & COMPACT BENTO PHOTO GALLERY -->
+    <section id="galeri" class="max-w-container mx-auto px-4 sm:px-6 py-10 sm:py-14">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-5">
+        <div>
+          <p class="eyebrow-dot text-muted mb-1.5" data-i18n="gal_kicker">FOTO GALERİ</p>
+          <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-ink leading-[1.02]" data-i18n="gal_title">
             Her karesi gerçek.
           </h2>
-          <p class="mt-3 text-sm sm:text-base text-muted leading-relaxed" data-i18n="gal_sub">
-            İşletmenin kendi fotoğrafları; alanına ve gündüz/gece atmosferine göre ayrıldı. Filtreleyin, arayın veya tam ekran lightbox'ta inceleyin.
-          </p>
         </div>
 
-        <a href="galeri.html" class="self-start lg:self-end inline-flex items-center gap-2 rounded-full bg-charcoal hover:bg-amberx hover:text-obsidian text-white text-xs sm:text-sm font-bold px-5 py-3 transition shrink-0">
+        <a href="galeri.html" class="self-start sm:self-end inline-flex items-center gap-1.5 rounded-full bg-[#1C1E1D] hover:bg-[#D99242] hover:text-[#141615] text-white text-xs font-bold px-4 py-2 transition shrink-0">
           <span data-i18n="gal_all_btn">28 karelik tam arşiv →</span>
         </a>
       </div>
 
-      <!-- Ducks-style Filter Pills + Search Input + Day/Night Switch -->
-      <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-4 pb-6 mb-8 border-b border-border">
-        <div id="gallery-tabs" class="flex items-center gap-2 flex-wrap" role="tablist" aria-label="Galeri kategorileri"></div>
+      <!-- Ultra-Compact Single-Row Toolbar -->
+      <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-3 pb-4 mb-4 border-b border-border">
+        <div id="gallery-tabs" class="flex items-center gap-1.5 flex-wrap" role="tablist" aria-label="Galeri kategorileri"></div>
 
-        <div class="flex flex-wrap items-center gap-2.5 shrink-0">
-          <!-- Live Search Input (Ducks Image 2) -->
-          <div class="relative w-full sm:w-56">
-            <svg class="w-4 h-4 text-muted absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
-            <input id="gallery-search" type="search" placeholder="Örn: şömine, havuz, jakuzi..."
-                   class="w-full rounded-full border border-border bg-card pl-9 pr-3.5 py-2 text-xs text-ink placeholder:text-muted/70 outline-none focus:border-amberx transition">
+        <div class="flex items-center gap-2 shrink-0 flex-wrap">
+          <div class="relative w-44 sm:w-52">
+            <svg class="w-3.5 h-3.5 text-muted absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+            <input id="gallery-search" type="search" placeholder="Ara: şömine, havuz..."
+                   class="w-full rounded-lg border border-border bg-white pl-8 pr-3 py-1.5 text-xs text-ink placeholder:text-muted/70 outline-none focus:border-[#D99242] transition">
           </div>
 
-          <div class="inline-flex items-center rounded-full border border-border bg-card p-1 text-[11px] font-bold" role="group" aria-label="Işık filtresi">
-            <button type="button" data-mood-btn="all" class="mood-btn px-3 py-1 rounded-full transition bg-charcoal text-white" data-i18n="mood_all">Tümü</button>
-            <button type="button" data-mood-btn="gunduz" class="mood-btn px-3 py-1 rounded-full transition text-ink/70 hover:text-ink" data-i18n="mood_day">Gündüz</button>
-            <button type="button" data-mood-btn="gece" class="mood-btn px-3 py-1 rounded-full transition text-ink/70 hover:text-ink" data-i18n="mood_night">Gece</button>
+          <div class="inline-flex items-center rounded-lg bg-[#ECEDEC] p-0.5 text-[11px] font-bold" role="group" aria-label="Işık filtresi">
+            <button type="button" data-mood-btn="all" class="mood-btn px-2.5 py-1 rounded-md transition bg-[#1C1E1D] text-white" data-i18n="mood_all">Tümü</button>
+            <button type="button" data-mood-btn="gunduz" class="mood-btn px-2.5 py-1 rounded-md transition text-ink/70 hover:text-ink" data-i18n="mood_day">Gündüz</button>
+            <button type="button" data-mood-btn="gece" class="mood-btn px-2.5 py-1 rounded-md transition text-ink/70 hover:text-ink" data-i18n="mood_night">Gece</button>
           </div>
         </div>
       </div>
 
-      <!-- Single-Level Crisp White Photo Cards (Ducks catalog card aesthetic) -->
-      <div id="gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
+      <!-- Frameless Edge-to-Edge Bento Tiles (ZERO boxy white card borders!) -->
+      <div id="gallery-grid" class="grid grid-cols-2 lg:grid-cols-12 lg:grid-flow-dense gap-2.5 sm:gap-3 lg:auto-rows-[210px]"></div>
 
-      <div class="mt-10 flex flex-col sm:flex-row items-center justify-between gap-4 pt-6 border-t border-border">
-        <p id="gallery-count-label" class="text-xs sm:text-sm font-semibold text-muted"></p>
-        <a href="galeri.html" class="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-ink hover:text-amberx-dark transition">
-          <span data-i18n="gal_open_page">Tüm 28 fotoğrafı ve mekan akışını aç →</span>
-        </a>
+      <div class="mt-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-muted">
+        <span id="gallery-count-label" class="font-medium"></span>
+        <a href="galeri.html" class="font-bold text-ink hover:text-[#B87324] transition" data-i18n="gal_open_page">Tüm 28 fotoğrafı aç →</a>
       </div>
     </section>
 
-    <!-- 6. DARK OPENER + EDITORIAL 4-LAYER STORYTELLING (Ducks Image 4 "Bir waffle'ın dört katı.") -->
-    <section id="hikaye" class="bg-charcoal-band text-white py-20 sm:py-24">
-      <div class="max-w-container mx-auto px-4 sm:px-6 lg:px-8">
-        <p class="eyebrow-dot text-amberx-glow mb-4" data-i18n="story_kicker">MİMARİ &amp; DENEYİM</p>
-        <h2 class="font-display text-4xl sm:text-6xl lg:text-7xl font-extrabold leading-[0.98] max-w-3xl" data-i18n="story_title">
-          Bir bungalovun dört katmanı.
-        </h2>
-        <p class="mt-4 text-sm sm:text-base text-white/75 max-w-xl leading-relaxed" data-i18n="story_sub">
-          Mevcut sitedeki metinsiz fotoğraf ızgarasının yerine; bahçe, salon, loft-jakuzi ve kahvaltı deneyimini net anlatan dört katmanlı yapı.
-        </p>
-      </div>
-    </section>
-
-    <section class="bg-alabaster py-20 sm:py-24">
-      <div class="max-w-container mx-auto px-4 sm:px-6 lg:px-8 space-y-20 sm:space-y-24">
-        <!-- Layer 1 -->
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-center">
-          <div class="lg:col-span-6">
-            <button type="button" onclick="window.DURU_LIGHTBOX.open(window.DURU_GALLERY, 3)" class="gallery-card block w-full aspect-[4/3] rounded-3xl overflow-hidden bg-charcoal border border-border">
-              <img src="assets/images/hero-garden-pool-day.jpg" alt="Özel bahçe ve ısıtmalı açık havuz" class="w-full h-full object-cover" loading="lazy">
-            </button>
+    <!-- 4. COMPACT 2x2 ARCHITECTURAL STORY GRID (Dark band, tight framing) -->
+    <section id="hikaye" class="bg-[#1C1E1D] text-white py-12 sm:py-14">
+      <div class="max-w-container mx-auto px-4 sm:px-6">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-6">
+          <div>
+            <p class="eyebrow-dot text-[#EBB46B] mb-1.5" data-i18n="story_kicker">MİMARİ &amp; DENEYİM</p>
+            <h2 class="font-display text-3xl sm:text-4xl font-extrabold leading-[1.02]" data-i18n="story_title">
+              Bir bungalovun dört katmanı.
+            </h2>
           </div>
-          <div class="lg:col-span-6 max-w-lg">
-            <p class="eyebrow-dot text-muted mb-3" data-i18n="st1_k">01 · BAHÇE &amp; HAVUZ</p>
-            <h3 class="font-display text-3xl sm:text-5xl font-extrabold text-ink leading-[1.02]" data-i18n="st1_t">
-              Dört mevsim sıcak havuz.
-            </h3>
-            <p class="mt-4 text-sm sm:text-[15px] text-muted leading-relaxed" data-i18n="st1_p1">
-              Yüksek ahşap çitlerle dışarıdan tamamen izole edilen özel bahçenizde yaz-kış ısıtmalı açık havuz, şezlonglar ve veranda yemek masası yer alır.
-            </p>
-            <p class="mt-3 text-sm sm:text-[15px] text-muted leading-relaxed" data-i18n="st1_p2">
-              Akşam saatlerinde sıcak çevre aydınlatması ve mavi havuz ışığıyla birlikte barbekü/mangal alanı sadece size aittir.
-            </p>
-            <div class="mt-6 flex flex-wrap gap-2 text-[11px] font-bold">
-              <span class="rounded-full border border-border bg-card px-3 py-1.5 text-ink">Isıtmalı havuz</span>
-              <span class="rounded-full border border-border bg-card px-3 py-1.5 text-ink">Tam muhafazakar çit</span>
-              <span class="rounded-full border border-border bg-card px-3 py-1.5 text-ink">Mangal / barbekü</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Layer 2 -->
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-center">
-          <div class="lg:col-span-6 lg:order-2">
-            <button type="button" onclick="window.DURU_LIGHTBOX.open(window.DURU_GALLERY, 4)" class="gallery-card block w-full aspect-[4/3] rounded-3xl overflow-hidden bg-charcoal border border-border">
-              <img src="assets/images/living-fireplace-wide.jpg" alt="Taş şömineli salon ve açık mutfak" class="w-full h-full object-cover object-[center_62%]" loading="lazy">
-            </button>
-          </div>
-          <div class="lg:col-span-6 lg:order-1 max-w-lg lg:ml-auto">
-            <p class="eyebrow-dot text-muted mb-3" data-i18n="st2_k">02 · SALON &amp; MUTFAK</p>
-            <h3 class="font-display text-3xl sm:text-5xl font-extrabold text-ink leading-[1.02]" data-i18n="st2_t">
-              Taş şömine ve çam tavan.
-            </h3>
-            <p class="mt-4 text-sm sm:text-[15px] text-muted leading-relaxed" data-i18n="st2_p1">
-              Yüksek ahşap tavanın altında yükselen doğal taş şömine, L koltuk, Akıllı TV ve Netflix köşesi tek bir ferah hacimde buluşur.
-            </p>
-            <p class="mt-3 text-sm sm:text-[15px] text-muted leading-relaxed" data-i18n="st2_p2">
-              Türk kahve makinesi, elektrikli çaycı, baharat/çay/kahve ve Aura su arıtma cihazıyla mutfakta hiçbir eksik bırakılmadı.
-            </p>
-            <div class="mt-6 flex flex-wrap gap-2 text-[11px] font-bold">
-              <span class="rounded-full border border-border bg-card px-3 py-1.5 text-ink">Doğal taş şömine</span>
-              <span class="rounded-full border border-border bg-card px-3 py-1.5 text-ink">Aura su arıtma</span>
-              <span class="rounded-full border border-border bg-card px-3 py-1.5 text-ink">Netflix &amp; Wi-Fi</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Layer 3 -->
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-center">
-          <div class="lg:col-span-6">
-            <button type="button" onclick="window.DURU_LIGHTBOX.open(window.DURU_GALLERY, 2)" class="gallery-card block w-full aspect-[4/3] rounded-3xl overflow-hidden bg-charcoal border border-border">
-              <img src="assets/images/jacuzzi-night-led.jpg" alt="Ahşap kaplı jetli jakuzi ve yuvarlak pencereli loft" class="w-full h-full object-cover object-center" loading="lazy">
-            </button>
-          </div>
-          <div class="lg:col-span-6 max-w-lg">
-            <p class="eyebrow-dot text-muted mb-3" data-i18n="st3_k">03 · LOFT &amp; JAKUZİ</p>
-            <h3 class="font-display text-3xl sm:text-5xl font-extrabold text-ink leading-[1.02]" data-i18n="st3_t">
-              Jetli jakuzi ve yuvarlak pencere.
-            </h3>
-            <p class="mt-4 text-sm sm:text-[15px] text-muted leading-relaxed" data-i18n="st3_p1">
-              Üst katta üçgen çatının simge yuvarlak penceresi ve doğa manzaralı loft yatak odası yer alır; klima ve otel standardında nevresim hazırdır.
-            </p>
-            <p class="mt-3 text-sm sm:text-[15px] text-muted leading-relaxed" data-i18n="st3_p2">
-              Alt katta tam boy karartma perde mahremiyetli, ahşap kaplı ve mavi LED aydınlatmalı jetli jakuzi sizi bekler.
-            </p>
-            <div class="mt-6 flex flex-wrap gap-2 text-[11px] font-bold">
-              <span class="rounded-full border border-border bg-card px-3 py-1.5 text-ink">Jetli jakuzi</span>
-              <span class="rounded-full border border-border bg-card px-3 py-1.5 text-ink">Klimalı loft</span>
-              <span class="rounded-full border border-border bg-card px-3 py-1.5 text-ink">Kişisel bakım seti</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Layer 4 -->
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-center">
-          <div class="lg:col-span-6 lg:order-2">
-            <button type="button" onclick="window.DURU_LIGHTBOX.open(window.DURU_GALLERY, 7)" class="gallery-card block w-full aspect-[4/3] rounded-3xl overflow-hidden bg-charcoal border border-border">
-              <img src="assets/images/breakfast-poolside-spread.jpg" alt="Havuz başında zengin serpme kahvaltı" class="w-full h-full object-cover object-center" loading="lazy">
-            </button>
-          </div>
-          <div class="lg:col-span-6 lg:order-1 max-w-lg lg:ml-auto">
-            <p class="eyebrow-dot text-muted mb-3" data-i18n="st4_k">04 · KAHVALTI &amp; İKRAM</p>
-            <h3 class="font-display text-3xl sm:text-5xl font-extrabold text-ink leading-[1.02]" data-i18n="st4_t">
-              Sabah sofrası ve ikramlar.
-            </h3>
-            <p class="mt-4 text-sm sm:text-[15px] text-muted leading-relaxed" data-i18n="st4_p1">
-              Konaklamaya dahil zengin serpme kahvaltı doğrudan özel bahçenizde servis edilir; yöresel peynirler, zeytinler ve sıcak çeşitler taze hazırlanır.
-            </p>
-            <p class="mt-3 text-sm sm:text-[15px] text-muted leading-relaxed" data-i18n="st4_p2">
-              Google yorumlarında misafirlerin en çok övdüğü gün içi meyve tabağı ve mısır ikramlarıyla kendinizi özel hissedersiniz.
-            </p>
-            <div class="mt-6 flex flex-wrap gap-2 text-[11px] font-bold">
-              <span class="rounded-full border border-border bg-card px-3 py-1.5 text-ink">Serpme kahvaltı dahil</span>
-              <span class="rounded-full border border-border bg-card px-3 py-1.5 text-ink">Meyve tabağı ikramı</span>
-              <span class="rounded-full border border-border bg-card px-3 py-1.5 text-ink">Oda servisi</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 7. DARK RESERVATION + REAL SCANNABLE WHATSAPP QR CARD (Ducks Image 6 exact pattern) -->
-    <section id="rezervasyon" class="bg-charcoal-band text-white py-20 sm:py-24">
-      <div class="max-w-container mx-auto px-4 sm:px-6 lg:px-8">
-        <p class="eyebrow-dot text-amberx-glow mb-4" data-i18n="book_kicker">REZERVASYON</p>
-        <h2 class="font-display text-4xl sm:text-6xl font-extrabold leading-[1.0] max-w-2xl" data-i18n="book_title">
-          Rezervasyon nasıl yapılıyor?
-        </h2>
-        <p class="mt-4 text-sm sm:text-base text-white/75 max-w-xl leading-relaxed" data-i18n="book_sub">
-          Aracı komisyonu olmadan doğrudan tesisin resmi WhatsApp hattından tarihlerinize özel fiyat ve müsaitlik onayı alırsınız.
-        </p>
-
-        <!-- Single-level elevated dark card (no nested cards inside!) -->
-        <div class="mt-10 bg-charcoal-elevated border border-white/10 rounded-3xl p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-          <form id="hero-booking-form" class="lg:col-span-8">
-            <span class="inline-block rounded-full bg-olive text-white text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 mb-4" data-i18n="book_badge">ÖNERİLEN</span>
-            <h3 class="font-display text-3xl sm:text-4xl font-extrabold leading-[1.05]" data-i18n="book_card_title">
-              Tarihini seç, WhatsApp'tan gönder
-            </h3>
-            <p class="mt-2.5 text-sm text-white/75 max-w-lg" data-i18n="book_card_sub">
-              Deluxe A-Frame (Isıtmalı Havuz + Jetli Jakuzi + Serpme Kahvaltı) için tek dokunuşla hazır mesaj oluşturun.
-            </p>
-
-            <div class="mt-6 grid grid-cols-1 sm:grid-cols-3 gap-3 max-w-xl">
-              <div class="min-w-0">
-                <label for="hb-in" class="block text-[11px] font-bold uppercase tracking-wider text-white/60 mb-1.5" data-i18n="form_checkin">Giriş (14:00)</label>
-                <input id="hb-in" type="date" class="w-full min-w-0 rounded-xl bg-obsidian border border-white/15 px-3 py-2.5 text-sm text-white outline-none focus:border-amberx">
-              </div>
-              <div class="min-w-0">
-                <label for="hb-out" class="block text-[11px] font-bold uppercase tracking-wider text-white/60 mb-1.5" data-i18n="form_checkout">Çıkış (11:30)</label>
-                <input id="hb-out" type="date" class="w-full min-w-0 rounded-xl bg-obsidian border border-white/15 px-3 py-2.5 text-sm text-white outline-none focus:border-amberx">
-              </div>
-              <div class="min-w-0">
-                <label for="hb-guests" class="block text-[11px] font-bold uppercase tracking-wider text-white/60 mb-1.5" data-i18n="form_guests">Misafir</label>
-                <select id="hb-guests" class="w-full min-w-0 rounded-xl bg-obsidian border border-white/15 px-3 py-2.5 text-sm text-white outline-none focus:border-amberx">
-                  <option value="2 Yetişkin">2 Yetişkin</option>
-                  <option value="2 Yetişkin + 1 Çocuk">2 Yetişkin + 1 Çocuk</option>
-                  <option value="2 Yetişkin + 2 Çocuk">2 Yetişkin + 2 Çocuk</option>
-                  <option value="3 Yetişkin">3 Yetişkin</option>
-                  <option value="4 Yetişkin">4 Yetişkin</option>
-                </select>
-              </div>
-            </div>
-
-            <div class="mt-6 flex flex-wrap items-center gap-3">
-              <button type="submit" class="inline-flex items-center gap-2 rounded-full bg-amberx hover:bg-amberx-glow text-obsidian text-sm font-bold px-6 py-3 transition">
-                <span data-i18n="form_ask">WhatsApp'ta Fiyat Sor</span>
-              </button>
-              <a href="tel:+905447707788" class="inline-flex items-center gap-2 rounded-full border border-white/25 hover:border-amberx-glow text-white text-sm font-bold px-5 py-3 transition">
-                <span>0544 770 77 88</span>
-              </a>
-            </div>
-            <p class="mt-3 text-[11.5px] text-white/60" data-i18n="book_note">Kesin gecelik ücret tarihlerinize göre doğrudan tesis tarafından teyit edilir. Bursa'da tek şubeyiz.</p>
-          </form>
-
-          <!-- Real Scannable WhatsApp QR -->
-          <div class="lg:col-span-4 flex flex-col items-center text-center">
-            <img src="assets/images/whatsapp-qr.svg" alt="Duru Bungalov Bursa WhatsApp QR Kodu (+90 544 770 77 88)" class="w-48 h-48 rounded-2xl bg-white p-2 shadow-xl">
-            <p class="mt-3 text-xs text-white/75" data-i18n="qr_hint">Kamerayla okut, sohbet açılsın.</p>
-            <a href="https://wa.me/905447707788" target="_blank" rel="noopener"
-               class="mt-2 inline-flex items-center rounded-full border border-[#2F6B48] bg-[#2F6B48]/25 text-[#9FE0B8] hover:bg-[#2F6B48] hover:text-white text-xs font-bold px-4 py-1.5 transition" data-i18n="qr_mobile">
-              Telefondaysan buradan aç
-            </a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 8. TRADEMARK & TRANSPARENT STAY POLICIES (Flat horizontal-rule table — Ducks Image 5 style) -->
-    <section id="sertifikalar" class="max-w-container mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-24">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
-        <div class="lg:col-span-7">
-          <p class="eyebrow-dot text-muted mb-3" data-i18n="cert_kicker">RESMİ TESCİL &amp; KURALLAR</p>
-          <h2 class="font-display text-4xl sm:text-5xl font-extrabold text-ink leading-[1.02]" data-i18n="cert_title">
-            Duru Wood güvencesi.
-          </h2>
-          <p class="mt-3 text-sm sm:text-[15px] text-muted leading-relaxed max-w-xl" data-i18n="cert_sub">
-            Taklit hesap ve yetkisiz aracılara karşı TÜRK PATENT tescilli marka belgelerimiz ve şeffaf konaklama politikalarımız aşağıdadır.
-          </p>
-
-          <dl class="mt-8 divide-y divide-border border-y border-border text-sm">
-            <div class="py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-1">
-              <dt class="text-[11px] font-bold uppercase tracking-wider text-muted">TÜRK PATENT · Sınıf 43</dt>
-              <dd class="font-semibold text-ink">Duru Deluxe BUNGALOV · No: 2023 115682</dd>
-            </div>
-            <div class="py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-1">
-              <dt class="text-[11px] font-bold uppercase tracking-wider text-muted">TÜRK PATENT · Sınıf 35</dt>
-              <dd class="font-semibold text-ink">Duru Wood · No: 2020 154288</dd>
-            </div>
-            <div class="py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-1">
-              <dt class="text-[11px] font-bold uppercase tracking-wider text-muted" data-i18n="pol_inout_l">GİRİŞ / ÇIKIŞ</dt>
-              <dd class="font-semibold text-ink">14:00 / 11:30</dd>
-            </div>
-            <div class="py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-1">
-              <dt class="text-[11px] font-bold uppercase tracking-wider text-muted" data-i18n="pol_inc_l">DAHİL HİZMETLER</dt>
-              <dd class="font-semibold text-ink sm:text-right" data-i18n="pol_inc_v">Serpme kahvaltı, Wi-Fi, otopark, klima, çamaşır, oda servisi, 7/24 güvenlik</dd>
-            </div>
-            <div class="py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-1">
-              <dt class="text-[11px] font-bold uppercase tracking-wider text-muted" data-i18n="pol_smoke_l">SİGARA &amp; EVCİL HAYVAN</dt>
-              <dd class="font-semibold text-ink" data-i18n="pol_smoke_v">Sigara içilmez · Evcil hayvan kabul edilmez</dd>
-            </div>
-            <div class="py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-1">
-              <dt class="text-[11px] font-bold uppercase tracking-wider text-muted" data-i18n="pol_not_l">BULUNMAYANLAR</dt>
-              <dd class="font-medium text-muted" data-i18n="pol_not_v">Havaalanı transferi ve spor salonu bulunmamaktadır</dd>
-            </div>
-          </dl>
-
-          <p class="mt-5 text-xs text-muted leading-relaxed" data-i18n="pol_rural">
-            <strong class="text-ink">Doğa Konumu Notu:</strong> Zeytinliklerle çevrili kırsal konum nedeniyle sıcak aylarda akşam saatlerinde doğadan gelen sinekler görülebilir; tesis içinde gerekli önlemler sunulmaktadır.
+          <p class="text-xs sm:text-sm text-white/70 max-w-md" data-i18n="story_sub">
+            Bahçe, salon-mutfak, loft-jakuzi ve kahvaltı deneyimi tek bakışta.
           </p>
         </div>
 
-        <div class="lg:col-span-5 flex justify-center lg:justify-end">
-          <button type="button" onclick="window.DURU_LIGHTBOX.openSingle('assets/images/cert-turkpatent-2023.jpg', 'TÜRK PATENT Marka Tescil Belgesi (No: 2023 115682)', 'Duru Deluxe Bungalov — Hak Sahibi: Hasan Çağlar Toktürk · Sınıf 43')"
-                  class="group max-w-[300px] w-full bg-card border border-border rounded-2xl p-2.5 hover:border-amberx transition text-center">
-            <img src="assets/images/cert-turkpatent-2023.jpg" alt="TÜRK PATENT Marka Tescil Belgesi No 2023 115682" class="w-full rounded-xl" loading="lazy">
-            <span class="mt-2.5 block text-xs font-bold text-ink group-hover:text-amberx-dark transition" data-i18n="cert_zoom">Belgeyi tam ekran incele →</span>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4">
+          <button type="button" onclick="window.DURU_LIGHTBOX.open(window.DURU_GALLERY, 3)"
+                  class="gallery-card group relative aspect-[16/9] rounded-xl overflow-hidden bg-[#141615] ring-1 ring-white/10 text-left">
+            <img src="assets/images/hero-garden-pool-day.jpg" alt="Özel bahçe ve ısıtmalı açık havuz" class="w-full h-full object-cover" loading="lazy">
+            <div class="tile-scrim absolute inset-0"></div>
+            <div class="absolute bottom-0 inset-x-0 p-4 sm:p-5">
+              <div class="text-[10.5px] font-bold uppercase tracking-widest text-[#EBB46B]">01 · Bahçe &amp; Havuz</div>
+              <h3 class="font-display text-xl sm:text-2xl font-extrabold text-white mt-0.5" data-i18n="st1_t">Dört mevsim sıcak havuz.</h3>
+              <p class="text-xs text-white/80 mt-1 line-clamp-2 max-w-md" data-i18n="st1_p">Tam muhafazakar ahşap çit, yaz-kış ısıtmalı özel havuz, veranda ve mangal/barbekü alanı.</p>
+            </div>
+          </button>
+
+          <button type="button" onclick="window.DURU_LIGHTBOX.open(window.DURU_GALLERY, 4)"
+                  class="gallery-card group relative aspect-[16/9] rounded-xl overflow-hidden bg-[#141615] ring-1 ring-white/10 text-left">
+            <img src="assets/images/living-fireplace-wide.jpg" alt="Taş şömineli salon ve açık mutfak" class="w-full h-full object-cover object-[center_62%]" loading="lazy">
+            <div class="tile-scrim absolute inset-0"></div>
+            <div class="absolute bottom-0 inset-x-0 p-4 sm:p-5">
+              <div class="text-[10.5px] font-bold uppercase tracking-widest text-[#EBB46B]">02 · Salon &amp; Mutfak</div>
+              <h3 class="font-display text-xl sm:text-2xl font-extrabold text-white mt-0.5" data-i18n="st2_t">Taş şömine ve çam tavan.</h3>
+              <p class="text-xs text-white/80 mt-1 line-clamp-2 max-w-md" data-i18n="st2_p">Doğal taş şömine, Netflix, Wi-Fi, Türk kahve makinesi, elektrikli çaycı ve Aura su arıtma.</p>
+            </div>
+          </button>
+
+          <button type="button" onclick="window.DURU_LIGHTBOX.open(window.DURU_GALLERY, 2)"
+                  class="gallery-card group relative aspect-[16/9] rounded-xl overflow-hidden bg-[#141615] ring-1 ring-white/10 text-left">
+            <img src="assets/images/jacuzzi-night-led.jpg" alt="Ahşap kaplı jetli jakuzi ve yuvarlak pencereli loft" class="w-full h-full object-cover object-center" loading="lazy">
+            <div class="tile-scrim absolute inset-0"></div>
+            <div class="absolute bottom-0 inset-x-0 p-4 sm:p-5">
+              <div class="text-[10.5px] font-bold uppercase tracking-widest text-[#EBB46B]">03 · Loft &amp; Jakuzi</div>
+              <h3 class="font-display text-xl sm:text-2xl font-extrabold text-white mt-0.5" data-i18n="st3_t">Jetli jakuzi ve yuvarlak pencere.</h3>
+              <p class="text-xs text-white/80 mt-1 line-clamp-2 max-w-md" data-i18n="st3_p">Klimalı loft yatak odası, mavi LED aydınlatmalı ahşap kaplı jakuzi ve tam bakım seti.</p>
+            </div>
+          </button>
+
+          <button type="button" onclick="window.DURU_LIGHTBOX.open(window.DURU_GALLERY, 7)"
+                  class="gallery-card group relative aspect-[16/9] rounded-xl overflow-hidden bg-[#141615] ring-1 ring-white/10 text-left">
+            <img src="assets/images/breakfast-poolside-spread.jpg" alt="Havuz başında zengin serpme kahvaltı" class="w-full h-full object-cover object-center" loading="lazy">
+            <div class="tile-scrim absolute inset-0"></div>
+            <div class="absolute bottom-0 inset-x-0 p-4 sm:p-5">
+              <div class="text-[10.5px] font-bold uppercase tracking-widest text-[#EBB46B]">04 · Kahvaltı &amp; İkram</div>
+              <h3 class="font-display text-xl sm:text-2xl font-extrabold text-white mt-0.5" data-i18n="st4_t">Sabah sofrası ve ikramlar.</h3>
+              <p class="text-xs text-white/80 mt-1 line-clamp-2 max-w-md" data-i18n="st4_p">Zengin serpme kahvaltı dahil; gün içi meyve tabağı ve mısır ikramlarıyla özel ağırlama.</p>
+            </div>
           </button>
         </div>
       </div>
     </section>
 
-    <!-- 9. GOOGLE BUSINESS PROFILE BAR + VERIFIED REVIEWS (Ducks Images 1, 3, 5, 6 exact strip) -->
-    <section id="yorumlar" class="bg-surface border-y border-border py-20 sm:py-24">
-      <div class="max-w-container mx-auto px-4 sm:px-6 lg:px-8">
-        <!-- Ducks signature horizontal Google bar -->
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-5 pb-8 border-b border-border">
-          <div>
-            <p class="eyebrow-dot text-muted mb-2.5" data-i18n="rev_kicker">GOOGLE İŞLETME PROFİLİ</p>
-            <div class="flex items-center gap-3 flex-wrap">
-              <!-- Google G mark -->
-              <svg class="w-7 h-7 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
-                <path fill="#4285F4" d="M23.5 12.27c0-.85-.08-1.68-.22-2.47H12v4.67h6.45c-.28 1.5-1.12 2.77-2.39 3.62v3h3.87c2.27-2.09 3.57-5.17 3.57-8.82z"/>
-                <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.87-3c-1.07.72-2.45 1.15-4.06 1.15-3.13 0-5.78-2.11-6.73-4.96H1.28v3.11A12 12 0 0012 24z"/>
-                <path fill="#FBBC05" d="M5.27 14.28A7.2 7.2 0 014.89 12c0-.79.14-1.56.38-2.28V6.61H1.28A12 12 0 000 12c0 1.94.46 3.77 1.28 5.39l3.99-3.11z"/>
-                <path fill="#EA4335" d="M12 4.76c1.76 0 3.34.61 4.58 1.8l3.44-3.44C17.95 1.19 15.24 0 12 0A12 12 0 001.28 6.61l3.99 3.11c.95-2.85 3.6-4.96 6.73-4.96z"/>
-              </svg>
-              <span class="font-display text-4xl sm:text-5xl font-extrabold text-ink leading-none">4,8</span>
-              <span class="text-amberx text-lg leading-none" aria-label="5 üzerinden 4,8 yıldız">★★★★★</span>
-              <span class="text-sm text-muted font-medium" data-i18n="rev_count_lbl">499 değerlendirme · 461 beş yıldız (%92,4)</span>
+    <!-- 5. COMPACT RESERVATION + SCANNABLE WHATSAPP QR -->
+    <section id="rezervasyon" class="max-w-container mx-auto px-4 sm:px-6 py-10 sm:py-14">
+      <div class="bg-[#222423] text-white rounded-2xl p-6 sm:p-8 lg:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <form id="hero-booking-form" class="lg:col-span-8">
+          <div class="flex items-center gap-2.5 mb-2.5">
+            <span class="rounded-full bg-[#2F6B48] text-white text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5" data-i18n="book_badge">ÖNERİLEN</span>
+            <span class="text-xs font-semibold text-white/65" data-i18n="book_direct">Doğrudan resmi hat · komisyonsuz</span>
+          </div>
+          <h2 class="font-display text-3xl sm:text-4xl font-extrabold leading-[1.04]" data-i18n="book_card_title">
+            Tarihini seç, WhatsApp'tan gönder.
+          </h2>
+
+          <div class="mt-5 grid grid-cols-1 sm:grid-cols-3 gap-2.5 max-w-xl">
+            <div class="min-w-0">
+              <label for="hb-in" class="block text-[10.5px] font-bold uppercase tracking-wider text-white/65 mb-1" data-i18n="form_checkin">Giriş (14:00)</label>
+              <input id="hb-in" type="date" class="w-full min-w-0 rounded-lg bg-[#141615] border border-white/15 px-3 py-2 text-sm text-white outline-none focus:border-[#D99242]">
+            </div>
+            <div class="min-w-0">
+              <label for="hb-out" class="block text-[10.5px] font-bold uppercase tracking-wider text-white/65 mb-1" data-i18n="form_checkout">Çıkış (11:30)</label>
+              <input id="hb-out" type="date" class="w-full min-w-0 rounded-lg bg-[#141615] border border-white/15 px-3 py-2 text-sm text-white outline-none focus:border-[#D99242]">
+            </div>
+            <div class="min-w-0">
+              <label for="hb-guests" class="block text-[10.5px] font-bold uppercase tracking-wider text-white/65 mb-1" data-i18n="form_guests">Misafir</label>
+              <select id="hb-guests" class="w-full min-w-0 rounded-lg bg-[#141615] border border-white/15 px-3 py-2 text-sm text-white outline-none focus:border-[#D99242]">
+                <option value="2 Yetişkin">2 Yetişkin</option>
+                <option value="2 Yetişkin + 1 Çocuk">2 Yetişkin + 1 Çocuk</option>
+                <option value="2 Yetişkin + 2 Çocuk">2 Yetişkin + 2 Çocuk</option>
+                <option value="3 Yetişkin">3 Yetişkin</option>
+                <option value="4 Yetişkin">4 Yetişkin</option>
+              </select>
             </div>
           </div>
 
-          <a href="https://maps.app.goo.gl/JqpLoK1rkNHSyD42A" target="_blank" rel="noopener"
-             class="self-start sm:self-center inline-flex items-center rounded-full bg-amberx hover:bg-amberx-dark text-obsidian hover:text-white text-xs sm:text-sm font-bold px-5 py-2.5 transition shrink-0">
-            <span data-i18n="rev_gmaps_btn">Google'da aç</span>
-          </a>
-        </div>
-
-        <!-- 5 Verified Guest Reviews (flat crisp white cards) -->
-        <div class="mt-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-          <article class="bg-card border border-border rounded-2xl p-6 flex flex-col justify-between">
-            <div>
-              <div class="text-amberx text-sm mb-3">★★★★★</div>
-              <p class="text-sm text-ink/85 leading-relaxed" data-i18n="rv1_text">
-                “Hem doğayla baş başa kalabileceğimiz hem de konfordan ödün vermeyeceğimiz bir yer arıyorduk; Duru Deluxe Bungalov beklentimizin çok üzerinde bir deneyim sundu. Muazzam temizlik, üst düzey malzeme kalitesi ve aileler için sıcak, güvenli bir ortam.”
-              </p>
-            </div>
-            <div class="mt-5 pt-4 border-t border-border flex items-center justify-between text-xs">
-              <span class="font-bold text-ink">Esin YENİGÜN</span>
-              <span class="text-muted">Google · 5/5</span>
-            </div>
-          </article>
-
-          <article class="bg-card border border-border rounded-2xl p-6 flex flex-col justify-between">
-            <div>
-              <div class="text-amberx text-sm mb-3">★★★★★</div>
-              <p class="text-sm text-ink/85 leading-relaxed" data-i18n="rv2_text">
-                “Odalar gayet temiz, eksik hiçbir şey yoktu; çay, kahve, baharatlar, şeker, tuz, yağ, arıtma su… Gün içerisinde getirdikleri ikramlar şahaneydi. Sabah kahvaltısı bol ve tazeydi. Havuzun sıcaklığı yeterli, tüm gün çıkmadan durabilirsiniz.”
-              </p>
-            </div>
-            <div class="mt-5 pt-4 border-t border-border flex items-center justify-between text-xs">
-              <span class="font-bold text-ink">Kadir güngörmüş</span>
-              <span class="text-muted">Google · 5/5</span>
-            </div>
-          </article>
-
-          <article class="bg-card border border-border rounded-2xl p-6 flex flex-col justify-between">
-            <div>
-              <div class="text-amberx text-sm mb-3">★★★★★</div>
-              <p class="text-sm text-ink/85 leading-relaxed" data-i18n="rv3_text">
-                “Karşılamalarından odalarındaki temizliğe, ikramlardan kahvaltısına kadar her şeyden memnun kaldık. Havuz sıcaklığı güzeldi. Diş fırçasından dikiş setine en ince ayrıntısına kadar düşünülmüş.”
-              </p>
-            </div>
-            <div class="mt-5 pt-4 border-t border-border flex items-center justify-between text-xs">
-              <span class="font-bold text-ink">Hüseyin Kaya</span>
-              <span class="text-muted">Google · 5/5</span>
-            </div>
-          </article>
-
-          <article class="bg-card border border-border rounded-2xl p-6 flex flex-col justify-between lg:col-span-2">
-            <div>
-              <div class="text-amberx text-sm mb-3">★★★★★</div>
-              <p class="text-base text-ink/90 leading-relaxed font-medium" data-i18n="rv4_text">
-                “Sapanca’ya gitmeye gerek kalmadı. Karşılama çok güzeldi, güler yüzle karşıladılar. Yer, konum ve hizmet harika; mutfağında bütün ihtiyaçlarınız bulunuyor, ek olarak ikramda da bulundular. Kahvaltısı da çok güzeldi.”
-              </p>
-            </div>
-            <div class="mt-5 pt-4 border-t border-border flex items-center justify-between text-xs">
-              <span class="font-bold text-ink">aleyna cava</span>
-              <span class="text-muted">Google · 5/5</span>
-            </div>
-          </article>
-
-          <article class="bg-card border border-border rounded-2xl p-6 flex flex-col justify-between">
-            <div>
-              <div class="text-amberx text-sm mb-3">★★★★★</div>
-              <p class="text-sm text-ink/85 leading-relaxed" data-i18n="rv5_text">
-                “Hijyen, temizlik ve düzen açısından gidilebilecek en güzel işletme olabilir. Arkadaşlarımızla ve çocuklarımızla birlikte çok kaliteli bir vakit geçirdik; her şey için ve ikram için teşekkürler.”
-              </p>
-            </div>
-            <div class="mt-5 pt-4 border-t border-border flex items-center justify-between text-xs">
-              <span class="font-bold text-ink">Fatmanur Öztürk</span>
-              <span class="text-muted">Google · 5/5</span>
-            </div>
-          </article>
-        </div>
-
-        <!-- Ducks Image 3 Signature Map with Floating White Overlay Card -->
-        <div id="konum" class="mt-14">
-          <p class="eyebrow-dot text-muted mb-3" data-i18n="loc_kicker">KONUM &amp; ULAŞIM</p>
-          <div class="relative rounded-3xl overflow-hidden border border-border bg-card h-[400px] sm:h-[440px]">
-            <iframe
-              title="Duru Bungalov Bursa Google Haritalar Konumu"
-              src="https://maps.google.com/maps?q=Duru%20Bungalov%20Bursa%2C%20Karsak%2C%20Orhangazi&t=&z=14&ie=UTF8&iwloc=&output=embed"
-              class="w-full h-full border-0"
-              loading="lazy"
-              referrerpolicy="no-referrer-when-downgrade"></iframe>
-
-            <!-- Floating white info card bottom-left (Ducks Image 3) -->
-            <div class="hidden sm:block absolute bottom-5 left-5 bg-white/95 backdrop-blur border border-border rounded-2xl p-5 max-w-xs shadow-xl">
-              <div class="text-[10px] font-bold uppercase tracking-[0.2em] text-muted">DURU BUNGALOV BURSA</div>
-              <div class="font-display text-2xl font-extrabold text-ink leading-tight mt-1" data-i18n="loc_card_h">Otoyola 2,5 km.</div>
-              <p class="text-xs text-muted mt-1.5">Karsak Yolu Derebahçeler No:305/A · Plus Code: C782+RC</p>
-              <a href="https://maps.app.goo.gl/JqpLoK1rkNHSyD42A" target="_blank" rel="noopener"
-                 class="mt-3 inline-block text-xs font-bold text-ink underline underline-offset-2 hover:text-amberx-dark transition" data-i18n="loc_btn">
-                Yol tarifi al →
-              </a>
-            </div>
+          <div class="mt-5 flex flex-wrap items-center gap-2.5">
+            <button type="submit" class="rounded-full bg-[#D99242] hover:bg-[#EBB46B] text-[#141615] text-xs sm:text-sm font-bold px-5 py-2.5 transition" data-i18n="form_ask">
+              WhatsApp'ta Fiyat Sor
+            </button>
+            <a href="tel:+905447707788" class="rounded-full border border-white/25 hover:border-[#EBB46B] text-white text-xs sm:text-sm font-bold px-4 py-2.5 transition">
+              0544 770 77 88
+            </a>
           </div>
-          <a href="https://maps.app.goo.gl/JqpLoK1rkNHSyD42A" target="_blank" rel="noopener"
-             class="sm:hidden mt-3 inline-flex items-center justify-center w-full rounded-full bg-charcoal text-white text-xs font-bold py-3">
-            <span data-i18n="loc_btn">Yol tarifi al →</span>
+          <p class="mt-2.5 text-[11px] text-white/60" data-i18n="book_note">Deluxe A-Frame · Isıtmalı havuz, jetli jakuzi ve serpme kahvaltı dahil. Kesin ücret tarihlerinize göre teyit edilir.</p>
+        </form>
+
+        <div class="lg:col-span-4 flex flex-col items-center text-center">
+          <img src="assets/images/whatsapp-qr.svg" alt="Duru Bungalov Bursa WhatsApp QR Kodu (+90 544 770 77 88)" class="w-36 h-36 sm:w-40 sm:h-40 rounded-xl bg-white p-2 shadow-xl">
+          <p class="mt-2.5 text-xs text-white/75" data-i18n="qr_hint">Kamerayla okut, sohbet açılsın.</p>
+          <a href="https://wa.me/905447707788" target="_blank" rel="noopener"
+             class="mt-1.5 inline-flex items-center rounded-full border border-[#2F6B48] bg-[#2F6B48]/25 text-[#9FE0B8] hover:bg-[#2F6B48] hover:text-white text-[11px] font-bold px-3.5 py-1 transition" data-i18n="qr_mobile">
+            Telefondaysan buradan aç
           </a>
         </div>
       </div>
     </section>
 
-    <!-- 10. DUCKS-STYLE CONTACT TABLE + PHOTO & QR (Ducks Image 5 exact split) -->
-    <section id="iletisim" class="max-w-container mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-24">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
-        <div class="lg:col-span-7">
-          <p class="eyebrow-dot text-muted mb-3" data-i18n="cnt_kicker">İLETİŞİM</p>
-          <h2 class="font-display text-4xl sm:text-5xl font-extrabold text-ink leading-[1.02]" data-i18n="cnt_title">
-            Orhangazi zeytinliklerindeyiz.
-          </h2>
-          <p class="mt-3 text-sm sm:text-base text-muted" data-i18n="cnt_sub">
-            En hızlı yol WhatsApp. Tarih ve kişi bilginizi paylaşarak doğrudan tesisin resmi hattından bilgi alabilirsiniz.
-          </p>
+    <!-- 6. GOOGLE REVIEWS BAR + COMPACT REVIEWS + MAP -->
+    <section id="yorumlar" class="bg-[#ECEDEC] border-y border-border py-10 sm:py-14">
+      <div class="max-w-container mx-auto px-4 sm:px-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-border">
+          <div>
+            <p class="eyebrow-dot text-muted mb-1.5" data-i18n="rev_kicker">GOOGLE İŞLETME PROFİLİ</p>
+            <div class="flex items-center gap-2.5 flex-wrap">
+              <svg class="w-6 h-6 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                <path fill="#4285F4" d="M23.5 12.27c0-.85-.08-1.68-.22-2.47H12v4.67h6.45c-.28 1.5-1.12 2.77-2.39 3.62v3h3.87c2.27-2.09 3.57-5.17 3.57-8.82z"/>
+                <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.87-3c-1.07.72-2.45 1.15-4.06 1.15-3.13 0-5.78-2.11-6.73-4.96H1.28v3.11A12 12 0 0012 24z"/>
+                <path fill="#FBBC05" d="M5.27 14.28A7.2 7.2 0 014.89 12c0-.79.14-1.56.38-2.28V6.61H1.28A12 12 0 000 12c0 1.94.46 3.77 1.28 5.39l3.99-3.11z"/>
+                <path fill="#EA4335" d="M12 4.76c1.76 0 3.34.61 4.58 1.8l3.44-3.44C17.95 1.19 15.24 0 12 0A12 12 0 001.28 6.61l3.99 3.11c.95-2.85 3.6-4.96 6.73-4.96z"/>
+              </svg>
+              <span class="font-display text-4xl font-extrabold text-ink leading-none">4,8</span>
+              <span class="text-[#D99242] text-base leading-none">★★★★★</span>
+              <span class="text-xs sm:text-sm text-muted font-medium" data-i18n="rev_count_lbl">499 değerlendirme · 461 beş yıldız</span>
+            </div>
+          </div>
 
-          <dl class="mt-8 divide-y divide-border border-y border-border text-sm">
-            <div class="py-3.5 flex items-center justify-between gap-4">
-              <dt class="text-[11px] font-bold uppercase tracking-wider text-muted">WHATSAPP</dt>
-              <dd><a href="https://wa.me/905447707788" target="_blank" rel="noopener" class="font-bold text-ink underline underline-offset-2 hover:text-amberx-dark" data-i18n="cnt_wa_start">Sohbeti başlat</a></dd>
+          <a href="https://maps.app.goo.gl/JqpLoK1rkNHSyD42A" target="_blank" rel="noopener"
+             class="self-start sm:self-center inline-flex items-center rounded-full bg-[#D99242] hover:bg-[#B87324] text-[#141615] hover:text-white text-xs font-bold px-4 py-2 transition">
+            <span data-i18n="rev_gmaps_btn">Google'da aç</span>
+          </a>
+        </div>
+
+        <div class="mt-5 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
+          <article class="bg-white border border-border rounded-xl p-4 flex flex-col justify-between">
+            <p class="text-xs sm:text-[13px] text-ink/85 leading-relaxed" data-i18n="rv1_text">“Muazzam temizlik, üst düzey malzeme kalitesi ve aileler için sıcak, güvenli bir ortam. Beklentimizin çok üzerinde bir deneyim sundu.”</p>
+            <div class="mt-3 pt-2.5 border-t border-border flex items-center justify-between text-[11px]">
+              <span class="font-bold text-ink">Esin YENİGÜN</span><span class="text-[#D99242]">★★★★★</span>
             </div>
-            <div class="py-3.5 flex items-center justify-between gap-4">
-              <dt class="text-[11px] font-bold uppercase tracking-wider text-muted" data-i18n="cnt_tel_l">TELEFON</dt>
-              <dd><a href="tel:+905447707788" class="font-bold text-ink hover:text-amberx-dark">0544 770 77 88</a></dd>
+          </article>
+          <article class="bg-white border border-border rounded-xl p-4 flex flex-col justify-between">
+            <p class="text-xs sm:text-[13px] text-ink/85 leading-relaxed" data-i18n="rv2_text">“Eksik hiçbir şey yoktu; çay, kahve, baharatlar, arıtma su… İkramlar şahane, kahvaltı bol ve tazeydi. Havuz tüm gün sıcaktı.”</p>
+            <div class="mt-3 pt-2.5 border-t border-border flex items-center justify-between text-[11px]">
+              <span class="font-bold text-ink">Kadir güngörmüş</span><span class="text-[#D99242]">★★★★★</span>
             </div>
-            <div class="py-3.5 flex items-center justify-between gap-4">
-              <dt class="text-[11px] font-bold uppercase tracking-wider text-muted" data-i18n="cnt_mail_l">E-POSTA</dt>
-              <dd><a href="mailto:info@durubungalovbursa.com.tr" class="font-bold text-ink hover:text-amberx-dark break-all">info@durubungalovbursa.com.tr</a></dd>
+          </article>
+          <article class="bg-white border border-border rounded-xl p-4 flex flex-col justify-between">
+            <p class="text-xs sm:text-[13px] text-ink/85 leading-relaxed" data-i18n="rv3_text">“Karşılamadan temizliğe, ikramlardan kahvaltıya kadar her şey harika. Diş fırçasından dikiş setine en ince ayrıntı düşünülmüş.”</p>
+            <div class="mt-3 pt-2.5 border-t border-border flex items-center justify-between text-[11px]">
+              <span class="font-bold text-ink">Hüseyin Kaya</span><span class="text-[#D99242]">★★★★★</span>
             </div>
-            <div class="py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-1">
-              <dt class="text-[11px] font-bold uppercase tracking-wider text-muted" data-i18n="cnt_addr_l">ADRES</dt>
-              <dd class="font-semibold text-ink sm:text-right">Karsak, Karsak Yolu Derebahçeler Mevkii No:305/A, 16600 Orhangazi / Bursa</dd>
+          </article>
+          <article class="bg-white border border-border rounded-xl p-4 flex flex-col justify-between lg:col-span-2">
+            <p class="text-xs sm:text-sm text-ink/90 font-medium leading-relaxed" data-i18n="rv4_text">“Sapanca’ya gitmeye gerek kalmadı. Karşılama güler yüzlü, yer ve konum harika; mutfakta tüm ihtiyaçlar mevcut, kahvaltısı da çok güzeldi.”</p>
+            <div class="mt-3 pt-2.5 border-t border-border flex items-center justify-between text-[11px]">
+              <span class="font-bold text-ink">aleyna cava</span><span class="text-[#D99242]">★★★★★</span>
             </div>
-            <div class="py-3.5 flex items-center justify-between gap-4">
-              <dt class="text-[11px] font-bold uppercase tracking-wider text-muted">PLUS CODE</dt>
-              <dd class="font-semibold text-ink">C782+RC Orhangazi</dd>
+          </article>
+          <article class="bg-white border border-border rounded-xl p-4 flex flex-col justify-between">
+            <p class="text-xs sm:text-[13px] text-ink/85 leading-relaxed" data-i18n="rv5_text">“Hijyen, temizlik ve düzen açısından tam puan. Arkadaşlarımızla ve çocuklarımızla çok kaliteli vakit geçirdik.”</p>
+            <div class="mt-3 pt-2.5 border-t border-border flex items-center justify-between text-[11px]">
+              <span class="font-bold text-ink">Fatmanur Öztürk</span><span class="text-[#D99242]">★★★★★</span>
             </div>
-            <div class="py-3.5 flex items-center justify-between gap-4">
-              <dt class="text-[11px] font-bold uppercase tracking-wider text-muted">GOOGLE</dt>
-              <dd><a href="https://maps.app.goo.gl/JqpLoK1rkNHSyD42A" target="_blank" rel="noopener" class="font-bold text-ink underline underline-offset-2 hover:text-amberx-dark" data-i18n="cnt_profile">İşletme profili</a></dd>
+          </article>
+        </div>
+
+        <!-- Compact Map with Floating Overlay -->
+        <div id="konum" class="mt-8 relative rounded-2xl overflow-hidden border border-border bg-white h-[320px] sm:h-[360px]">
+          <iframe
+            title="Duru Bungalov Bursa Google Haritalar Konumu"
+            src="https://maps.google.com/maps?q=Duru%20Bungalov%20Bursa%2C%20Karsak%2C%20Orhangazi&t=&z=14&ie=UTF8&iwloc=&output=embed"
+            class="w-full h-full border-0"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"></iframe>
+          <div class="hidden sm:block absolute bottom-4 left-4 bg-white/95 backdrop-blur border border-border rounded-xl p-4 max-w-[260px] shadow-lg">
+            <div class="text-[10px] font-bold uppercase tracking-[0.18em] text-muted">DURU BUNGALOV BURSA</div>
+            <div class="font-display text-xl font-extrabold text-ink mt-0.5" data-i18n="loc_card_h">Otoyola 2,5 km.</div>
+            <p class="text-[11px] text-muted mt-1">Karsak Yolu No:305/A · C782+RC</p>
+            <a href="https://maps.app.goo.gl/JqpLoK1rkNHSyD42A" target="_blank" rel="noopener"
+               class="mt-2 inline-block text-xs font-bold text-ink underline underline-offset-2 hover:text-[#B87324]" data-i18n="loc_btn">Yol tarifi al →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. COMPACT TRADEMARK + POLICIES + CONTACT TABLE -->
+    <section id="sertifikalar" class="max-w-container mx-auto px-4 sm:px-6 py-10 sm:py-14">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+        <div id="iletisim" class="lg:col-span-7">
+          <p class="eyebrow-dot text-muted mb-1.5" data-i18n="cert_kicker">RESMİ TESCİL &amp; İLETİŞİM</p>
+          <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-ink leading-[1.04]" data-i18n="cert_title">
+            Duru Wood güvencesiyle doğrudan iletişim.
+          </h2>
+
+          <dl class="mt-5 divide-y divide-border border-y border-border text-xs sm:text-sm">
+            <div class="py-2.5 flex items-center justify-between gap-3">
+              <dt class="text-[10.5px] font-bold uppercase tracking-wider text-muted">TÜRK PATENT</dt>
+              <dd class="font-semibold text-ink text-right">2023 115682 (Sınıf 43) · 2020 154288 (Sınıf 35)</dd>
+            </div>
+            <div class="py-2.5 flex items-center justify-between gap-3">
+              <dt class="text-[10.5px] font-bold uppercase tracking-wider text-muted" data-i18n="cnt_tel_l">TELEFON &amp; WHATSAPP</dt>
+              <dd><a href="tel:+905447707788" class="font-bold text-ink hover:text-[#B87324]">0544 770 77 88</a></dd>
+            </div>
+            <div class="py-2.5 flex items-center justify-between gap-3">
+              <dt class="text-[10.5px] font-bold uppercase tracking-wider text-muted" data-i18n="cnt_mail_l">E-POSTA</dt>
+              <dd><a href="mailto:info@durubungalovbursa.com.tr" class="font-bold text-ink hover:text-[#B87324] break-all">info@durubungalovbursa.com.tr</a></dd>
+            </div>
+            <div class="py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+              <dt class="text-[10.5px] font-bold uppercase tracking-wider text-muted" data-i18n="cnt_addr_l">ADRES</dt>
+              <dd class="font-semibold text-ink sm:text-right">Karsak, Karsak Yolu Derebahçeler No:305/A, Orhangazi/Bursa</dd>
+            </div>
+            <div class="py-2.5 flex items-center justify-between gap-3">
+              <dt class="text-[10.5px] font-bold uppercase tracking-wider text-muted" data-i18n="pol_inout_l">GİRİŞ / ÇIKIŞ</dt>
+              <dd class="font-semibold text-ink">14:00 / 11:30</dd>
+            </div>
+            <div class="py-2.5 flex items-center justify-between gap-3">
+              <dt class="text-[10.5px] font-bold uppercase tracking-wider text-muted" data-i18n="pol_smoke_l">KURALLAR</dt>
+              <dd class="font-semibold text-ink text-right" data-i18n="pol_smoke_v">Sigara içilmez · Evcil hayvan kabul edilmez</dd>
+            </div>
+            <div class="py-2.5 flex items-center justify-between gap-3">
+              <dt class="text-[10.5px] font-bold uppercase tracking-wider text-muted" data-i18n="pol_not_l">BULUNMAYANLAR</dt>
+              <dd class="font-medium text-muted text-right" data-i18n="pol_not_v">Havaalanı transferi ve spor salonu yok</dd>
             </div>
           </dl>
 
-          <!-- Compact FAQ Accordion -->
-          <div id="sss" class="mt-10 space-y-2.5">
-            <p class="eyebrow-dot text-muted mb-3" data-i18n="faq_kicker">SIK SORULANLAR</p>
-            <details class="group border-b border-border pb-3" open>
-              <summary class="flex items-center justify-between cursor-pointer text-sm font-bold text-ink list-none">
+          <p class="mt-3 text-[11.5px] text-muted leading-relaxed" data-i18n="pol_rural">
+            <strong class="text-ink">Doğa Notu:</strong> Zeytinliklerle çevrili kırsal konum nedeniyle sıcak aylarda sinek görülebilir; tesis içinde gerekli önlemler sunulmaktadır.
+          </p>
+
+          <!-- Compact FAQ -->
+          <div id="sss" class="mt-6 space-y-2">
+            <details class="group border-b border-border pb-2" open>
+              <summary class="flex items-center justify-between cursor-pointer text-xs sm:text-sm font-bold text-ink list-none">
                 <span data-i18n="q1">Havuzlar kışın da sıcak mı ve tamamen korunaklı mı?</span>
-                <span class="text-amberx-dark text-lg group-open:rotate-45 transition">+</span>
+                <span class="text-[#B87324] text-base group-open:rotate-45 transition">+</span>
               </summary>
-              <p class="mt-2 text-xs sm:text-sm text-muted leading-relaxed" data-i18n="a1">Evet. Her bungalovun bahçesi yüksek ahşap çitlerle çevrilidir; özel açık havuzlarımız yaz-kış ısıtmalı olarak kullanıma hazırdır.</p>
+              <p class="mt-1.5 text-xs text-muted leading-relaxed" data-i18n="a1">Evet. Her bungalovun bahçesi yüksek ahşap çitlerle çevrilidir; özel havuzlarımız yaz-kış ısıtmalıdır.</p>
             </details>
-            <details class="group border-b border-border pb-3">
-              <summary class="flex items-center justify-between cursor-pointer text-sm font-bold text-ink list-none">
+            <details class="group border-b border-border pb-2">
+              <summary class="flex items-center justify-between cursor-pointer text-xs sm:text-sm font-bold text-ink list-none">
                 <span data-i18n="q2">Serpme kahvaltı fiyata dahil mi?</span>
-                <span class="text-amberx-dark text-lg group-open:rotate-45 transition">+</span>
+                <span class="text-[#B87324] text-base group-open:rotate-45 transition">+</span>
               </summary>
-              <p class="mt-2 text-xs sm:text-sm text-muted leading-relaxed" data-i18n="a2">Evet, konaklamaya zengin serpme kahvaltı dahildir ve doğrudan özel bahçenizde servis edilir.</p>
-            </details>
-            <details class="group border-b border-border pb-3">
-              <summary class="flex items-center justify-between cursor-pointer text-sm font-bold text-ink list-none">
-                <span data-i18n="q3">Evcil hayvan kabul ediliyor mu?</span>
-                <span class="text-amberx-dark text-lg group-open:rotate-45 transition">+</span>
-              </summary>
-              <p class="mt-2 text-xs sm:text-sm text-muted leading-relaxed" data-i18n="a3">Hayır, tesis politikası gereği evcil hayvan kabul edilmemektedir ve kapalı alanlarda sigara içilmez.</p>
+              <p class="mt-1.5 text-xs text-muted leading-relaxed" data-i18n="a2">Evet, zengin serpme kahvaltı dahildir ve doğrudan özel bahçenizde servis edilir.</p>
             </details>
           </div>
         </div>
 
-        <div class="lg:col-span-5 flex flex-col items-center gap-6">
-          <div class="w-full aspect-[4/3] rounded-3xl overflow-hidden border border-border bg-charcoal">
-            <img src="assets/images/aerial-night-compound.jpg" alt="Gece ışıklı Duru Bungalov Bursa yerleşkesi" class="w-full h-full object-cover object-center" loading="lazy">
-          </div>
-          <div class="text-center">
-            <img src="assets/images/whatsapp-qr.svg" alt="WhatsApp QR Kodu" class="w-36 h-36 mx-auto rounded-xl border border-border bg-white p-1.5">
-            <p class="mt-2 text-xs text-muted" data-i18n="cnt_qr_cap">Kodu okut, doğrudan tesisin WhatsApp hattına bağlan.</p>
+        <div class="lg:col-span-5 flex items-start gap-4 justify-center lg:justify-end">
+          <button type="button" onclick="window.DURU_LIGHTBOX.openSingle('assets/images/cert-turkpatent-2023.jpg', 'TÜRK PATENT Marka Tescil Belgesi (No: 2023 115682)', 'Duru Deluxe Bungalov — Hak Sahibi: Hasan Çağlar Toktürk · Sınıf 43')"
+                  class="group max-w-[210px] w-full bg-white border border-border rounded-xl p-2 hover:border-[#D99242] transition text-center">
+            <img src="assets/images/cert-turkpatent-2023.jpg" alt="TÜRK PATENT Marka Tescil Belgesi" class="w-full rounded-lg" loading="lazy">
+            <span class="mt-1.5 block text-[11px] font-bold text-ink group-hover:text-[#B87324]" data-i18n="cert_zoom">Belgeyi büyüt →</span>
+          </button>
+          <div class="max-w-[180px] hidden sm:block">
+            <div class="aspect-[3/4] rounded-xl overflow-hidden bg-[#141615]">
+              <img src="assets/images/aerial-night-compound.jpg" alt="Gece ışıklı yerleşke" class="w-full h-full object-cover" loading="lazy">
+            </div>
+            <p class="mt-2 text-[11px] text-muted leading-snug">Bursa'da tek resmi şube · 7/24 kameralı güvenlik.</p>
           </div>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- 11. MATTE CHARCOAL 4-COLUMN FOOTER (Ducks exact footer architecture) -->
-  <footer class="bg-charcoal text-white border-t border-white/10">
-    <div class="max-w-container mx-auto px-4 sm:px-6 lg:px-8 py-14">
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-6 pb-10 border-b border-white/10">
-        <div>
-          <img src="assets/logos/logo-mono.svg" alt="Duru Bungalov Bursa" class="h-10 w-auto mb-3">
-          <p class="text-xs sm:text-sm text-white/65 max-w-sm leading-relaxed">
-            Karsak, Karsak Yolu Derebahçeler Mevkii No:305/A · 16600 Orhangazi, Bursa<br>
-            0544 770 77 88 · info@durubungalovbursa.com.tr
-          </p>
+  <!-- Compact Matte Charcoal Footer -->
+  <footer class="bg-[#1C1E1D] text-white border-t border-white/10">
+    <div class="max-w-container mx-auto px-4 sm:px-6 py-8">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-white/10">
+        <div class="flex items-center gap-4 flex-wrap">
+          <img src="assets/logos/logo-mono.svg" alt="Duru Bungalov Bursa" class="h-8 w-auto">
+          <span class="text-xs text-white/60">Karsak, Orhangazi / Bursa · 0544 770 77 88</span>
         </div>
-
         <a href="https://wa.me/905447707788" target="_blank" rel="noopener"
-           class="self-start sm:self-center inline-flex items-center gap-2 rounded-full bg-amberx hover:bg-amberx-glow text-obsidian text-xs sm:text-sm font-bold px-5 py-3 transition shrink-0">
+           class="self-start sm:self-center inline-flex items-center rounded-full bg-[#D99242] hover:bg-[#EBB46B] text-[#141615] text-xs font-bold px-4 py-2 transition">
           <span data-i18n="ft_wa">WhatsApp'tan yaz</span>
         </a>
       </div>
 
-      <div class="grid grid-cols-2 md:grid-cols-4 gap-8 py-10 text-xs sm:text-[13px]">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-6 py-6 text-xs">
         <div>
-          <h3 class="font-bold uppercase tracking-wider text-white/50 text-[11px] mb-3" data-i18n="ft_c1">TESİS</h3>
-          <ul class="space-y-2 text-white/80">
-            <li><a href="#top" class="hover:text-amberx-glow transition" data-i18n="nav_home">Ana sayfa</a></li>
-            <li><a href="#hikaye" class="hover:text-amberx-glow transition" data-i18n="nav_story">Mimari</a></li>
-            <li><a href="#rezervasyon" class="hover:text-amberx-glow transition" data-i18n="nav_book">Rezervasyon</a></li>
-            <li><a href="#konum" class="hover:text-amberx-glow transition" data-i18n="nav_loc">Konum</a></li>
+          <h3 class="font-bold uppercase tracking-wider text-white/50 text-[10px] mb-2" data-i18n="ft_c1">TESİS</h3>
+          <ul class="space-y-1.5 text-white/80">
+            <li><a href="#top" class="hover:text-[#EBB46B]" data-i18n="nav_home">Ana sayfa</a></li>
+            <li><a href="#hikaye" class="hover:text-[#EBB46B]" data-i18n="nav_story">Mimari</a></li>
+            <li><a href="#rezervasyon" class="hover:text-[#EBB46B]" data-i18n="nav_book">Rezervasyon</a></li>
           </ul>
         </div>
         <div>
-          <h3 class="font-bold uppercase tracking-wider text-white/50 text-[11px] mb-3" data-i18n="ft_c2">GALERİ</h3>
-          <ul class="space-y-2 text-white/80">
-            <li><a href="galeri.html" class="hover:text-amberx-glow transition" data-i18n="ft_all_gal">28 Karelik Tam Arşiv</a></li>
-            <li><a href="#galeri" class="hover:text-amberx-glow transition" data-i18n="ft_pool">Isıtmalı Havuz &amp; Bahçe</a></li>
-            <li><a href="#galeri" class="hover:text-amberx-glow transition" data-i18n="ft_loft">Loft &amp; Jetli Jakuzi</a></li>
-            <li><a href="#galeri" class="hover:text-amberx-glow transition" data-i18n="ft_bkf">Kahvaltı &amp; İkramlar</a></li>
+          <h3 class="font-bold uppercase tracking-wider text-white/50 text-[10px] mb-2" data-i18n="ft_c2">GALERİ</h3>
+          <ul class="space-y-1.5 text-white/80">
+            <li><a href="galeri.html" class="hover:text-[#EBB46B]" data-i18n="ft_all_gal">28 Karelik Tam Arşiv</a></li>
+            <li><a href="#galeri" class="hover:text-[#EBB46B]">Havuz &amp; Bahçe</a></li>
+            <li><a href="#galeri" class="hover:text-[#EBB46B]">Loft &amp; Jakuzi</a></li>
           </ul>
         </div>
         <div>
-          <h3 class="font-bold uppercase tracking-wider text-white/50 text-[11px] mb-3" data-i18n="ft_c3">BİLGİ</h3>
-          <ul class="space-y-2 text-white/80">
-            <li><a href="#sertifikalar" class="hover:text-amberx-glow transition">TÜRK PATENT (2023 115682)</a></li>
-            <li><a href="#yorumlar" class="hover:text-amberx-glow transition" data-i18n="ft_rev">Google Yorumları (4,8)</a></li>
-            <li><a href="#sss" class="hover:text-amberx-glow transition" data-i18n="ft_faq">Sık Sorulanlar</a></li>
-            <li><span class="text-white/50">Giriş 14:00 · Çıkış 11:30</span></li>
+          <h3 class="font-bold uppercase tracking-wider text-white/50 text-[10px] mb-2" data-i18n="ft_c3">BİLGİ</h3>
+          <ul class="space-y-1.5 text-white/80">
+            <li><a href="#sertifikalar" class="hover:text-[#EBB46B]">TÜRK PATENT</a></li>
+            <li><a href="#yorumlar" class="hover:text-[#EBB46B]">Google (4,8 / 499)</a></li>
+            <li><span class="text-white/50">14:00 / 11:30</span></li>
           </ul>
         </div>
         <div>
-          <h3 class="font-bold uppercase tracking-wider text-white/50 text-[11px] mb-3" data-i18n="ft_c4">BİZİ BULUN</h3>
-          <ul class="space-y-2 text-white/80">
-            <li><a href="https://maps.app.goo.gl/JqpLoK1rkNHSyD42A" target="_blank" rel="noopener" class="hover:text-amberx-glow transition">Google Haritalar</a></li>
-            <li><a href="https://wa.me/905447707788" target="_blank" rel="noopener" class="hover:text-amberx-glow transition">WhatsApp</a></li>
-            <li><a href="tel:+905447707788" class="hover:text-amberx-glow transition">0544 770 77 88</a></li>
-            <li><a href="mailto:info@durubungalovbursa.com.tr" class="hover:text-amberx-glow transition">E-posta</a></li>
+          <h3 class="font-bold uppercase tracking-wider text-white/50 text-[10px] mb-2" data-i18n="ft_c4">BİZİ BULUN</h3>
+          <ul class="space-y-1.5 text-white/80">
+            <li><a href="https://maps.app.goo.gl/JqpLoK1rkNHSyD42A" target="_blank" rel="noopener" class="hover:text-[#EBB46B]">Google Haritalar</a></li>
+            <li><a href="https://wa.me/905447707788" target="_blank" rel="noopener" class="hover:text-[#EBB46B]">WhatsApp</a></li>
+            <li><a href="mailto:info@durubungalovbursa.com.tr" class="hover:text-[#EBB46B]">E-posta</a></li>
           </ul>
         </div>
       </div>
 
-      <div class="pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-white/50">
-        <span>© 2026 Duru Bungalov Bursa · Duru Wood Markası</span>
-        <span data-i18n="ft_draft">İşletmenin gerçek fotoğraflarıyla hazırlanmış tasarım yenileme taslağıdır.</span>
+      <div class="pt-4 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-white/50">
+        <span>© 2026 Duru Bungalov Bursa · Duru Wood</span>
+        <span data-i18n="ft_draft">Gerçek fotoğraflarla hazırlanmış tasarım yenileme taslağı.</span>
       </div>
     </div>
   </footer>
@@ -870,142 +659,112 @@
   <!-- Mobile Sticky Bottom Bar -->
   <div class="fixed bottom-0 inset-x-0 z-40 lg:hidden bg-[#1C1E1D] border-t border-white/10 px-4 py-3">
     <div class="grid grid-cols-3 gap-2 text-xs font-bold">
-      <a href="tel:+905447707788" class="flex items-center justify-center rounded-full border border-white/20 text-white py-2.5" data-i18n="mob_call">Ara</a>
-      <a href="galeri.html" class="flex items-center justify-center rounded-full bg-white text-obsidian py-2.5" data-i18n="mob_gal">Galeri (28)</a>
-      <a href="https://wa.me/905447707788" target="_blank" rel="noopener" class="flex items-center justify-center rounded-full bg-amberx text-obsidian py-2.5">WhatsApp</a>
+      <a href="tel:+905447707788" class="flex items-center justify-center rounded-full border border-white/20 text-white py-2" data-i18n="mob_call">Ara</a>
+      <a href="galeri.html" class="flex items-center justify-center rounded-full bg-white text-[#141615] py-2" data-i18n="mob_gal">Galeri (28)</a>
+      <a href="https://wa.me/905447707788" target="_blank" rel="noopener" class="flex items-center justify-center rounded-full bg-[#D99242] text-[#141615] py-2">WhatsApp</a>
     </div>
   </div>
 
   <script src="assets/gallery-data.js"></script>
   <script>
     (function () {
+      const SHORT_CATS = {
+        all: { tr: 'Tümü', en: 'All' },
+        havuz: { tr: 'Havuz', en: 'Pool' },
+        mimari: { tr: 'Mimari', en: 'Exterior' },
+        salon: { tr: 'Salon', en: 'Lounge' },
+        loft: { tr: 'Loft', en: 'Loft' },
+        jakuzi: { tr: 'Jakuzi', en: 'Jacuzzi' },
+        kahvalti: { tr: 'Kahvaltı', en: 'Breakfast' }
+      };
+
       const I18N = {
         tr: {
           top_bar: '499 Google yorumuyla Orhangazi zeytinliklerinde ısıtmalı havuzlu taslak önizleme',
-          top_bar_link: '28 karelik galeri →',
+          top_bar_link: '28 kare →',
           nav_home: 'Ana sayfa', nav_gallery: 'Foto Galeri', nav_full_archive: '28 Karelik Tam Arşiv',
           nav_story: 'Mimari', nav_book: 'Rezervasyon', nav_certs: 'Tescil', nav_reviews: 'Yorumlar',
-          nav_contact: 'İletişim', nav_loc: 'Konum', nav_cta: 'Müsaitlik Sor',
-          hero_kicker: 'DELUXE BUNGALOV · ORHANGAZİ, BURSA',
-          hero_sw_1: 'Gün Batımı', hero_sw_2: 'Gündüz Havuz', hero_sw_3: 'Gece Drone',
+          nav_contact: 'İletişim', nav_cta: 'Müsaitlik Sor',
+          hero_trust: '499 Google Yorumu · Otoyola 2,5 km',
           hero_sub: 'Zeytinliklerin içinde tam muhafazakar özel bahçe, dört mevsim ısıtmalı havuz, doğal taş şömine, jetli jakuzi ve zengin serpme kahvaltı.',
-          hero_btn_gallery: 'Foto galeriyi aç', hero_btn_wa: "WhatsApp'tan yaz", hero_scroll: 'Kaydır',
+          hero_btn_gallery: 'Foto galeriyi aç (28)', hero_btn_wa: "WhatsApp'tan yaz",
+          hero_sw_1: 'Gün Batımı', hero_sw_2: 'Gündüz Havuz', hero_sw_3: 'Gece Drone',
           gal_kicker: 'FOTO GALERİ', gal_title: 'Her karesi gerçek.',
-          gal_sub: "İşletmenin kendi fotoğrafları; alanına ve gündüz/gece atmosferine göre ayrıldı. Filtreleyin, arayın veya tam ekran lightbox'ta inceleyin.",
           gal_all_btn: '28 karelik tam arşiv →', mood_all: 'Tümü', mood_day: 'Gündüz', mood_night: 'Gece',
-          gal_open_page: 'Tüm 28 fotoğrafı ve mekan akışını aç →',
+          gal_open_page: 'Tüm 28 fotoğrafı aç →',
           story_kicker: 'MİMARİ & DENEYİM', story_title: 'Bir bungalovun dört katmanı.',
-          story_sub: 'Mevcut sitedeki metinsiz fotoğraf ızgarasının yerine; bahçe, salon, loft-jakuzi ve kahvaltı deneyimini net anlatan dört katmanlı yapı.',
-          st1_k: '01 · BAHÇE & HAVUZ', st1_t: 'Dört mevsim sıcak havuz.',
-          st1_p1: 'Yüksek ahşap çitlerle dışarıdan tamamen izole edilen özel bahçenizde yaz-kış ısıtmalı açık havuz, şezlonglar ve veranda yemek masası yer alır.',
-          st1_p2: 'Akşam saatlerinde sıcak çevre aydınlatması ve mavi havuz ışığıyla birlikte barbekü/mangal alanı sadece size aittir.',
-          st2_k: '02 · SALON & MUTFAK', st2_t: 'Taş şömine ve çam tavan.',
-          st2_p1: 'Yüksek ahşap tavanın altında yükselen doğal taş şömine, L koltuk, Akıllı TV ve Netflix köşesi tek bir ferah hacimde buluşur.',
-          st2_p2: 'Türk kahve makinesi, elektrikli çaycı, baharat/çay/kahve ve Aura su arıtma cihazıyla mutfakta hiçbir eksik bırakılmadı.',
-          st3_k: '03 · LOFT & JAKUZİ', st3_t: 'Jetli jakuzi ve yuvarlak pencere.',
-          st3_p1: 'Üst katta üçgen çatının simge yuvarlak penceresi ve doğa manzaralı loft yatak odası yer alır; klima ve otel standardında nevresim hazırdır.',
-          st3_p2: 'Alt katta tam boy karartma perde mahremiyetli, ahşap kaplı ve mavi LED aydınlatmalı jetli jakuzi sizi bekler.',
-          st4_k: '04 · KAHVALTI & İKRAM', st4_t: 'Sabah sofrası ve ikramlar.',
-          st4_p1: 'Konaklamaya dahil zengin serpme kahvaltı doğrudan özel bahçenizde servis edilir; yöresel peynirler, zeytinler ve sıcak çeşitler taze hazırlanır.',
-          st4_p2: 'Google yorumlarında misafirlerin en çok övdüğü gün içi meyve tabağı ve mısır ikramlarıyla kendinizi özel hissedersiniz.',
-          book_kicker: 'REZERVASYON', book_title: 'Rezervasyon nasıl yapılıyor?',
-          book_sub: 'Aracı komisyonu olmadan doğrudan tesisin resmi WhatsApp hattından tarihlerinize özel fiyat ve müsaitlik onayı alırsınız.',
-          book_badge: 'ÖNERİLEN', book_card_title: "Tarihini seç, WhatsApp'tan gönder",
-          book_card_sub: 'Deluxe A-Frame (Isıtmalı Havuz + Jetli Jakuzi + Serpme Kahvaltı) için tek dokunuşla hazır mesaj oluşturun.',
+          story_sub: 'Bahçe, salon-mutfak, loft-jakuzi ve kahvaltı deneyimi tek bakışta.',
+          st1_t: 'Dört mevsim sıcak havuz.', st1_p: 'Tam muhafazakar ahşap çit, yaz-kış ısıtmalı özel havuz, veranda ve mangal/barbekü alanı.',
+          st2_t: 'Taş şömine ve çam tavan.', st2_p: 'Doğal taş şömine, Netflix, Wi-Fi, Türk kahve makinesi, elektrikli çaycı ve Aura su arıtma.',
+          st3_t: 'Jetli jakuzi ve yuvarlak pencere.', st3_p: 'Klimalı loft yatak odası, mavi LED aydınlatmalı ahşap kaplı jakuzi ve tam bakım seti.',
+          st4_t: 'Sabah sofrası ve ikramlar.', st4_p: 'Zengin serpme kahvaltı dahil; gün içi meyve tabağı ve mısır ikramlarıyla özel ağırlama.',
+          book_badge: 'ÖNERİLEN', book_direct: 'Doğrudan resmi hat · komisyonsuz',
+          book_card_title: "Tarihini seç, WhatsApp'tan gönder.",
           form_checkin: 'Giriş (14:00)', form_checkout: 'Çıkış (11:30)', form_guests: 'Misafir',
-          form_ask: "WhatsApp'ta Fiyat Sor", book_note: "Kesin gecelik ücret tarihlerinize göre doğrudan tesis tarafından teyit edilir. Bursa'da tek şubeyiz.",
+          form_ask: "WhatsApp'ta Fiyat Sor",
+          book_note: 'Deluxe A-Frame · Isıtmalı havuz, jetli jakuzi ve serpme kahvaltı dahil. Kesin ücret tarihlerinize göre teyit edilir.',
           qr_hint: 'Kamerayla okut, sohbet açılsın.', qr_mobile: 'Telefondaysan buradan aç',
-          cert_kicker: 'RESMİ TESCİL & KURALLAR', cert_title: 'Duru Wood güvencesi.',
-          cert_sub: 'Taklit hesap ve yetkisiz aracılara karşı TÜRK PATENT tescilli marka belgelerimiz ve şeffaf konaklama politikalarımız aşağıdadır.',
-          pol_inout_l: 'GİRİŞ / ÇIKIŞ', pol_inc_l: 'DAHİL HİZMETLER',
-          pol_inc_v: 'Serpme kahvaltı, Wi-Fi, otopark, klima, çamaşır, oda servisi, 7/24 güvenlik',
-          pol_smoke_l: 'SİGARA & EVCİL HAYVAN', pol_smoke_v: 'Sigara içilmez · Evcil hayvan kabul edilmez',
-          pol_not_l: 'BULUNMAYANLAR', pol_not_v: 'Havaalanı transferi ve spor salonu bulunmamaktadır',
-          pol_rural: '<strong class="text-ink">Doğa Konumu Notu:</strong> Zeytinliklerle çevrili kırsal konum nedeniyle sıcak aylarda akşam saatlerinde doğadan gelen sinekler görülebilir; tesis içinde gerekli önlemler sunulmaktadır.',
-          cert_zoom: 'Belgeyi tam ekran incele →',
-          rev_kicker: 'GOOGLE İŞLETME PROFİLİ', rev_count_lbl: '499 değerlendirme · 461 beş yıldız (%92,4)', rev_gmaps_btn: "Google'da aç",
-          rv1_text: '“Hem doğayla baş başa kalabileceğimiz hem de konfordan ödün vermeyeceğimiz bir yer arıyorduk; Duru Deluxe Bungalov beklentimizin çok üzerinde bir deneyim sundu. Muazzam temizlik, üst düzey malzeme kalitesi ve aileler için sıcak, güvenli bir ortam.”',
-          rv2_text: '“Odalar gayet temiz, eksik hiçbir şey yoktu; çay, kahve, baharatlar, şeker, tuz, yağ, arıtma su… Gün içerisinde getirdikleri ikramlar şahaneydi. Sabah kahvaltısı bol ve tazeydi. Havuzun sıcaklığı yeterli, tüm gün çıkmadan durabilirsiniz.”',
-          rv3_text: '“Karşılamalarından odalarındaki temizliğe, ikramlardan kahvaltısına kadar her şeyden memnun kaldık. Havuz sıcaklığı güzeldi. Diş fırçasından dikiş setine en ince ayrıntısına kadar düşünülmüş.”',
-          rv4_text: '“Sapanca’ya gitmeye gerek kalmadı. Karşılama çok güzeldi, güler yüzle karşıladılar. Yer, konum ve hizmet harika; mutfağında bütün ihtiyaçlarınız bulunuyor, ek olarak ikramda da bulundular. Kahvaltısı da çok güzeldi.”',
-          rv5_text: '“Hijyen, temizlik ve düzen açısından gidilebilecek en güzel işletme olabilir. Arkadaşlarımızla ve çocuklarımızla birlikte çok kaliteli bir vakit geçirdik; her şey için ve ikram için teşekkürler.”',
-          loc_kicker: 'KONUM & ULAŞIM', loc_card_h: 'Otoyola 2,5 km.', loc_btn: 'Yol tarifi al →',
-          cnt_kicker: 'İLETİŞİM', cnt_title: 'Orhangazi zeytinliklerindeyiz.',
-          cnt_sub: 'En hızlı yol WhatsApp. Tarih ve kişi bilginizi paylaşarak doğrudan tesisin resmi hattından bilgi alabilirsiniz.',
-          cnt_wa_start: 'Sohbeti başlat', cnt_tel_l: 'TELEFON', cnt_mail_l: 'E-POSTA', cnt_addr_l: 'ADRES',
-          cnt_profile: 'İşletme profili', cnt_qr_cap: 'Kodu okut, doğrudan tesisin WhatsApp hattına bağlan.',
-          faq_kicker: 'SIK SORULANLAR',
-          q1: 'Havuzlar kışın da sıcak mı ve tamamen korunaklı mı?', a1: 'Evet. Her bungalovun bahçesi yüksek ahşap çitlerle çevrilidir; özel açık havuzlarımız yaz-kış ısıtmalı olarak kullanıma hazırdır.',
-          q2: 'Serpme kahvaltı fiyata dahil mi?', a2: 'Evet, konaklamaya zengin serpme kahvaltı dahildir ve doğrudan özel bahçenizde servis edilir.',
-          q3: 'Evcil hayvan kabul ediliyor mu?', a3: 'Hayır, tesis politikası gereği evcil hayvan kabul edilmemektedir ve kapalı alanlarda sigara içilmez.',
+          rev_kicker: 'GOOGLE İŞLETME PROFİLİ', rev_count_lbl: '499 değerlendirme · 461 beş yıldız', rev_gmaps_btn: "Google'da aç",
+          rv1_text: '“Muazzam temizlik, üst düzey malzeme kalitesi ve aileler için sıcak, güvenli bir ortam. Beklentimizin çok üzerinde bir deneyim sundu.”',
+          rv2_text: '“Eksik hiçbir şey yoktu; çay, kahve, baharatlar, arıtma su… İkramlar şahane, kahvaltı bol ve tazeydi. Havuz tüm gün sıcaktı.”',
+          rv3_text: '“Karşılamadan temizliğe, ikramlardan kahvaltıya kadar her şey harika. Diş fırçasından dikiş setine en ince ayrıntı düşünülmüş.”',
+          rv4_text: '“Sapanca’ya gitmeye gerek kalmadı. Karşılama güler yüzlü, yer ve konum harika; mutfakta tüm ihtiyaçlar mevcut, kahvaltısı da çok güzeldi.”',
+          rv5_text: '“Hijyen, temizlik ve düzen açısından tam puan. Arkadaşlarımızla ve çocuklarımızla çok kaliteli vakit geçirdik.”',
+          loc_card_h: 'Otoyola 2,5 km.', loc_btn: 'Yol tarifi al →',
+          cert_kicker: 'RESMİ TESCİL & İLETİŞİM', cert_title: 'Duru Wood güvencesiyle doğrudan iletişim.',
+          cnt_tel_l: 'TELEFON & WHATSAPP', cnt_mail_l: 'E-POSTA', cnt_addr_l: 'ADRES',
+          pol_inout_l: 'GİRİŞ / ÇIKIŞ', pol_smoke_l: 'KURALLAR', pol_smoke_v: 'Sigara içilmez · Evcil hayvan kabul edilmez',
+          pol_not_l: 'BULUNMAYANLAR', pol_not_v: 'Havaalanı transferi ve spor salonu yok',
+          pol_rural: '<strong class="text-ink">Doğa Notu:</strong> Zeytinliklerle çevrili kırsal konum nedeniyle sıcak aylarda sinek görülebilir; tesis içinde gerekli önlemler sunulmaktadır.',
+          cert_zoom: 'Belgeyi büyüt →',
+          q1: 'Havuzlar kışın da sıcak mı ve tamamen korunaklı mı?', a1: 'Evet. Her bungalovun bahçesi yüksek ahşap çitlerle çevrilidir; özel havuzlarımız yaz-kış ısıtmalıdır.',
+          q2: 'Serpme kahvaltı fiyata dahil mi?', a2: 'Evet, zengin serpme kahvaltı dahildir ve doğrudan özel bahçenizde servis edilir.',
           ft_wa: "WhatsApp'tan yaz", ft_c1: 'TESİS', ft_c2: 'GALERİ', ft_c3: 'BİLGİ', ft_c4: 'BİZİ BULUN',
-          ft_all_gal: '28 Karelik Tam Arşiv', ft_pool: 'Isıtmalı Havuz & Bahçe', ft_loft: 'Loft & Jetli Jakuzi',
-          ft_bkf: 'Kahvaltı & İkramlar', ft_rev: 'Google Yorumları (4,8)', ft_faq: 'Sık Sorulanlar',
-          ft_draft: 'İşletmenin gerçek fotoğraflarıyla hazırlanmış tasarım yenileme taslağıdır.',
+          ft_all_gal: '28 Karelik Tam Arşiv', ft_draft: 'Gerçek fotoğraflarla hazırlanmış tasarım yenileme taslağı.',
           mob_call: 'Ara', mob_gal: 'Galeri (28)'
         },
         en: {
-          top_bar: 'Heated-pool bungalow concept preview backed by 499 Google reviews in Orhangazi',
-          top_bar_link: '28-photo gallery →',
+          top_bar: 'Heated-pool bungalow concept preview backed by 499 Google reviews',
+          top_bar_link: '28 shots →',
           nav_home: 'Home', nav_gallery: 'Photo Gallery', nav_full_archive: '28-Photo Archive',
           nav_story: 'Architecture', nav_book: 'Booking', nav_certs: 'Trademark', nav_reviews: 'Reviews',
-          nav_contact: 'Contact', nav_loc: 'Location', nav_cta: 'Check Dates',
-          hero_kicker: 'DELUXE BUNGALOW · ORHANGAZİ, BURSA',
+          nav_contact: 'Contact', nav_cta: 'Check Dates',
+          hero_trust: '499 Google Reviews · 2.5 km to Exit',
+          hero_sub: 'Secluded timber-fenced garden amid olive groves, four-season heated pool, stone fireplace, jetted jacuzzi, and rich Turkish breakfast.',
+          hero_btn_gallery: 'Open gallery (28)', hero_btn_wa: 'Chat on WhatsApp',
           hero_sw_1: 'Dusk Light', hero_sw_2: 'Daytime Pool', hero_sw_3: 'Night Aerial',
-          hero_sub: 'Secluded timber-fenced garden amid olive groves, four-season heated outdoor pool, stone fireplace, jetted jacuzzi, and rich Turkish breakfast.',
-          hero_btn_gallery: 'Open photo gallery', hero_btn_wa: 'Chat on WhatsApp', hero_scroll: 'Scroll',
           gal_kicker: 'PHOTO GALLERY', gal_title: 'Every frame is real.',
-          gal_sub: 'Curated original photography organized by space and lighting mood. Filter, search, or explore fullscreen.',
           gal_all_btn: 'Full 28-photo archive →', mood_all: 'All', mood_day: 'Day', mood_night: 'Night',
-          gal_open_page: 'Open all 28 photos & space walkthrough →',
+          gal_open_page: 'Open all 28 photos →',
           story_kicker: 'ARCHITECTURE & STAY', story_title: 'Four layers of one bungalow.',
-          story_sub: 'Replacing the captionless grid with four clear layers: garden-pool, fireplace lounge, loft-jacuzzi, and morning breakfast.',
-          st1_k: '01 · GARDEN & POOL', st1_t: 'Warm pool all four seasons.',
-          st1_p1: 'Enclosed by tall wooden fencing for complete privacy, each garden offers a year-round heated pool, loungers, and veranda table.',
-          st1_p2: 'After dusk, amber perimeter lighting and glowing turquoise water frame your private BBQ evening.',
-          st2_k: '02 · LOUNGE & KITCHEN', st2_t: 'Stone hearth & pine vault.',
-          st2_p1: 'A stacked natural stone fireplace, charcoal L-sofa, Smart TV, and Netflix share one airy vaulted space.',
-          st2_p2: 'Equipped with Turkish coffee maker, electric kettle, basics, and an Aura drinking water filtration system.',
-          st3_k: '03 · LOFT & JACUZZI', st3_t: 'Jetted tub & round window.',
-          st3_p1: 'Climb to the air-conditioned loft bedroom framed by the signature circular gable window and crisp linens.',
-          st3_p2: 'Downstairs, enjoy a timber-clad jetted jacuzzi illuminated by ambient blue LEDs behind full privacy drapes.',
-          st4_k: '04 · BREAKFAST & TREATS', st4_t: 'Garden breakfast & treats.',
-          st4_p1: 'Complimentary traditional Turkish breakfast is served fresh in your secluded garden every morning.',
-          st4_p2: 'Guests repeatedly praise the thoughtful daytime fruit platters and complimentary snacks.',
-          book_kicker: 'BOOKING', book_title: 'How do you book?',
-          book_sub: 'No commission portals — get direct dates and pricing confirmation on the official WhatsApp line.',
-          book_badge: 'RECOMMENDED', book_card_title: 'Pick your dates, send on WhatsApp',
-          book_card_sub: 'Generate a ready message for Deluxe A-Frame (Heated Pool + Jacuzzi + Breakfast).',
+          story_sub: 'Garden, lounge-kitchen, loft-jacuzzi, and breakfast at a glance.',
+          st1_t: 'Warm pool all four seasons.', st1_p: 'Secluded timber fence, year-round heated pool, veranda dining, and private BBQ.',
+          st2_t: 'Stone hearth & pine vault.', st2_p: 'Natural stone fireplace, Netflix, Wi-Fi, coffee maker, kettle, and Aura filtered water.',
+          st3_t: 'Jetted tub & round window.', st3_p: 'Air-conditioned loft bedroom, LED-lit timber-clad jacuzzi, and full care kit.',
+          st4_t: 'Garden breakfast & treats.', st4_p: 'Traditional Turkish breakfast included plus praised daytime fruit and snack treats.',
+          book_badge: 'RECOMMENDED', book_direct: 'Direct official line · zero commission',
+          book_card_title: 'Pick dates, send on WhatsApp.',
           form_checkin: 'Check-in (14:00)', form_checkout: 'Check-out (11:30)', form_guests: 'Guests',
-          form_ask: 'Ask Rate on WhatsApp', book_note: 'Exact nightly rates are confirmed directly for your dates. Single official location in Bursa.',
+          form_ask: 'Ask Rate on WhatsApp',
+          book_note: 'Deluxe A-Frame · Heated pool, jacuzzi, and Turkish breakfast included. Exact rate confirmed per dates.',
           qr_hint: 'Scan with camera to open chat.', qr_mobile: 'Open directly on mobile',
-          cert_kicker: 'TRADEMARK & POLICIES', cert_title: 'Duru Wood assurance.',
-          cert_sub: 'Official TÜRK PATENT trademarks protecting guests against copycats, paired with transparent stay policies.',
-          pol_inout_l: 'CHECK-IN / OUT', pol_inc_l: 'INCLUDED',
-          pol_inc_v: 'Breakfast, Wi-Fi, free parking, AC, laundry, room service, 24/7 security',
-          pol_smoke_l: 'SMOKING & PETS', pol_smoke_v: 'Smoke-free · Pets not allowed',
-          pol_not_l: 'NOT OFFERED', pol_not_v: 'No airport transfer or gym on site',
-          pol_rural: '<strong class="text-ink">Rural Note:</strong> Surrounded by olive groves, seasonal insects may appear outdoors on warm evenings.',
-          cert_zoom: 'Inspect certificate fullscreen →',
-          rev_kicker: 'GOOGLE BUSINESS PROFILE', rev_count_lbl: '499 reviews · 461 five-star (92.4%)', rev_gmaps_btn: 'Open on Google',
-          rv1_text: '“We wanted nature without sacrificing comfort; Duru Deluxe exceeded every expectation. Spotless cleanliness, top materials, and a safe atmosphere for families.”',
-          rv2_text: '“Spotless rooms with nothing missing — tea, coffee, spices, oil, filtered water. Wonderful daytime treats, abundant fresh breakfast, and warm pool all day.”',
-          rv3_text: '“Warm welcome, spotless cleanliness, great treats and breakfast. Even toothbrushes and sewing kits were thoughtfully provided.”',
-          rv4_text: '“No need to drive to Sapanca anymore. Smiling welcome, wonderful location and service, fully stocked kitchen, treats, and delicious breakfast.”',
-          rv5_text: '“Possibly the finest place for hygiene, cleanliness, and order. Quality time with friends and kids — thank you for everything.”',
-          loc_kicker: 'LOCATION & ACCESS', loc_card_h: '2.5 km to motorway.', loc_btn: 'Get directions →',
-          cnt_kicker: 'CONTACT', cnt_title: 'Amid Orhangazi olive groves.',
-          cnt_sub: 'WhatsApp is the fastest way to reach us for dates, rates, and directions.',
-          cnt_wa_start: 'Start chat', cnt_tel_l: 'PHONE', cnt_mail_l: 'EMAIL', cnt_addr_l: 'ADDRESS',
-          cnt_profile: 'Business profile', cnt_qr_cap: 'Scan code to chat directly on WhatsApp.',
-          faq_kicker: 'FAQ',
-          q1: 'Are pools heated in winter and private?', a1: 'Yes. Tall timber fencing encloses each garden and outdoor pools are heated year-round.',
-          q2: 'Is breakfast included?', a2: 'Yes, traditional Turkish breakfast is included and served in your private garden.',
-          q3: 'Are pets allowed?', a3: 'No, pets are not permitted and indoor areas are smoke-free.',
+          rev_kicker: 'GOOGLE BUSINESS PROFILE', rev_count_lbl: '499 reviews · 461 five-star', rev_gmaps_btn: 'Open on Google',
+          rv1_text: '“Spotless cleanliness, top materials, and a safe warm setting for families. Exceeded every expectation.”',
+          rv2_text: '“Nothing missing — tea, coffee, spices, filtered water. Wonderful treats, fresh breakfast, and warm pool all day.”',
+          rv3_text: '“Warm welcome, spotless cleanliness, great treats and breakfast. Even toothbrushes and sewing kits provided.”',
+          rv4_text: '“No need to drive to Sapanca anymore. Smiling welcome, great location, stocked kitchen, and delicious breakfast.”',
+          rv5_text: '“Top marks for hygiene, cleanliness, and order. Quality time with friends and kids.”',
+          loc_card_h: '2.5 km to motorway.', loc_btn: 'Get directions →',
+          cert_kicker: 'TRADEMARK & CONTACT', cert_title: 'Direct contact with Duru Wood assurance.',
+          cnt_tel_l: 'PHONE & WHATSAPP', cnt_mail_l: 'EMAIL', cnt_addr_l: 'ADDRESS',
+          pol_inout_l: 'CHECK-IN / OUT', pol_smoke_l: 'POLICIES', pol_smoke_v: 'Smoke-free · No pets',
+          pol_not_l: 'NOT OFFERED', pol_not_v: 'No airport transfer or gym',
+          pol_rural: '<strong class="text-ink">Rural Note:</strong> Seasonal insects may appear outdoors in warm months.',
+          cert_zoom: 'Zoom certificate →',
+          q1: 'Are pools heated in winter and private?', a1: 'Yes. Tall timber fences surround each garden and pools stay heated year-round.',
+          q2: 'Is breakfast included?', a2: 'Yes, abundant Turkish breakfast is included and served in your private garden.',
           ft_wa: 'Chat on WhatsApp', ft_c1: 'PROPERTY', ft_c2: 'GALLERY', ft_c3: 'INFO', ft_c4: 'FIND US',
-          ft_all_gal: '28-Photo Archive', ft_pool: 'Heated Pool & Garden', ft_loft: 'Loft & Jacuzzi',
-          ft_bkf: 'Breakfast & Treats', ft_rev: 'Google Reviews (4.8)', ft_faq: 'FAQ',
-          ft_draft: 'Redesign draft prepared using the business’s own photography.',
+          ft_all_gal: '28-Photo Archive', ft_draft: 'Redesign draft using original property photos.',
           mob_call: 'Call', mob_gal: 'Gallery (28)'
         }
       };
@@ -1017,13 +776,11 @@
 
       function setDatesDefault() {
         const now = new Date();
-        const d1 = new Date(now.getTime() + 86400000 * 3);
-        const d2 = new Date(now.getTime() + 86400000 * 5);
         const fmt = (d) => d.toISOString().split('T')[0];
         const el1 = document.getElementById('hb-in');
         const el2 = document.getElementById('hb-out');
-        if (el1) el1.value = fmt(d1);
-        if (el2) el2.value = fmt(d2);
+        if (el1) el1.value = fmt(new Date(now.getTime() + 86400000 * 3));
+        if (el2) el2.value = fmt(new Date(now.getTime() + 86400000 * 5));
       }
 
       function applyLang(lang) {
@@ -1032,17 +789,15 @@
         document.documentElement.lang = lang;
         const dict = I18N[lang];
         document.querySelectorAll('[data-i18n]').forEach((el) => {
-          const k = el.dataset.i18n;
-          if (dict[k] !== undefined) el.innerHTML = dict[k];
+          if (dict[el.dataset.i18n] !== undefined) el.innerHTML = dict[el.dataset.i18n];
         });
         const si = document.getElementById('gallery-search');
-        if (si) si.placeholder = lang === 'en' ? 'Search: fireplace, pool...' : 'Örn: şömine, havuz, jakuzi...';
-
+        if (si) si.placeholder = lang === 'en' ? 'Search: pool, loft...' : 'Ara: şömine, havuz...';
         document.querySelectorAll('[data-lang-btn]').forEach((btn) => {
           const active = btn.dataset.langBtn === lang;
-          btn.classList.toggle('bg-amberx', active);
-          btn.classList.toggle('text-obsidian', active);
-          btn.classList.toggle('text-white/70', !active);
+          btn.classList.toggle('bg-[#D99242]', active);
+          btn.classList.toggle('text-[#141615]', active);
+          btn.classList.toggle('text-white/75', !active);
         });
         renderTabs();
         renderGrid();
@@ -1050,16 +805,15 @@
 
       function renderTabs() {
         const wrap = document.getElementById('gallery-tabs');
-        if (!wrap) return;
         const list = window.DURU_GALLERY;
         wrap.innerHTML = window.DURU_GALLERY_CATEGORIES.map((c) => {
           const count = c.id === 'all' ? list.length : list.filter((p) => p.cat === c.id).length;
           const active = currentCat === c.id;
+          const lbl = SHORT_CATS[c.id] ? SHORT_CATS[c.id][currentLang] : (currentLang === 'en' ? c.en : c.tr);
           return `
             <button type="button" role="tab" aria-selected="${active}" data-cat="${c.id}"
-                    class="rounded-full px-3.5 py-1.5 text-xs font-bold transition border ${active ? 'bg-charcoal text-white border-charcoal' : 'bg-card text-ink/80 border-border hover:border-amberx'}">
-              ${currentLang === 'en' ? c.en : c.tr}
-              <span class="ml-1 ${active ? 'text-amberx-glow' : 'text-muted'}">${count}</span>
+                    class="rounded-lg px-3 py-1.5 text-xs font-bold transition ${active ? 'bg-[#1C1E1D] text-white' : 'bg-[#ECEDEC] text-ink/80 hover:bg-[#DFE2DF]'}">
+              ${lbl} <span class="${active ? 'text-[#EBB46B]' : 'text-muted'}">${count}</span>
             </button>
           `;
         }).join('');
@@ -1073,61 +827,59 @@
       function getFiltered() {
         const q = searchTerm.trim().toLowerCase();
         const isDefault = currentCat === 'all' && currentMood === 'all' && !q;
-        let base = isDefault ? window.DURU_GALLERY.filter((p) => p.featured).slice(0, 8) : window.DURU_GALLERY;
+        let base = isDefault ? window.DURU_GALLERY.filter((p) => p.featured).slice(0, 10) : window.DURU_GALLERY;
         return base.filter((p) => {
           const catOk = currentCat === 'all' || p.cat === currentCat;
           const moodOk = currentMood === 'all' || p.mood === currentMood;
           const hay = `${p.titleTr} ${p.titleEn} ${p.descTr} ${p.descEn} ${p.cat}`.toLowerCase();
-          const qOk = !q || hay.includes(q);
-          return catOk && moodOk && qOk;
+          return catOk && moodOk && (!q || hay.includes(q));
         });
       }
 
       function renderGrid() {
         const grid = document.getElementById('gallery-grid');
-        if (!grid) return;
         const items = getFiltered();
         const q = searchTerm.trim();
         const isDefault = currentCat === 'all' && currentMood === 'all' && !q;
 
-        const lbl = document.getElementById('gallery-count-label');
-        if (lbl) {
-          lbl.textContent = currentLang === 'en'
-            ? (isDefault ? `Showing 8 featured shots out of ${window.DURU_GALLERY.length}` : `${items.length} matching photos`)
-            : (isDefault ? `${window.DURU_GALLERY.length} kare içinden 8 öne çıkan fotoğraf gösteriliyor` : `${items.length} fotoğraf bulundu`);
-        }
+        document.getElementById('gallery-count-label').textContent = currentLang === 'en'
+          ? (isDefault ? `Showing ${items.length} curated tiles of ${window.DURU_GALLERY.length}` : `${items.length} matching photos`)
+          : (isDefault ? `${window.DURU_GALLERY.length} kare içinden ${items.length} öne çıkan vitrin karesi` : `${items.length} fotoğraf bulundu`);
 
         if (!items.length) {
-          grid.innerHTML = `<div class="col-span-full py-12 text-center text-sm text-muted bg-card border border-border rounded-2xl">${currentLang === 'en' ? 'No photos match your filter.' : 'Aramanıza uygun fotoğraf bulunamadı.'}</div>`;
+          grid.innerHTML = `<div class="col-span-full py-10 text-center text-sm text-muted bg-[#ECEDEC] rounded-xl">${currentLang === 'en' ? 'No photos match your filter.' : 'Aramanıza uygun fotoğraf bulunamadı.'}</div>`;
           return;
         }
 
         grid.innerHTML = items.map((p, idx) => {
+          // Tight mathematically flush bento pattern with zero blank gaps
+          let span = 'col-span-1 lg:col-span-3 aspect-[4/3] lg:aspect-auto lg:h-full';
+          if (isDefault && (idx === 0 || idx === 3)) {
+            span = 'col-span-2 lg:col-span-6 lg:row-span-2 aspect-[16/10] lg:aspect-auto lg:h-full';
+          } else if (isDefault) {
+            span = 'col-span-1 lg:col-span-3 aspect-[4/3] lg:aspect-auto lg:h-full';
+          } else if (p.orient === 'landscape') {
+            span = 'col-span-2 lg:col-span-6 lg:row-span-2 aspect-[16/10] lg:aspect-auto lg:h-full';
+          }
+
           const title = currentLang === 'en' ? p.titleEn : p.titleTr;
-          const desc = currentLang === 'en' ? p.descEn : p.descTr;
           const moodTxt = p.mood === 'gece' ? (currentLang === 'en' ? 'Night' : 'Gece') : (currentLang === 'en' ? 'Day' : 'Gündüz');
-          const catObj = window.DURU_GALLERY_CATEGORIES.find((c) => c.id === p.cat);
-          const catTxt = catObj ? (currentLang === 'en' ? catObj.en : catObj.tr) : '';
+          const catLbl = SHORT_CATS[p.cat] ? SHORT_CATS[p.cat][currentLang] : '';
 
           return `
-            <article class="bg-card border border-border rounded-2xl overflow-hidden flex flex-col hover:border-amberx transition">
-              <button type="button" data-open-idx="${idx}" class="gallery-card relative aspect-[4/3] overflow-hidden bg-charcoal text-left">
-                <img src="${p.src}" alt="${title}" loading="lazy" class="w-full h-full object-cover">
-                <span class="absolute top-3 left-3 rounded-full bg-[#141615]/85 text-[#EBB46B] text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 backdrop-blur-sm">${moodTxt}</span>
-              </button>
-              <div class="p-4 flex-1 flex flex-col justify-between">
-                <div>
-                  <h3 class="font-display text-lg font-bold text-ink leading-snug">${title}</h3>
-                  <p class="mt-1 text-xs text-muted line-clamp-2 leading-relaxed">${desc}</p>
-                </div>
-                <div class="mt-4 pt-3 border-t border-border flex items-center justify-between gap-2">
-                  <span class="text-[11px] font-semibold text-muted truncate">${catTxt}</span>
-                  <button type="button" data-open-idx="${idx}" class="rounded-full bg-charcoal hover:bg-amberx hover:text-obsidian text-white text-[11px] font-bold px-3 py-1.5 transition shrink-0">
-                    ${currentLang === 'en' ? 'View' : 'İncele'}
-                  </button>
-                </div>
+            <button type="button" data-open-idx="${idx}"
+                    class="gallery-card group relative rounded-xl overflow-hidden bg-[#141615] ring-1 ring-black/5 text-left ${span}">
+              <img src="${p.src}" alt="${title}" loading="lazy" class="w-full h-full object-cover">
+              <div class="tile-scrim absolute inset-0"></div>
+              <span class="absolute top-2.5 left-2.5 rounded-md bg-[#141615]/80 text-[#EBB46B] text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 backdrop-blur-sm">${moodTxt}</span>
+              <span class="absolute top-2.5 right-2.5 w-7 h-7 rounded-md bg-[#141615]/75 text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition backdrop-blur-sm">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+              </span>
+              <div class="absolute bottom-0 inset-x-0 p-3 sm:p-3.5">
+                <div class="text-[10px] font-semibold uppercase tracking-wider text-[#EBB46B]">${catLbl}</div>
+                <div class="font-display text-sm sm:text-base font-bold text-white leading-tight mt-0.5 line-clamp-1">${title}</div>
               </div>
-            </article>
+            </button>
           `;
         }).join('');
 
@@ -1136,7 +888,6 @@
         });
       }
 
-      // Hero atmosphere switcher
       function switchHero(idx) {
         document.querySelectorAll('.hero-slide').forEach((img, i) => {
           img.classList.toggle('opacity-100', i === idx);
@@ -1146,38 +897,22 @@
           const active = i === idx;
           pill.classList.toggle('bg-[#D99242]', active);
           pill.classList.toggle('text-[#141615]', active);
-          pill.classList.toggle('bg-[#141615]/80', !active);
-          pill.classList.toggle('text-white', !active);
-          pill.classList.toggle('border', !active);
-          pill.classList.toggle('border-white/25', !active);
+          pill.classList.toggle('text-white/85', !active);
         });
       }
 
-      document.querySelectorAll('[data-hero-switch]').forEach((btn) => {
-        btn.addEventListener('click', () => switchHero(Number(btn.dataset.heroSwitch)));
-      });
-
-      document.querySelectorAll('[data-mood-btn]').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          currentMood = btn.dataset.moodBtn;
-          document.querySelectorAll('.mood-btn').forEach((b) => {
-            const active = b === btn;
-            b.classList.toggle('bg-charcoal', active);
-            b.classList.toggle('text-white', active);
-            b.classList.toggle('text-ink/70', !active);
-          });
-          renderGrid();
+      document.querySelectorAll('[data-hero-switch]').forEach((btn) => btn.addEventListener('click', () => switchHero(Number(btn.dataset.heroSwitch))));
+      document.querySelectorAll('[data-mood-btn]').forEach((btn) => btn.addEventListener('click', () => {
+        currentMood = btn.dataset.moodBtn;
+        document.querySelectorAll('.mood-btn').forEach((b) => {
+          b.classList.toggle('bg-[#1C1E1D]', b === btn);
+          b.classList.toggle('text-white', b === btn);
+          b.classList.toggle('text-ink/70', b !== btn);
         });
-      });
-
-      document.getElementById('gallery-search')?.addEventListener('input', (e) => {
-        searchTerm = e.target.value;
         renderGrid();
-      });
-
-      document.querySelectorAll('[data-lang-btn]').forEach((btn) => {
-        btn.addEventListener('click', () => applyLang(btn.dataset.langBtn));
-      });
+      }));
+      document.getElementById('gallery-search')?.addEventListener('input', (e) => { searchTerm = e.target.value; renderGrid(); });
+      document.querySelectorAll('[data-lang-btn]').forEach((btn) => btn.addEventListener('click', () => applyLang(btn.dataset.langBtn)));
 
       const menuBtn = document.getElementById('mobile-menu-btn');
       const drawer = document.getElementById('mobile-drawer');

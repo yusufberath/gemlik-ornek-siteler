@@ -120,12 +120,22 @@ body {
 
 /* Smooth photo hover scale */
 .gallery-card img {
-  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), filter 0.35s ease;
   will-change: transform;
 }
 
 .gallery-card:hover img {
   transform: scale(1.045);
+}
+
+/* Frameless modern gallery tile overlay */
+.tile-scrim {
+  background: linear-gradient(180deg, rgba(16, 18, 17, 0.04) 0%, rgba(16, 18, 17, 0.14) 48%, rgba(16, 18, 17, 0.86) 100%);
+  transition: opacity 0.3s ease;
+}
+
+.gallery-card:hover .tile-scrim {
+  background: linear-gradient(180deg, rgba(16, 18, 17, 0.08) 0%, rgba(16, 18, 17, 0.22) 45%, rgba(16, 18, 17, 0.92) 100%);
 }
 
 /* Lightbox backdrop */
