@@ -1,17 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 56" width="340" height="56" role="img" aria-label="Duru Bungalov Bursa Logo">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 56" width="320" height="56" role="img" aria-label="Duru Bungalov Bursa Logo">
   <title>Duru Bungalov Bursa</title>
-  <!-- Emblem -->
   <g transform="translate(2,4)">
-    <rect x="0" y="0" width="48" height="48" rx="10" fill="#1A1F22"/>
-    <rect x="1.5" y="1.5" width="45" height="45" rx="8.5" fill="none" stroke="#B87638" stroke-opacity="0.55" stroke-width="1"/>
-    <path d="M24 9L38 35.5H10L24 9Z" fill="none" stroke="#E5BA85" stroke-width="2" stroke-linejoin="round"/>
-    <path d="M16 35.5L24 20L32 35.5" fill="none" stroke="#B87638" stroke-width="1.4" stroke-linejoin="round"/>
-    <circle cx="24" cy="23.2" r="3.2" fill="#E5BA85"/>
-    <circle cx="24" cy="23.2" r="1.5" fill="#1A1F22"/>
-    <line x1="8" y1="35.5" x2="40" y2="35.5" stroke="#E5BA85" stroke-width="1.6" stroke-linecap="round"/>
-    <line x1="13" y1="39.5" x2="35" y2="39.5" stroke="#257384" stroke-width="1.4" stroke-linecap="round"/>
+    <rect width="48" height="48" rx="10" fill="#141615"/>
+    <path d="M24 9L38.5 35.5H9.5L24 9Z" fill="none" stroke="#EBB46B" stroke-width="3.2" stroke-linejoin="round"/>
+    <circle cx="24" cy="25" r="4.4" fill="#D99242"/>
+    <circle cx="24" cy="25" r="1.9" fill="#141615"/>
+    <line x1="9" y1="40" x2="39" y2="40" stroke="#24788A" stroke-width="2.4" stroke-linecap="round"/>
   </g>
-  <!-- Wordmark -->
-  <text x="62" y="29" font-family="'Cormorant Garamond', Georgia, serif" font-size="25" font-weight="600" letter-spacing="0.06em" fill="#1A1F22">DURU BUNGALOV</text>
-  <text x="63" y="44" font-family="'Manrope', system-ui, sans-serif" font-size="9.5" font-weight="600" letter-spacing="0.28em" fill="#9B5F27">BURSA · ORHANGAZİ</text>
+  <text x="62" y="30" font-family="'Bricolage Grotesque', system-ui, sans-serif" font-size="28" font-weight="800" letter-spacing="-0.03em" fill="#141615">DURU</text>
+  <circle cx="147" cy="22" r="3.4" fill="#D99242"/>
+  <text x="157" y="30" font-family="'Bricolage Grotesque', system-ui, sans-serif" font-size="22" font-weight="700" letter-spacing="-0.02em" fill="#141615">BUNGALOV</text>
+  <text x="63" y="45" font-family="'Manrope', system-ui, sans-serif" font-size="9.5" font-weight="700" letter-spacing="0.22em" fill="#555A57">ORHANGAZİ · BURSA</text>
 </svg>
