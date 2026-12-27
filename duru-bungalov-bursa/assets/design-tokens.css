@@ -1,59 +1,31 @@
 /* ==========================================================================
-   Duru Bungalov Bursa — Architectural Editorial Design Tokens
-   Layout grammar inspired by Ducks Waffle's Swiss-modern band cadence,
-   translated faithfully to Duru Bungalov's real materials:
-   - Matte anthracite/charcoal standing-seam roofs (#1C1E1D / #262827)
-   - Crisp alabaster-stone light canvas (#F5F6F5 / #FFFFFF)
-   - Cedar-amber timber & dusk uplighting accent (#D99242 / #B87324)
-   - Orhangazi olive green (#2F6B48) & heated pool teal (#24788A)
+   Duru Bungalov Bursa — Unified Architectural Dark Design Tokens
+   Seamless tonal progression echoing matte anthracite standing-seam roofs,
+   warm glowing cedar-amber interiors, and backlit turquoise heated pools.
    ========================================================================== */
 
 :root {
-  /* Layer 1: Primitives */
-  --primitive-obsidian: #141615;
-  --primitive-charcoal: #1C1E1D;
-  --primitive-charcoal-band: #222423;
-  --primitive-charcoal-elevated: #2A2D2B;
-  --primitive-ink: #161817;
-  --primitive-muted: #555A57;
+  /* Layer 1: Unified Dark Surfaces */
+  --color-obsidian: #0D0F0E;
+  --color-background: #111312;
+  --color-surface: #161917;
+  --color-card: #1C201E;
+  --color-card-hover: #242927;
+  --color-border: #282D2A;
 
-  --primitive-alabaster: #F5F6F5;
-  --primitive-stone-surface: #ECEDEC;
-  --primitive-white: #FFFFFF;
-  --primitive-border: #DFE2DF;
+  /* Typography Ink (WCAG AA/AAA verified on #111312 / #161917 / #1C201E) */
+  --color-ink: #F4F5F4;
+  --color-body: #C4CAC7;
+  --color-muted: #9AA29E;
 
-  --primitive-amber: #D99242;
-  --primitive-amber-dark: #B87324;
-  --primitive-amber-glow: #EBB46B;
-  --primitive-amber-soft: #FBF3E8;
+  /* Signature Cedar-Amber Accent */
+  --color-accent: #E09A48;
+  --color-accent-dark: #C47B2B;
+  --color-accent-glow: #EDB36B;
 
-  --primitive-olive: #2F6B48;
-  --primitive-olive-soft: #E9F2EC;
-  --primitive-pool: #24788A;
-  --primitive-pool-soft: #E6F2F5;
-
-  /* Layer 2: Semantic Tokens */
-  --color-obsidian: var(--primitive-obsidian);
-  --color-charcoal: var(--primitive-charcoal);
-  --color-charcoal-band: var(--primitive-charcoal-band);
-  --color-charcoal-elevated: var(--primitive-charcoal-elevated);
-  --color-ink: var(--primitive-ink);
-  --color-muted: var(--primitive-muted);
-
-  --color-background: var(--primitive-alabaster);
-  --color-surface: var(--primitive-stone-surface);
-  --color-card: var(--primitive-white);
-  --color-border: var(--primitive-border);
-
-  --color-accent: var(--primitive-amber);
-  --color-accent-dark: var(--primitive-amber-dark);
-  --color-accent-glow: var(--primitive-amber-glow);
-  --color-accent-soft: var(--primitive-amber-soft);
-
-  --color-olive: var(--primitive-olive);
-  --color-olive-soft: var(--primitive-olive-soft);
-  --color-pool: var(--primitive-pool);
-  --color-pool-soft: var(--primitive-pool-soft);
+  /* Supporting Nature Accents */
+  --color-olive: #2F6B48;
+  --color-pool: #3AA0B5;
 
   /* Typography */
   --font-display: 'Bricolage Grotesque', system-ui, -apple-system, sans-serif;
@@ -66,6 +38,7 @@ html {
   font-family: var(--font-sans);
   scroll-behavior: smooth;
   -webkit-font-smoothing: antialiased;
+  color-scheme: dark;
   overflow-x: clip;
   max-width: 100%;
 }
@@ -82,7 +55,7 @@ body {
   letter-spacing: -0.03em;
 }
 
-/* Dot-prefixed micro eyebrow (Ducks signature) */
+/* Dot-prefixed micro eyebrow */
 .eyebrow-dot {
   display: inline-flex;
   align-items: center;
@@ -91,6 +64,7 @@ body {
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
+  color: var(--color-accent-glow);
 }
 
 .eyebrow-dot::before {
@@ -102,7 +76,7 @@ body {
   flex-shrink: 0;
 }
 
-/* Static crisp highlight strip (replaces auto-scrolling marquee) */
+/* Static crisp highlight strip */
 .highlight-strip {
   display: flex;
   flex-wrap: wrap;
@@ -123,21 +97,25 @@ body {
 
 /* Frameless modern gallery tile overlay */
 .tile-scrim {
-  background: linear-gradient(180deg, rgba(16, 18, 17, 0.04) 0%, rgba(16, 18, 17, 0.14) 48%, rgba(16, 18, 17, 0.86) 100%);
-  transition: opacity 0.3s ease;
+  background: linear-gradient(180deg, rgba(13, 15, 14, 0.05) 0%, rgba(13, 15, 14, 0.16) 46%, rgba(13, 15, 14, 0.88) 100%);
 }
 
 .gallery-card:hover .tile-scrim {
-  background: linear-gradient(180deg, rgba(16, 18, 17, 0.08) 0%, rgba(16, 18, 17, 0.22) 45%, rgba(16, 18, 17, 0.92) 100%);
+  background: linear-gradient(180deg, rgba(13, 15, 14, 0.08) 0%, rgba(13, 15, 14, 0.24) 44%, rgba(13, 15, 14, 0.94) 100%);
 }
 
 /* Lightbox backdrop */
 .lightbox-backdrop {
-  background: rgba(14, 16, 15, 0.96);
+  background: rgba(11, 13, 12, 0.97);
   backdrop-filter: blur(8px);
 }
 
-/* Keyboard focus */
+/* Subtle dark scrollbar for native date inputs */
+input[type="date"]::-webkit-calendar-picker-indicator {
+  filter: invert(0.85);
+  cursor: pointer;
+}
+
 :focus-visible {
   outline: 2px solid var(--color-accent);
   outline-offset: 2px;
