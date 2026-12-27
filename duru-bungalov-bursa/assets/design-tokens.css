@@ -102,20 +102,13 @@ body {
   flex-shrink: 0;
 }
 
-/* Continuous dark ticker marquee */
-@keyframes duru-marquee {
-  0% { transform: translateX(0); }
-  100% { transform: translateX(-50%); }
-}
-
-.marquee-track {
+/* Static crisp highlight strip (replaces auto-scrolling marquee) */
+.highlight-strip {
   display: flex;
-  width: max-content;
-  animation: duru-marquee 34s linear infinite;
-}
-
-.marquee-wrap:hover .marquee-track {
-  animation-play-state: paused;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem 1.5rem;
 }
 
 /* Smooth photo hover scale */
@@ -161,9 +154,6 @@ body {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
-  }
-  .marquee-track {
-    animation: none;
   }
   .gallery-card img,
   * {
